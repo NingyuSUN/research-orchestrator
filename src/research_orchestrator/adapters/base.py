@@ -83,8 +83,10 @@ class CliAdapter(Adapter):
     def environment(self) -> dict[str, str]:
         return dict(os.environ)
 
-    def execute(self, argv: list[str], request: Request) -> tuple[int | None, str, str, float, str]:
-        """Run argv with the prompt on stdin. Returns (exit, stdout, stderr, seconds, kind)."""
+    def execute(self, argv: list[str], request: Request,
+                send_prompt: bool = True) -> tuple[int | None, str, str, float, str]:
+        """Run argv, with the prompt on stdin unless the channel reads it from prompt.txt.
+        Returns (exit, stdout, stderr, seconds, kind)."""
         out_dir = Path(request.out_dir)
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "prompt.txt").write_text(request.prompt, encoding="utf-8")
@@ -100,7 +102,8 @@ class CliAdapter(Adapter):
             request.on_process(process)
         kind = ""
         try:
-            stdout, stderr = process.communicate(request.prompt, timeout=request.timeout_s)
+            stdout, stderr = process.communicate(request.prompt if send_prompt else "",
+                                                 timeout=request.timeout_s)
         except subprocess.TimeoutExpired:
             process.kill()
             stdout, stderr = process.communicate()

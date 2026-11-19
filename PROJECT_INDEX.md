@@ -6,6 +6,17 @@
 - **阶段：** P0、P1 完成；P2 部分完成；任务分配第二版完成并有一次真实运行；P3（对照评测）未开始。
 - **位置：** `G:/projects/research-orchestrator`，本地 Git，分支 main，无 remote，未 push。
 
+## 2026-11-19 第三轮：Gemini 改走 Antigravity（15:25 JST 核验）
+
+用户说明 Gemini CLI 已停用，改用 Antigravity 调用。本节取代下文所有“Gemini 没有适配器／本机没装”的说法。
+
+- **本机入口：** WSL 里的 `/home/ningyu/.local/bin/agy`（Antigravity CLI，核验时 1.5.12，已登录）。Windows 侧只有 Antigravity 桌面程序，没有 `agy`。
+- **适配器：** `src/research_orchestrator/adapters/antigravity_cli.py`。调用 `agy -p --output-format json --json-schema <文件> --effort <档位> --mode plan --sandbox`；可写任务用 `--mode accept-edits`。`agy` 不从标准输入读提示词，所以提示词写入文件后由一行 shell 交给 `-p`；超过 120 KB 的提示词会被拒绝并报错。
+- **配置：** gemini 渠道在 `configs/local.toml` 里通过 WSL 登录环境启动；`model` 留空，由 `agy` 自己决定。
+- **VERIFIED：** 65 项单元测试通过。真实运行 `r20261119T062316-8e37`：literature 类任务路由到 gemini（medium，34 秒，读到文件），claude 复核 accept，结果 accepted，2／3 次调用。
+- **NOT VERIFIED：** `agy` 的输出不含模型名，实际用的是哪个 Gemini 模型不知道，记录为 `cli-default`；`--effort` 是否真的生效也无法从输出确认。要明确可在配置里写死 `agy models` 列出的某个 id（id 自带档位后缀，以 `-low` 结尾的会被配置校验拒绝）。可写模式没有真实运行。带 EvidPort 证据包的文献任务仍未用真实模型跑过。
+- **路由影响：** literature 类任务现在首选 gemini；复核顺序是 claude、gemini、codex。
+
 ## 2026-11-19 第二轮：任务分配系统（参考 RAO）
 
 **参考范围。** RAO 页面是产品介绍：展示把一个问题拆成几步不同性质的工作并行执行、共享研究记忆、可复用 skill、从建议“Launch subagent”。页面没有写模型、effort、递归或预算，这些仍是本项目自己的设计。页面内容经 WebFetch 读取，未保存原文。

@@ -1,0 +1,103 @@
+"""Gemini through the Antigravity command line (`agy --print`).
+
+`agy` takes the prompt as the value of `-p` and does not read it from stdin, so the prompt is
+written to a file and a one-line shell script hands it over. `command` is the shell that runs
+that script: a local one, or a WSL login shell when `agy` is installed inside WSL.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+from typing import Any
+
+from ..protocol import extract_json
+from .base import CliAdapter, Request, Result
+from .codex_cli import to_wsl_path
+
+# $0 = the agy binary, $1 = prompt file, $2 = working directory, the rest = agy flags.
+SCRIPT = 'cd "$2" && exec "$0" -p="$(cat "$1")" "${@:3}"'
+MAX_PROMPT_BYTES = 120_000      # one argument on Linux may not exceed 128 KiB
+
+
+def parse_result(stdout: str) -> dict[str, Any] | None:
+    try:
+        value = json.loads(stdout)
+    except ValueError:
+        return None
+    return value if isinstance(value, dict) else None
+
+
+class AntigravityCliAdapter(CliAdapter):
+    """Settings: command (shell prefix, e.g. ["/bin/bash", "-lc"] or
+    ["wsl.exe", "-d", "Ubuntu", "--exec", "/bin/bash", "-lc"]), binary ("agy"), wsl, model, extra_args."""
+    name = "antigravity_cli"
+
+    def _shell(self) -> list[str]:
+        exe = self.executable() or self.settings["command"][0]
+        return [exe, *self.settings["command"][1:]]
+
+    def _binary(self) -> str:
+        return self.settings.get("binary") or "agy"
+
+    def version(self) -> str:
+        if not self.executable():
+            return ""
+        try:
+            done = subprocess.run([*self._shell(), 'exec "$0" --version', self._binary()], capture_output=True,
+                                  text=True, timeout=60, encoding="utf-8", errors="replace")
+        except (OSError, subprocess.SubprocessError):
+            return ""
+        lines = (done.stdout or "").strip().splitlines()
+        return f"agy {lines[0]}" if done.returncode == 0 and lines else ""
+
+    def availability(self) -> str:
+        reason = super().availability()
+        if reason:
+            return reason
+        if not hasattr(self, "_version"):
+            self._version = self.version()
+        return "" if self._version else f"{self._binary()!r} did not answer through {self.settings['command'][0]}"
+
+    def argv(self, request: Request, prompt_path: Path, schema_path: Path) -> list[str]:
+        convert = to_wsl_path if self.settings.get("wsl") else str
+        write = request.access == "workspace-write"
+        argv = [*self._shell(), SCRIPT, self._binary(), convert(prompt_path), convert(request.workdir),
+                "--output-format", "json", "--json-schema", convert(schema_path),
+                "--effort", request.effort_param,
+                "--mode", "accept-edits" if write else "plan", "--sandbox",
+                "--print-timeout", f"{max(request.timeout_s - 15, 30)}s"]
+        if request.model and request.model != "cli-default":
+            argv += ["--model", request.model]
+        return argv + list(self.settings.get("extra_args") or [])
+
+    def run(self, request: Request) -> Result:
+        out_dir = Path(request.out_dir)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        if len(request.prompt.encode("utf-8")) > MAX_PROMPT_BYTES:
+            return Result(ok=False, kind="exit", error=(
+                f"prompt is larger than {MAX_PROMPT_BYTES} bytes, which agy cannot take as one argument"))
+        schema_path = out_dir / "schema.json"
+        schema_path.write_text(json.dumps(request.schema), encoding="utf-8")
+        argv = self.argv(request, out_dir / "prompt.txt", schema_path)       # execute() writes prompt.txt
+        code, stdout, stderr, seconds, kind = self.execute(argv, request, send_prompt=False)
+        reply = parse_result(stdout) or {}
+        text = reply.get("response") if isinstance(reply.get("response"), str) else ""
+        actual = {"model": request.model, "model_reported": False,      # agy does not say which model ran
+                  "effort_param": request.effort_param, "session_id": reply.get("conversation_id"),
+                  "mode": "accept-edits" if request.access == "workspace-write" else "plan",
+                  "via_wsl": bool(self.settings.get("wsl")), "turns": reply.get("num_turns")}
+        base = dict(text=text, exit_code=code, duration_s=seconds, usage=reply.get("usage"), cost_usd=None,
+                    actual=actual)
+        if kind:
+            return Result(ok=False, error=f"agy {kind}: {text or stderr.strip()[-800:] or kind}", kind=kind, **base)
+        if not reply:
+            return Result(ok=False, error="agy printed no JSON result", kind="parse", **base)
+        if reply.get("status") != "SUCCESS":
+            return Result(ok=False, error=f"agy status {reply.get('status')}: {text[:400]}", kind="exit", **base)
+        data = reply.get("structured_output")
+        if not isinstance(data, dict):
+            data = extract_json(text)
+        if data is None:
+            return Result(ok=False, error="agy returned no JSON object", kind="parse", **base)
+        return Result(ok=True, data=data, **base)

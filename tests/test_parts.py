@@ -129,6 +129,49 @@ class AdapterCommands(unittest.TestCase):
         self.assertIsNone(parse_result("oops"))
 
 
+class Antigravity(unittest.TestCase):
+    def request(self, access: str = "read-only", model: str = "cli-default") -> Request:
+        return Request(prompt="p", schema=WORK_SCHEMA, model=model, effort="high", effort_param="high",
+                       access=access, workdir=r"G:\work", out_dir=r"C:\out", timeout_s=600)
+
+    def adapter(self):
+        from research_orchestrator.adapters.antigravity_cli import AntigravityCliAdapter
+        return AntigravityCliAdapter("gemini", {"command": ["wsl.exe", "--exec", "/bin/bash", "-lc"],
+                                                "binary": "agy", "wsl": True})
+
+    def test_the_prompt_is_handed_over_from_a_file_in_plan_mode(self) -> None:
+        from pathlib import Path
+        argv = self.adapter().argv(self.request(), Path(r"C:\out\prompt.txt"), Path(r"C:\out\schema.json"))
+        script = argv.index('cd "$2" && exec "$0" -p="$(cat "$1")" "${@:3}"')
+        self.assertEqual(argv[script + 1:script + 4], ["agy", "/mnt/c/out/prompt.txt", "/mnt/g/work"])
+        self.assertEqual(argv[argv.index("--mode") + 1], "plan")
+        self.assertEqual(argv[argv.index("--effort") + 1], "high")
+        self.assertEqual(argv[argv.index("--json-schema") + 1], "/mnt/c/out/schema.json")
+        self.assertIn("--sandbox", argv)
+        self.assertNotIn("--model", argv)
+        self.assertNotIn("--dangerously-skip-permissions", argv)
+
+    def test_writing_and_a_pinned_model_change_the_flags(self) -> None:
+        from pathlib import Path
+        argv = self.adapter().argv(self.request("workspace-write", "gemini-4-carbon-high"),
+                                   Path("p.txt"), Path("s.json"))
+        self.assertEqual(argv[argv.index("--mode") + 1], "accept-edits")
+        self.assertEqual(argv[argv.index("--model") + 1], "gemini-4-carbon-high")
+
+    def test_the_result_object_printed_by_agy_is_read(self) -> None:
+        from research_orchestrator.adapters.antigravity_cli import parse_result
+        printed = ('{"conversation_id":"c1","status":"SUCCESS","response":"{}","num_turns":1,'
+                   '"structured_output":{"a":1},"usage":{"input_tokens":10,"output_tokens":2}}')
+        reply = parse_result(printed)
+        self.assertEqual((reply["structured_output"], reply["usage"]["input_tokens"]), ({"a": 1}, 10))
+        self.assertIsNone(parse_result("Error: -p took ..."))
+
+    def test_a_model_id_that_carries_low_effort_is_refused(self) -> None:
+        with self.assertRaises(ConfigError):
+            load_config(None, {"channels": {"gemini": {"model": "gemini-4-neon-low"}}})
+        load_config(None, {"channels": {"gemini": {"model": "gemini-4-neon-high"}}})
+
+
 class CodexInWsl(unittest.TestCase):
     def test_paths_are_converted_for_wsl(self) -> None:
         from pathlib import Path

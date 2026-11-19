@@ -44,3 +44,10 @@ model = ""                     # e.g. "opus"; "" = the Claude Code default
 # [channels.codex]
 # command = ["wsl.exe", "-d", "Ubuntu", "--exec", "/bin/bash", "-lc", 'exec codex "$@"', "codex"]
 # wsl = true
+
+# Gemini through the Antigravity CLI. `command` is the shell that starts `agy`:
+# [channels.gemini]
+# command = ["wsl.exe", "-d", "Ubuntu", "--exec", "/bin/bash", "-lc"]   # or ["/bin/bash", "-lc"]
+# binary = "agy"
+# wsl = true
+# model = ""                   # one of `agy models`; an id ending in -low is refused

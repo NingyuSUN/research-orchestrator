@@ -49,10 +49,14 @@ DEFAULTS: dict[str, Any] = {
             "extra_args": ["--strict-mcp-config"],
         },
         "gemini": {
-            "adapter": "gemini_cli",   # no adapter is implemented; kept so routing can name it
-            "command": ["gemini"],
-            "model": "",
-            "effort_map": {},
+            # Gemini through the Antigravity CLI (`agy`). `command` is the shell that starts it;
+            # set a WSL login shell and wsl = true when agy lives inside WSL.
+            "adapter": "antigravity_cli",
+            "command": ["/bin/bash", "-lc"],
+            "binary": "agy",
+            "wsl": False,
+            "model": "",          # agy model ids carry an effort suffix; one below the minimum is refused
+            "effort_map": {"medium": "medium", "high": "high", "xhigh": "xhigh"},
             "extra_args": [],
         },
     },
@@ -180,6 +184,11 @@ def validate_config(config: dict[str, Any]) -> None:
                 raise ConfigError(f"channels.{name}.effort_map has level {level!r} below the minimum")
             if sent in EFFORT_ORDER and EFFORT_ORDER.index(sent) < floor:
                 raise ConfigError(f"channels.{name}.effort_map sends {sent!r} for {level!r}, below the minimum")
+        # Some CLIs put the effort in the model id (for example "...-low").
+        model = str(channel.get("model") or "")
+        for level in EFFORT_ORDER[:floor]:
+            if model.lower().endswith(f"-{level}"):
+                raise ConfigError(f"channels.{name}.model {model!r} names an effort below the minimum")
         for key in ("command", "extra_args"):
             for arg in (channel.get(key) or [])[1 if key == "command" else 0:]:
                 if "effort" in str(arg).lower():

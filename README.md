@@ -109,7 +109,7 @@ the exact command line and the raw output.
 |---|---|---|
 | `codex` | `codex exec --json --output-schema` | read-only sandbox unless the task allows writing |
 | `claude` | `claude -p --output-format json --json-schema` | only `Read, Grep, Glob` unless the task allows writing |
-| `gemini` | none yet | routing may name it; it is skipped with the reason recorded |
+| `gemini` | `agy -p --output-format json --json-schema` (Antigravity CLI) | plan mode and sandbox unless the task allows writing; the prompt is passed from a file; the model that ran is not reported |
 
 Routing is a rule table in the configuration: task type to an ordered list of channels and a
 starting effort.
