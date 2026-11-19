@@ -1,0 +1,44 @@
+# Copy to configs/local.toml (git-ignored) and adjust. Anything left out keeps its built-in
+# default; see DEFAULTS in src/research_orchestrator/config.py.
+
+state_dir = "state"            # relative paths sit under this checkout; never on a cloud-synced drive
+
+[limits]
+max_depth = 2                  # root is depth 0
+max_children = 4
+max_calls = 12                 # every model call in the tree, reviews included
+max_attempts = 2
+max_rework = 1
+max_parallel = 2
+call_timeout_s = 900
+
+[effort]
+minimum = "medium"             # "low" is refused
+maximum = "xhigh"
+
+[channels.codex]
+model = ""                     # "" = whatever the Codex CLI is configured to use
+[channels.claude]
+model = ""                     # e.g. "opus"; "" = the Claude Code default
+
+# [memory]                     # project-knowledge-network
+# enabled = true
+# command = ["wsl.exe", "-d", "Ubuntu", "--", "/usr/bin/python3", "/path/to/network_update.py"]
+# projects = ["canine", "dioscorea"]
+
+# [evidence]                   # EvidPort
+# enabled = true
+# command = ['C:\path\to\evidence-database\.venv\Scripts\evidence-db.exe']
+# store = 'C:\path\to\evidence-database\data\evidence'
+# accept_independent_reading = false   # true also admits quotations confirmed by the second OCR reading
+
+# [validator]                  # BioAI Evidence Validator
+# enabled = true
+# command = ['C:\path\to\bioai-evidence-validator\.venv\Scripts\bioevidence.exe']
+# profile = "literature-claim"
+
+# Run the codex channel inside WSL (paths are converted to /mnt/<drive>/...). Use a login shell
+# when the CLI's sign-in depends on variables set in the profile, such as CODEX_HOME:
+# [channels.codex]
+# command = ["wsl.exe", "-d", "Ubuntu", "--exec", "/bin/bash", "-lc", 'exec codex "$@"', "codex"]
+# wsl = true

@@ -1,0 +1,162 @@
+"""Configuration: built-in defaults merged with an optional TOML file."""
+from __future__ import annotations
+
+import copy
+import os
+import tomllib
+from pathlib import Path
+from typing import Any
+
+from .protocol import EFFORT_ORDER
+
+
+class ConfigError(ValueError):
+    pass
+
+
+DEFAULTS: dict[str, Any] = {
+    "state_dir": "state",
+    "limits": {
+        "max_depth": 2,          # root is depth 0; at most two parent->child edges
+        "max_children": 4,
+        "max_calls": 12,         # every model call in the whole tree, reviews included
+        "max_attempts": 2,       # executions of one task before it fails
+        "max_rework": 1,         # extra rounds after evidence/review findings
+        "max_parallel": 2,
+        "call_timeout_s": 900,
+        "deadline_s": 0,         # 0 = no wall-clock limit for the run
+    },
+    "effort": {"minimum": "medium", "maximum": "xhigh"},
+    "review": {
+        # auto: review the root task and the task types listed here
+        "task_types": ["manage", "literature", "analysis"],
+    },
+    "channels": {
+        "codex": {
+            "adapter": "codex_cli",
+            "command": ["codex"],
+            "model": "",          # empty = the CLI's own default (recorded as "cli-default")
+            "effort_map": {"medium": "medium", "high": "high", "xhigh": "xhigh"},
+            "extra_args": [],
+        },
+        "claude": {
+            "adapter": "claude_cli",
+            "command": ["claude"],
+            "model": "",
+            "effort_map": {"medium": "medium", "high": "high", "xhigh": "xhigh"},
+            "extra_args": ["--strict-mcp-config"],
+        },
+        "gemini": {
+            "adapter": "gemini_cli",   # no adapter is implemented; kept so routing can name it
+            "command": ["gemini"],
+            "model": "",
+            "effort_map": {},
+            "extra_args": [],
+        },
+    },
+    "routing": {
+        # First available channel wins; the reason and the full candidate list are recorded.
+        "rules": [
+            {"task_type": "manage", "channels": ["codex", "claude"], "effort": "high"},
+            {"task_type": "code", "channels": ["claude", "codex"], "effort": "medium"},
+            {"task_type": "literature", "channels": ["gemini", "claude", "codex"], "effort": "medium"},
+            {"task_type": "analysis", "channels": ["codex", "claude"], "effort": "high"},
+            {"task_type": "general", "channels": ["codex", "claude"], "effort": "medium"},
+        ],
+        "review": {"channels": ["claude", "gemini", "codex"], "effort": "high"},
+    },
+    "memory": {
+        "enabled": False,
+        "command": ["python3", "network_update.py"],   # set the real command in configs/local.toml
+        "projects": [],
+        "limit": 5,
+        "timeout_s": 120,
+    },
+    "evidence": {
+        "enabled": False,
+        "command": ["evidence-db"],
+        "store": "",
+        "search_limit": 5,
+        "accept_independent_reading": False,
+        "timeout_s": 180,
+    },
+    "validator": {
+        "enabled": False,
+        "command": ["bioevidence"],
+        "profile": "literature-claim",
+        "timeout_s": 300,
+    },
+}
+
+
+def _merge(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
+    for key, value in extra.items():
+        if isinstance(value, dict) and isinstance(base.get(key), dict):
+            _merge(base[key], value)
+        else:
+            base[key] = value
+    return base
+
+
+def on_cloud_drive(path: str | os.PathLike[str]) -> bool:
+    """True for the Google Drive virtual drive, which must never be a work area."""
+    text = str(path).replace("\\", "/").lower()
+    return text.startswith("d:/") or text == "d:" or text.startswith("/mnt/d/") or text.startswith("/d/")
+
+
+def repo_root() -> Path:
+    """The checkout this package runs from (src/research_orchestrator/ -> repository root)."""
+    return Path(__file__).resolve().parents[2]
+
+
+def default_config_path() -> Path | None:
+    """RO_CONFIG, else configs/local.toml in the checkout when it exists."""
+    if os.environ.get("RO_CONFIG"):
+        return Path(os.environ["RO_CONFIG"])
+    local = repo_root() / "configs" / "local.toml"
+    return local if local.is_file() else None
+
+
+def load_config(path: str | os.PathLike[str] | None = None,
+                overrides: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Defaults <- TOML file <- overrides. A relative state_dir is placed under the checkout."""
+    config = copy.deepcopy(DEFAULTS)
+    if path:
+        with Path(path).open("rb") as handle:
+            _merge(config, tomllib.load(handle))
+    if overrides:
+        _merge(config, overrides)
+    state = Path(os.environ.get("RO_STATE_DIR") or config["state_dir"])
+    if not state.is_absolute():
+        state = repo_root() / state
+    config["state_dir"] = str(state)
+    validate_config(config)
+    return config
+
+
+def validate_config(config: dict[str, Any]) -> None:
+    effort = config["effort"]
+    for key in ("minimum", "maximum"):
+        if effort[key] not in EFFORT_ORDER:
+            raise ConfigError(f"effort.{key} must be one of {EFFORT_ORDER}")
+    floor = EFFORT_ORDER.index(effort["minimum"])
+    if floor < EFFORT_ORDER.index("medium"):
+        raise ConfigError("effort.minimum may not be below medium (low effort is not used)")
+    if EFFORT_ORDER.index(effort["maximum"]) < floor:
+        raise ConfigError("effort.maximum is below effort.minimum")
+    rules = config["routing"]["rules"] + [config["routing"]["review"]]
+    for rule in rules:
+        level = rule.get("effort", effort["minimum"])
+        if level not in EFFORT_ORDER or EFFORT_ORDER.index(level) < floor:
+            raise ConfigError(f"routing effort {level!r} is below the minimum {effort['minimum']!r}")
+        for channel in rule.get("channels", []):
+            if channel not in config["channels"]:
+                raise ConfigError(f"routing names unknown channel {channel!r}")
+    if not any(rule.get("task_type") == "general" for rule in config["routing"]["rules"]):
+        raise ConfigError("routing.rules needs a 'general' fallback rule")
+    limits = config["limits"]
+    for key in ("max_depth", "max_children", "max_calls", "max_attempts", "max_parallel"):
+        if int(limits[key]) < (0 if key == "max_depth" else 1):
+            raise ConfigError(f"limits.{key} is too small")
+    if on_cloud_drive(config["state_dir"]):
+        raise ConfigError("state_dir may not be on the Google Drive volume (D:)")

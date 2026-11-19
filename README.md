@@ -1,0 +1,103 @@
+# research-orchestrator
+
+A small command-line orchestrator for long research tasks. A lead task can hand parts of its
+work to subtasks, each call is routed to a model and an effort level, results come back level
+by level, and every result is checked before it is reported as accepted.
+
+It connects three components that already exist and stay independent:
+
+| Component | Question it answers | How it is used here |
+|---|---|---|
+| Project memory network | What was decided before, and where can it be checked? | Query results go into a task's context, marked as history, not instructions |
+| [EvidPort](https://github.com/NingyuSUN/evidport) | Which paper, extraction version, page and passage? | Passages are offered to workers; every cited quotation is checked |
+| [BioAI Evidence Validator](https://github.com/NingyuSUN/bioai-evidence-validator) | Does a full record pass the selected rules? | Record files named by a task are validated and the report is bound to the task |
+
+Status: version 0.1, private, local only. See [PROJECT_INDEX.md](PROJECT_INDEX.md) for what has
+been verified and what has not.
+
+## What the program enforces
+
+These are limits in code, not requests in a prompt.
+
+- **Depth and width.** The root is depth 0. A task at `max_depth` cannot delegate, and a task
+  delegates at most once, to at most `max_children` subtasks.
+- **Call budget.** `max_calls` covers every model call in the tree, reviews included. A parent
+  keeps back what it needs for its own synthesis and review and shares the rest among its
+  children; subtasks never each receive the full budget.
+- **Effort.** `medium` is the lowest level sent. A configuration that names `low` is refused.
+  Effort rises one step when a task is sent back for revision.
+- **Failure is visible.** A failed or unaccepted subtask reaches its parent marked as such.
+  A reply that breaks the reply format is retried and then fails.
+- **Execution and acceptance are separate.** A task can finish (`succeeded`) and still be
+  `not_reviewed`, `review_required` or `rejected`. `accepted` needs an independent reviewer's
+  acceptance and every cited quotation admitted by EvidPort. Cost that no channel reported is
+  shown as unavailable, never as zero.
+- **Recovery.** State is in SQLite. After a stop, finished tasks are reused. An interrupted
+  read-only call is run again; an interrupted write-capable call is held for a manual check.
+
+## Run it
+
+Python 3.11 or newer, no third-party packages. From this checkout:
+
+```sh
+./ro capabilities                         # which channels and components are usable now
+./ro route literature                     # how a task type would be routed
+./ro run --task examples/smoke_task.json  # run one root task
+./ro status <run_id>
+./ro resume <run_id>
+./ro cancel <run_id>
+```
+
+On Windows `ro.cmd` does the same. Settings come from `configs/local.toml` when it exists
+(copy `configs/example.toml`), or from `--config FILE`.
+
+A task is a JSON file:
+
+```json
+{
+  "goal": "What the lead task must deliver",
+  "task_type": "manage",
+  "acceptance": ["Criteria the reviewer judges against"],
+  "inputs": ["paths or notes the worker should use"],
+  "workdir": "C:/path/outside/cloud/drives",
+  "access": "read-only",
+  "review": "auto",
+  "memory": {"project": "canine", "queries": ["panel budget"], "index_path": null},
+  "evidence": {"queries": ["sample size"], "required": true},
+  "validator": {"records": ["path/to/record.json"]}
+}
+```
+
+Each run writes `state/runs/<run_id>/REPORT.md`, `summary.json`, and for every call the prompt,
+the exact command line and the raw output.
+
+## Channels
+
+| Channel | Adapter | Notes |
+|---|---|---|
+| `codex` | `codex exec --json --output-schema` | read-only sandbox unless the task allows writing |
+| `claude` | `claude -p --output-format json --json-schema` | only `Read, Grep, Glob` unless the task allows writing |
+| `gemini` | none yet | routing may name it; it is skipped with the reason recorded |
+
+Routing is a rule table in the configuration: task type to an ordered list of channels and a
+starting effort. The first usable channel is taken and the candidates, skips and reason are
+stored with the attempt. The reviewer is a different channel whenever one is usable; if not,
+the attempt is flagged as reviewed by the same channel.
+
+## Limits
+
+- Model routing is rule-based. Nothing here shows that a multi-model run is better or cheaper
+  than a single model; that comparison has not been run.
+- Claims are checked for an exact, admitted quotation. That settles transcription, not whether
+  the quotation supports the claim or the claim is true.
+- Building a Validator record from a free-text claim is not automated; a task names record
+  files that already exist.
+- Tests use scripted adapters. They show the control logic, not model quality.
+- Write access is passed through to the CLIs but has not been exercised in a real run.
+
+## Tests
+
+```sh
+PYTHONPATH=src python -m unittest discover -s tests
+PYTHONPATH=src python tools/component_smoke.py   # read-only check against the real components
+```

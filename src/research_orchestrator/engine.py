@@ -1,0 +1,558 @@
+"""The orchestrator: a bounded task tree with routing, budgets, verification and recovery.
+
+All state decisions happen on the calling thread. Model calls run in a small thread pool
+and only hand back a Result. Limits (depth, children, calls, attempts) are enforced here,
+in code, and not left to the prompt.
+"""
+from __future__ import annotations
+
+import json
+import os
+import secrets
+import subprocess
+import threading
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Callable
+
+from .adapters import Adapter, Request, Result
+from .components import Evidence, Memory, Validator
+from .config import on_cloud_drive
+from .protocol import REVIEW_SCHEMA, TERMINAL, WORK_SCHEMA, check_schema, normalize_spec
+from .prompts import review_prompt, work_prompt
+from .routing import Router, RoutingError
+from .store import Store, now
+
+_SEVERITY = {"none": -1, "admitted": 0, "review_required": 1, "operational_error": 2, "rejected": 3}
+
+
+class EngineError(RuntimeError):
+    pass
+
+
+def pid_alive(pid: int | None) -> bool:
+    if not pid:
+        return False
+    if os.name == "nt":
+        import ctypes
+        handle = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))  # QUERY_LIMITED_INFORMATION
+        if not handle:
+            return False
+        code = ctypes.c_ulong()
+        ctypes.windll.kernel32.GetExitCodeProcess(handle, ctypes.byref(code))
+        ctypes.windll.kernel32.CloseHandle(handle)
+        return code.value == 259  # STILL_ACTIVE
+    try:
+        os.kill(int(pid), 0)
+    except OSError:
+        return False
+    return True
+
+
+class Engine:
+    def __init__(self, config: dict[str, Any], store: Store, adapters: dict[str, Adapter],
+                 memory: Memory | None = None, evidence: Evidence | None = None,
+                 validator: Validator | None = None):
+        self.config = config
+        self.limits = config["limits"]
+        self.store = store
+        self.adapters = adapters
+        self.memory = memory or Memory(config["memory"])
+        self.evidence = evidence or Evidence(config["evidence"])
+        self.validator = validator or Validator(config["validator"], config["evidence"])
+        self.available = {name: adapter.availability() for name, adapter in adapters.items()}
+        self.router = Router(config, self.available)
+        self._procs: dict[str, subprocess.Popen] = {}
+        self._procs_lock = threading.Lock()
+
+    # ------------------------------------------------------------------ create
+    def create_run(self, spec: dict[str, Any]) -> str:
+        spec = normalize_spec(spec)
+        spec["workdir"] = str(Path(spec["workdir"] or os.getcwd()).resolve())
+        if on_cloud_drive(spec["workdir"]):
+            raise EngineError("the working directory may not be on the Google Drive volume (D:)")
+        if not Path(spec["workdir"]).is_dir():
+            raise EngineError(f"working directory {spec['workdir']} does not exist")
+        run_id = "r" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S") + "-" + secrets.token_hex(2)
+        run_dir = Path(self.config["state_dir"]) / "runs" / run_id
+        run_dir.mkdir(parents=True, exist_ok=True)
+        deadline = None
+        if self.limits.get("deadline_s"):
+            deadline = (datetime.now(timezone.utc) + timedelta(seconds=int(self.limits["deadline_s"]))).isoformat()
+        self.store.insert_run(run_id, self.config, deadline, str(run_dir), os.getpid())
+        root = self.store.insert_task(run_id, None, 0, spec, int(self.limits["max_calls"]))
+        self.store.update_run(run_id, root_task_id=root, status="running")
+        self.store.event(run_id, "run_created", root, limits=self.limits, channels=self.available)
+        (run_dir / "task.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
+        return run_id
+
+    # --------------------------------------------------------------------- run
+    def run(self, run_id: str) -> dict[str, Any]:
+        if self.store.run(run_id) is None:
+            raise EngineError(f"unknown run {run_id}")
+        self.store.update_run(run_id, status="running", engine_pid=os.getpid())
+        inflight: dict[Future, tuple[str, str, str]] = {}
+        stop = ""
+        with ThreadPoolExecutor(max_workers=int(self.limits["max_parallel"])) as pool:
+            while True:
+                stop = stop or self._stop_reason(run_id)
+                if stop:
+                    self._kill_all()
+                    busy = {task_id for task_id, _, _ in inflight.values()}
+                    for task in self.store.tasks(run_id):
+                        if task["status"] not in TERMINAL and task["task_id"] not in busy:
+                            self._set_cancelled(task, stop)
+                else:
+                    self._advance(run_id)
+                    for task in self._startable(run_id):
+                        if len(inflight) >= int(self.limits["max_parallel"]):
+                            break
+                        job = self._start(task)
+                        if job:
+                            attempt_id, role, call = job
+                            inflight[pool.submit(call)] = (task["task_id"], attempt_id, role)
+                if not inflight:
+                    if stop or not self._startable(run_id):
+                        break
+                    continue
+                done, _ = wait(list(inflight), timeout=1.0, return_when=FIRST_COMPLETED)
+                for future in done:
+                    task_id, attempt_id, role = inflight.pop(future)
+                    self._finish(task_id, attempt_id, role, future.result(), stop)
+        return self._close(run_id, stop)
+
+    def cancel(self, run_id: str) -> None:
+        self.store.update_run(run_id, cancel_requested=1)
+        self.store.event(run_id, "cancel_requested")
+
+    def resume(self, run_id: str, retry_blocked: bool = False) -> dict[str, Any]:
+        run = self.store.run(run_id)
+        if run is None:
+            raise EngineError(f"unknown run {run_id}")
+        if run["cancel_requested"] or run["status"] == "cancelled":
+            raise EngineError("a cancelled run is not resumed; start a new run")
+        if run["status"] == "running" and run["engine_pid"] != os.getpid() and pid_alive(run["engine_pid"]):
+            raise EngineError(f"run {run_id} is still active in process {run['engine_pid']}")
+        for attempt in self.store.attempts(run_id=run_id, status="running"):
+            if pid_alive(attempt["pid"]):
+                raise EngineError(f"attempt {attempt['attempt_id']} still has a live process "
+                                  f"({attempt['pid']}); wait for it or stop it first")
+            self.store.update_attempt(attempt["attempt_id"], status="unknown", ended_at=now(),
+                                      error="the orchestrator stopped before this call returned")
+            task = self.store.task(attempt["task_id"])
+            if task["status"] in TERMINAL:
+                continue
+            if task["spec"]["access"] != "read-only":
+                # The interrupted call could have changed files. Do not rerun blindly.
+                self.store.update_task(task["task_id"], status="blocked", status_reason=(
+                    "needs_check: a write-capable call was interrupted; inspect the workspace, "
+                    "then resume with --retry-blocked"))
+                self.store.event(run_id, "needs_check", task["task_id"], attempt["attempt_id"])
+            elif attempt["role"] == "reviewer":
+                self.store.update_task(task["task_id"], status="awaiting_validation", substate="review_ready")
+            else:
+                self.store.update_task(task["task_id"], status="ready",
+                                       exec_attempts=max(0, task["exec_attempts"] - 1))
+            self.store.event(run_id, "attempt_lost", task["task_id"], attempt["attempt_id"])
+        # A stop between "call returned" and "task updated" leaves a task marked busy with no call
+        # behind it. Put it back in line under the same rule.
+        for task in self.store.tasks(run_id):
+            if self.store.attempts(task_id=task["task_id"], status="running"):
+                continue
+            if task["status"] == "running":
+                if task["spec"]["access"] != "read-only":
+                    self.store.update_task(task["task_id"], status="blocked", status_reason=(
+                        "needs_check: stopped while a write-capable task was being recorded; inspect "
+                        "the workspace, then resume with --retry-blocked"))
+                else:
+                    self.store.update_task(task["task_id"], status="ready",
+                                           exec_attempts=max(0, task["exec_attempts"] - 1))
+            elif task["status"] == "awaiting_validation" and task["substate"] == "review_running":
+                self.store.update_task(task["task_id"], substate="review_ready")
+        if retry_blocked:
+            for task in self.store.tasks(run_id):
+                if task["status"] == "blocked":
+                    self.store.update_task(task["task_id"], status="ready", status_reason="",
+                                           exec_attempts=max(0, task["exec_attempts"] - 1))
+                    self.store.event(run_id, "blocked_retry_approved", task["task_id"])
+        self.store.event(run_id, "resumed")
+        return self.run(run_id)
+
+    # --------------------------------------------------------- loop internals
+    def _stop_reason(self, run_id: str) -> str:
+        run = self.store.run(run_id)
+        if run["cancel_requested"]:
+            return "cancelled"
+        if run["deadline"] and datetime.now(timezone.utc) >= datetime.fromisoformat(run["deadline"]):
+            return "deadline exceeded"
+        return ""
+
+    def _startable(self, run_id: str) -> list[dict[str, Any]]:
+        return [task for task in self.store.tasks(run_id)
+                if task["status"] == "ready"
+                or (task["status"] == "awaiting_validation" and task["substate"] == "review_ready")]
+
+    def _advance(self, run_id: str) -> None:
+        """State changes that need no model call; repeated until nothing moves."""
+        changed = True
+        while changed:
+            changed = False
+            for task in self.store.tasks(run_id):
+                if task["status"] == "waiting_children":
+                    children = self.store.children(task["task_id"])
+                    if children and all(child["status"] in TERMINAL for child in children):
+                        self.store.update_task(task["task_id"], status="ready", substate="synthesize")
+                        self.store.event(run_id, "children_done", task["task_id"],
+                                         children={c["task_id"]: [c["status"], c["acceptance"]] for c in children})
+                        changed = True
+                elif task["status"] == "awaiting_validation" and task["substate"] == "verify":
+                    self._verify(task)
+                    changed = True
+
+    def _needs_review(self, task: dict[str, Any]) -> bool:
+        policy = task["spec"]["review"]
+        if policy != "auto":
+            return policy == "always"
+        return task["depth"] == 0 or task["task_type"] in self.config["review"]["task_types"]
+
+    def _delegation(self, task: dict[str, Any], pending_call: int) -> tuple[bool, str]:
+        """May this task hand out subtasks? `pending_call` is 1 while its own call is not yet counted."""
+        if task["substate"] == "synthesize" or task["delegation_rounds"] >= 1:
+            return False, "this task already delegated once"
+        if task["depth"] >= int(self.limits["max_depth"]):
+            return False, f"depth limit {self.limits['max_depth']} reached"
+        reserve = 1 + (1 if self._needs_review(task) else 0)   # its own synthesis and review
+        if self.store.available(task["task_id"]) - pending_call - reserve < 1:
+            return False, "not enough call budget left"
+        return True, ""
+
+    def _task_dir(self, task: dict[str, Any]) -> Path:
+        run_dir = Path(self.store.run(task["run_id"])["run_dir"])
+        path = run_dir / "tasks" / task["task_id"].rsplit(".", 1)[-1]
+        path.mkdir(parents=True, exist_ok=True)
+        return path
+
+    def _context(self, task: dict[str, Any]) -> tuple[Any, Any]:
+        """Memory and evidence packs for a task, fetched once and kept with the task."""
+        folder = self._task_dir(task)
+        packs: list[Any] = []
+        for name, build in (("memory", lambda: self.memory.context(task["spec"])),
+                            ("evidence", lambda: self._evidence_pack(task))):
+            file = folder / f"{name}_pack.json"
+            if file.is_file():
+                packs.append(json.loads(file.read_text(encoding="utf-8")))
+                continue
+            pack = build()
+            file.write_text(json.dumps(pack, ensure_ascii=False, indent=1), encoding="utf-8")
+            if pack:
+                self.store.event(task["run_id"], f"{name}_pack", task["task_id"], file=str(file),
+                                 errors=pack.get("errors") or [])
+            packs.append(pack)
+        return packs[0], packs[1]
+
+    def _evidence_pack(self, task: dict[str, Any]) -> Any:
+        queries = task["spec"]["evidence"]["queries"]
+        if not queries:
+            return None
+        if not self.evidence.enabled:
+            return {"passages": [], "errors": ["evidence queries were requested but no EvidPort store is "
+                                               "configured; do not cite anything"]}
+        return self.evidence.search(queries)
+
+    def _start(self, task: dict[str, Any]) -> tuple[str, str, Callable[[], Result]] | None:
+        """Begin one model call for a task, or settle the task if it cannot be started."""
+        review = task["status"] == "awaiting_validation"
+        role = "reviewer" if review else ("synthesizer" if task["substate"] == "synthesize" else "worker")
+        if self.store.available(task["task_id"]) < 1:
+            if review:
+                self._finalize(task, "unavailable", "no call budget left for the review")
+            else:
+                self._fail(task, "call budget exhausted")
+            return None
+        try:
+            if review:
+                executor = self._executor_channel(task)
+                route = self.router.route_review(executor)
+            else:
+                route = self.router.route_task(task["task_type"], escalation=task["rework_rounds"])
+        except RoutingError as error:
+            if review:
+                self._finalize(task, "unavailable", f"no reviewer channel: {error}")
+            else:
+                self._fail(task, f"routing failed: {error}")
+            return None
+        max_depth = int(self.limits["max_depth"])
+        if review:
+            prompt = review_prompt(task, max_depth=max_depth, result=task["result"] or {},
+                                   checks=self._round_checks(task), executor=executor)
+            schema = REVIEW_SCHEMA
+        else:
+            memory, evidence = self._context(task)
+            children = self._child_reports(task) if role == "synthesizer" else None
+            prompt = work_prompt(task, max_depth=max_depth, delegation=self._delegation(task, pending_call=1),
+                                 max_children=int(self.limits["max_children"]),
+                                 task_types=[rule["task_type"] for rule in self.config["routing"]["rules"]],
+                                 memory=memory, evidence=evidence, children=children)
+            schema = WORK_SCHEMA
+        out_dir = self._task_dir(task) / f"a{len(self.store.attempts(task_id=task['task_id'])) + 1}_{role}"
+        attempt_id = self.store.insert_attempt(task, role, route, str(out_dir))
+        if review:
+            self.store.update_task(task["task_id"], substate="review_running")
+        else:
+            self.store.update_task(task["task_id"], status="running", exec_attempts=task["exec_attempts"] + 1)
+        self.store.event(task["run_id"], "attempt_started", task["task_id"], attempt_id, role=role, route=route)
+        request = Request(prompt=prompt, schema=schema, model=route["model"], effort=route["effort"],
+                          effort_param=route["effort_param"],
+                          access="read-only" if review else task["spec"]["access"],
+                          workdir=task["spec"]["workdir"], out_dir=str(out_dir),
+                          timeout_s=int(self.limits["call_timeout_s"]),
+                          on_process=lambda process: self._register(attempt_id, process))
+        adapter = self.adapters[route["channel"]]
+
+        def call() -> Result:
+            try:
+                return adapter.run(request)
+            except Exception as error:  # an adapter bug must not take the whole run down
+                return Result(ok=False, error=f"adapter raised {error!r}", kind="exit")
+        return attempt_id, role, call
+
+    def _register(self, attempt_id: str, process: subprocess.Popen) -> None:
+        with self._procs_lock:
+            self._procs[attempt_id] = process
+        self.store.update_attempt(attempt_id, pid=process.pid)
+
+    def _kill_all(self) -> None:
+        with self._procs_lock:
+            for process in self._procs.values():
+                if process.poll() is None:
+                    process.kill()
+
+    def _executor_channel(self, task: dict[str, Any]) -> str:
+        done = [a for a in self.store.attempts(task_id=task["task_id"])
+                if a["role"] != "reviewer" and a["status"] == "succeeded"]
+        return done[-1]["channel"] if done else ""
+
+    # ----------------------------------------------------------------- finish
+    def _finish(self, task_id: str, attempt_id: str, role: str, result: Result, stop: str) -> None:
+        with self._procs_lock:
+            self._procs.pop(attempt_id, None)
+        task = self.store.task(task_id)
+        record = dict(ended_at=now(), duration_s=round(result.duration_s, 2), usage=result.usage,
+                      cost_usd=result.cost_usd, actual=result.actual, error=result.error)
+        if stop:
+            self.store.update_attempt(attempt_id, status="cancelled", **record)
+            self._set_cancelled(task, stop)
+            return
+        schema = REVIEW_SCHEMA if role == "reviewer" else WORK_SCHEMA
+        problems = [] if not result.ok else check_schema(result.data, schema)
+        if not result.ok:
+            status = result.kind if result.kind in ("timeout", "missing", "parse") else "failed"
+        else:
+            status = "invalid_output" if problems else "succeeded"
+        if problems:
+            record["error"] = "; ".join(problems[:6])
+        self.store.update_attempt(attempt_id, status=status, **record)
+        self.store.event(task["run_id"], "attempt_finished", task_id, attempt_id, status=status,
+                         error=record["error"], seconds=record["duration_s"])
+        if role == "reviewer":
+            self._finish_review(task, status, result, record["error"])
+        elif status != "succeeded":
+            feedback = ([{"issue": "Your reply did not match the required JSON: " + record["error"]}]
+                        if status in ("invalid_output", "parse") else [])
+            self._retry_or_fail(task, f"{status}: {record['error']}", feedback)
+        elif result.data["action"] == "delegate":
+            self._delegate(task, result.data)
+        else:
+            self.store.update_task(task_id, result=result.data, status="awaiting_validation", substate="verify")
+
+    def _retry_or_fail(self, task: dict[str, Any], reason: str, feedback: list[dict[str, Any]]) -> None:
+        task = self.store.task(task["task_id"])
+        allowed = int(self.limits["max_attempts"]) + task["rework_rounds"]
+        if task["exec_attempts"] < allowed and self.store.available(task["task_id"]) >= 1:
+            self.store.update_task(task["task_id"], status="ready", feedback=task["feedback"] + feedback)
+            self.store.event(task["run_id"], "retry", task["task_id"], reason=reason)
+        else:
+            self._fail(task, reason)
+
+    def _fail(self, task: dict[str, Any], reason: str, acceptance: str = "none") -> None:
+        self.store.update_task(task["task_id"], status="failed", substate="", status_reason=reason,
+                               acceptance=acceptance)
+        self.store.event(task["run_id"], "task_failed", task["task_id"], reason=reason)
+
+    def _set_cancelled(self, task: dict[str, Any], reason: str) -> None:
+        self.store.update_task(task["task_id"], status="cancelled", substate="", status_reason=reason)
+        self.store.event(task["run_id"], "task_cancelled", task["task_id"], reason=reason)
+
+    def _delegate(self, task: dict[str, Any], data: dict[str, Any]) -> None:
+        subtasks = data["subtasks"]
+        allowed, why = self._delegation(task, pending_call=0)
+        if allowed and not subtasks:
+            allowed, why = False, "no subtasks were given"
+        if allowed and len(subtasks) > int(self.limits["max_children"]):
+            allowed, why = False, f"more than {self.limits['max_children']} subtasks"
+        specs: list[dict[str, Any]] = []
+        budgets: list[int] = []
+        if allowed:
+            parent = task["spec"]
+            for sub in subtasks:
+                specs.append(normalize_spec({
+                    "goal": sub["goal"], "task_type": sub["task_type"], "acceptance": sub["acceptance"],
+                    "access": parent["access"], "workdir": parent["workdir"], "review": "auto",
+                    "memory": {"project": parent["memory"]["project"], "queries": sub["memory_queries"]},
+                    "evidence": {"queries": sub["evidence_queries"]}}))
+            reserve = 1 + (1 if self._needs_review(task) else 0)
+            pool = self.store.available(task["task_id"]) - reserve
+            base, extra = divmod(pool, len(specs))
+            budgets = [base + (1 if i < extra else 0) for i in range(len(specs))]
+            child = {"depth": task["depth"] + 1}
+            need = [1 + (1 if self._needs_review({**child, "spec": s, "task_type": s["task_type"]}) else 0)
+                    for s in specs]
+            if any(have < want for have, want in zip(budgets, need)):
+                allowed, why = False, (f"call budget too small for {len(specs)} subtasks "
+                                       f"({pool} calls to share, {sum(need)} needed)")
+        if not allowed:
+            self.store.event(task["run_id"], "delegation_rejected", task["task_id"], reason=why,
+                             requested=len(subtasks))
+            self._retry_or_fail(task, f"delegation rejected: {why}", [
+                {"issue": f"Your delegation was rejected: {why}. Complete the task yourself and list what "
+                          f"you cannot do under unresolved."}])
+            return
+        ids = [self.store.insert_task(task["run_id"], task["task_id"], task["depth"] + 1, spec, budget)
+               for spec, budget in zip(specs, budgets)]
+        self.store.update_task(task["task_id"], status="waiting_children", delegation_rounds=1,
+                               status_reason=data["summary"])
+        self.store.event(task["run_id"], "delegated", task["task_id"], children=ids, budgets=budgets)
+
+    # ----------------------------------------------------------- verification
+    def _round_checks(self, task: dict[str, Any]) -> list[dict[str, Any]]:
+        return [{"kind": c["kind"], "status": c["status"], **{k: v for k, v in c["detail"].items() if k != "round"}}
+                for c in self.store.checks(task["task_id"]) if c["detail"].get("round") == task["exec_attempts"]]
+
+    def _evidence_status(self, task: dict[str, Any]) -> str:
+        statuses = [c["status"] for c in self._round_checks(task) if c["kind"] != "review"]
+        return max(statuses, key=_SEVERITY.__getitem__) if statuses else "none"
+
+    def _verify(self, task: dict[str, Any]) -> None:
+        """Deterministic checks on a finished result: EvidPort per cited claim, Validator per record."""
+        run_id, task_id, spec, result = task["run_id"], task["task_id"], task["spec"], task["result"]
+        round_no = task["exec_attempts"]
+        findings: list[dict[str, Any]] = []
+
+        def record(kind: str, status: str, detail: dict[str, Any]) -> None:
+            self.store.add_check(run_id, task_id, kind, status, {**detail, "round": round_no})
+
+        cited = [c for c in result["claims"] if c["citation"].strip()]
+        for claim in result["claims"]:
+            if not claim["citation"].strip():
+                record("claim", "rejected", {"claim": claim["text"], "reason": "claim without a citation"})
+                findings.append({"issue": f"Claim without a citation: {claim['text'][:200]!r}. Cite a listed "
+                                          f"passage or move it to unresolved."})
+        for claim in cited:
+            if not self.evidence.enabled:
+                record("evidport_check", "operational_error",
+                       {"claim": claim["text"], "citation": claim["citation"],
+                        "reason": "no EvidPort store is configured, so the citation was not checked"})
+                continue
+            verdict = self.evidence.check(claim["citation"], claim["quote"])
+            record("evidport_check", verdict["status"], {"claim": claim["text"], **verdict})
+            if verdict["status"] == "rejected":
+                hint = f" Stored text that could be meant: {verdict['suggested_quotes']}" \
+                    if verdict.get("suggested_quotes") else ""
+                findings.append({"issue": f"Citation {claim['citation']} rejected: {verdict['reason']}.{hint}"})
+        if spec["evidence"]["required"] and not cited:
+            record("claim", "rejected", {"reason": "the task requires cited evidence; no claim carries a citation"})
+            findings.append({"issue": "This task requires cited evidence, but no claim carries a citation."})
+        for path in spec["validator"]["records"]:
+            if not self.validator.enabled:
+                record("validator", "operational_error", {"record": path, "reason": "Validator is not enabled"})
+                continue
+            verdict = self.validator.validate(path, str(self._task_dir(task) / "validator"))
+            record("validator", verdict["status"], verdict)
+            if verdict["status"] == "rejected":
+                findings.append({"issue": f"Validator rejected {path}: {verdict['findings'][:5]}"})
+
+        task = self.store.task(task_id)
+        if self._evidence_status(task) == "rejected":
+            self._rework_or_fail(task, findings, "evidence check rejected the result")
+        elif self._needs_review(task):
+            self.store.update_task(task_id, substate="review_ready")
+        else:
+            self._finalize(task, None, "")
+
+    def _rework_or_fail(self, task: dict[str, Any], findings: list[dict[str, Any]], reason: str) -> None:
+        if task["rework_rounds"] < int(self.limits["max_rework"]) and self.store.available(task["task_id"]) >= 1:
+            substate = "synthesize" if self.store.children(task["task_id"]) else ""
+            self.store.update_task(task["task_id"], status="ready", substate=substate,
+                                   rework_rounds=task["rework_rounds"] + 1, feedback=task["feedback"] + findings)
+            self.store.event(task["run_id"], "rework", task["task_id"], reason=reason, findings=len(findings))
+        else:
+            self._fail(task, f"{reason}; no rework left", acceptance="rejected")
+
+    def _finish_review(self, task: dict[str, Any], status: str, result: Result, error: str) -> None:
+        if status != "succeeded":
+            self.store.add_check(task["run_id"], task["task_id"], "review", "operational_error",
+                                 {"reason": error, "round": task["exec_attempts"]})
+            self._finalize(task, "unavailable", f"the review call did not complete: {error}")
+            return
+        verdict = result.data
+        self.store.add_check(task["run_id"], task["task_id"], "review", verdict["verdict"],
+                             {"summary": verdict["summary"], "findings": verdict["findings"],
+                              "round": task["exec_attempts"]})
+        if verdict["verdict"] == "revise":
+            findings = [{"issue": f["issue"]} for f in verdict["findings"]] or [{"issue": verdict["summary"]}]
+            self._rework_or_fail(task, findings, "the reviewer asked for a revision")
+        else:
+            self._finalize(task, verdict["verdict"], verdict["summary"])
+
+    def _finalize(self, task: dict[str, Any], verdict: str | None, note: str) -> None:
+        """Execution is over. Record separately how far the result was accepted."""
+        evidence = self._evidence_status(task)
+        if verdict == "accept":
+            acceptance = "accepted" if evidence in ("none", "admitted") else "review_required"
+        elif verdict in ("escalate", "unavailable"):
+            acceptance = "review_required"
+        else:   # nobody reviewed it
+            acceptance = "not_reviewed" if evidence in ("none", "admitted") else "review_required"
+        if acceptance == "review_required" and evidence not in ("none", "admitted"):
+            note = (note + " " if note else "") + f"evidence status: {evidence}"
+        self.store.update_task(task["task_id"], status="succeeded", substate="", acceptance=acceptance,
+                               status_reason=note)
+        (self._task_dir(task) / "result.json").write_text(
+            json.dumps({"task_id": task["task_id"], "acceptance": acceptance, "note": note,
+                        "result": task["result"], "checks": self._round_checks(task)},
+                       ensure_ascii=False, indent=1), encoding="utf-8")
+        self.store.event(task["run_id"], "task_finished", task["task_id"], acceptance=acceptance, note=note)
+
+    def _child_reports(self, task: dict[str, Any]) -> list[dict[str, Any]]:
+        reports = []
+        for child in self.store.children(task["task_id"]):
+            result = child["result"] or {}
+            checks = {c.get("citation"): c["status"] for c in self._round_checks(child) if c.get("citation")}
+            reports.append({
+                "task_id": child["task_id"], "goal": child["goal"], "status": child["status"],
+                "acceptance": child["acceptance"], "note": child["status_reason"],
+                "summary": result.get("summary", ""), "result": (result.get("result") or "")[:6000],
+                "claims": [{**claim, "evidence_check": checks.get(claim["citation"], "not checked")}
+                           for claim in result.get("claims", [])],
+                "unresolved": result.get("unresolved", [])})
+        return reports
+
+    # ------------------------------------------------------------------ close
+    def _close(self, run_id: str, stop: str) -> dict[str, Any]:
+        run = self.store.run(run_id)
+        root = self.store.task(run["root_task_id"])
+        if stop:
+            status = "cancelled" if stop == "cancelled" else "deadline_exceeded"
+        elif root["status"] == "succeeded":
+            status = "completed"
+        elif root["status"] == "failed":
+            status = "failed"
+        else:
+            status = "blocked"
+        self.store.update_run(run_id, status=status)
+        self.store.event(run_id, "run_closed", root["task_id"], status=status, acceptance=root["acceptance"])
+        from .report import summarize, write_report   # local import: report reads the store only
+        summary = summarize(self.store, run_id)
+        write_report(self.store, run_id, summary)
+        return summary
