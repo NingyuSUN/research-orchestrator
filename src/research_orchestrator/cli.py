@@ -66,16 +66,19 @@ def cmd_run(args: argparse.Namespace) -> int:
         spec = {"goal": args.goal}
     else:
         raise EngineError("give --task FILE or --goal TEXT")
-    for key in ("task_type", "workdir", "review"):
+    for key in ("task_type", "workdir", "review", "delegate", "difficulty"):
         if getattr(args, key):
             spec[key] = getattr(args, key)
     store = _store(config)
     engine = Engine(config, store, build_adapters(config))
     run_id = engine.create_run(spec)
     print(f"run {run_id} started", file=sys.stderr)
-    summary = engine.run(run_id)
+    summary = engine.run(run_id, plan_only=args.plan_only)
     _print_summary(summary, args.json)
-    return 0 if summary["status"] == "completed" else 1
+    if summary["status"] == "planned":
+        print(f"the split is laid out and nothing below the lead has run; continue with: ro resume {run_id}",
+              file=sys.stderr)
+    return 0 if summary["status"] in ("completed", "planned") else 1
 
 
 def _stored_engine(args: argparse.Namespace, run_id: str) -> tuple[Engine, Store]:
@@ -103,7 +106,7 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 def cmd_resume(args: argparse.Namespace) -> int:
     engine, _ = _stored_engine(args, args.run_id)
-    summary = engine.resume(args.run_id, retry_blocked=args.retry_blocked)
+    summary = engine.resume(args.run_id, retry_blocked=args.retry_blocked, retry_failed=args.retry_failed)
     _print_summary(summary, args.json)
     return 0 if summary["status"] == "completed" else 1
 
@@ -132,6 +135,11 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--task-type", dest="task_type")
     run.add_argument("--workdir")
     run.add_argument("--review", choices=["auto", "always", "never"])
+    run.add_argument("--delegate", choices=["auto", "never", "require"],
+                     help="auto: the lead decides; require: a long task that must be split; never: one worker")
+    run.add_argument("--difficulty", choices=["routine", "hard"], help="hard raises the effort one step")
+    run.add_argument("--plan-only", action="store_true", dest="plan_only",
+                     help="Stop after the lead has split the task; inspect it, then `ro resume`")
     run.add_argument("--max-calls", type=int, dest="max_calls")
     run.add_argument("--max-depth", type=int, dest="max_depth")
     run.add_argument("--deadline", type=int, help="Wall-clock limit for the run, in seconds")
@@ -148,6 +156,9 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "resume":
             sub.add_argument("--retry-blocked", action="store_true",
                              help="Also retry tasks held for a manual check; use after you have checked them")
+            sub.add_argument("--retry-failed", action="store_true",
+                             help="Also retry failed tasks, keeping finished subtasks; use after you have "
+                                  "looked at why they failed")
         sub.set_defaults(func=func)
     commands.add_parser("list", help="List runs").set_defaults(func=cmd_list)
     return parser

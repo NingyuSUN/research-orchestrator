@@ -59,16 +59,23 @@ class Router:
         if skipped:
             reason += f"; skipped {skipped}"
         if escalation:
-            reason += f"; effort raised {escalation} step(s) after an earlier attempt"
+            reason += f"; effort raised {escalation} step(s)"
+        if rule.get("note"):
+            reason += f"; rule source: {rule['note']}"
         return {"channel": chosen, "model": model or "cli-default", "effort": level,
                 "effort_param": actual, "candidates": candidates, "skipped": skipped,
                 "independent": independent, "reason": reason}
 
-    def route_task(self, task_type: str, escalation: int = 0) -> dict[str, Any]:
+    def route_task(self, task_type: str, escalation: int = 0, hard: bool = False) -> dict[str, Any]:
+        """`escalation` counts revisions already asked for; `hard` is the difficulty mark set by
+        the lead. Each raises the effort one step above the starting level of the rule."""
         rule = self._rule(task_type)
         note = "" if rule["task_type"] == task_type else f" (no rule for {task_type!r}, used 'general')"
-        route = self._pick(rule, escalation, None, f"task type {task_type!r}{note}")
-        return route
+        purpose = f"task type {task_type!r}{note}" + (", marked hard" if hard else "")
+        return self._pick(rule, escalation + (1 if hard else 0), None, purpose)
+
+    def task_types(self) -> dict[str, str]:
+        return {rule["task_type"]: rule.get("describe", "") for rule in self.config["routing"]["rules"]}
 
     def route_review(self, executor_channel: str) -> dict[str, Any]:
         return self._pick(self.config["routing"]["review"], 0, executor_channel, "independent review")

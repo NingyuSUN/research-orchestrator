@@ -15,12 +15,42 @@ It connects three components that already exist and stay independent:
 Status: version 0.1, private, local only. See [PROJECT_INDEX.md](PROJECT_INDEX.md) for what has
 been verified and what has not.
 
+## How a task is handed out
+
+The design follows what [RAO](https://tuva.ai/rao) shows for subagent orchestration: one question
+becomes a few steps of different kinds that run side by side, each step works from the same
+project memory, and reusable playbooks carry the house rules for each kind of work. RAO's page
+gives no detail on models, effort or limits; those parts are this project's own.
+
+1. **The lead decides.** A root task without a type is routed as `manage`. The lead either does
+   the task or returns a split. Its playbook tells it to split when the task has two or more
+   separable parts of different kinds, and to do the task itself otherwise. `--delegate require`
+   marks a long task that must be split (a direct answer is sent back once); `--delegate never`
+   forces one worker.
+2. **Each part is labelled.** A subtask carries a type (`literature`, `analysis`, `code`,
+   `figure`, `writing`, `general`), a difficulty (`routine` or `hard`) and the ids of the steps it
+   depends on. A type with no routing rule is a protocol error.
+3. **The program routes it.** Type picks the channel and the starting effort from the rule table;
+   `hard` adds one effort step; a revision adds another. The lead does not choose the model.
+4. **Independent parts run in parallel; dependent parts wait.** A step starts when the steps it
+   depends on have succeeded and receives their results. If one of them failed, the step is not
+   run and is reported as failed. Circular or unknown dependencies are refused.
+5. **Results come back up.** The lead combines them and may open one follow-up round for a named
+   gap. Then an independent reviewer judges the combined result.
+6. **You can look before it runs.** `ro run --plan-only` stops after the split.
+   `python tools/show_plan.py` prints each part with its channel, effort and call budget;
+   `ro resume <run_id>` carries on.
+
+Playbooks live in `skills/<task_type>.md` and are sent with every task of that type. Edit them to
+change how a kind of work is done; edit `routing.rules` to change who does it.
+
 ## What the program enforces
 
 These are limits in code, not requests in a prompt.
 
-- **Depth and width.** The root is depth 0. A task at `max_depth` cannot delegate, and a task
-  delegates at most once, to at most `max_children` subtasks.
+- **Depth and width.** The root is depth 0. A task at `max_depth` cannot delegate, a task
+  delegates in at most `max_delegation_rounds` rounds (default 2), and each round has at most
+  `max_children` subtasks.
 - **Call budget.** `max_calls` covers every model call in the tree, reviews included. A parent
   keeps back what it needs for its own synthesis and review and shares the rest among its
   children; subtasks never each receive the full budget.
@@ -62,6 +92,8 @@ A task is a JSON file:
   "workdir": "C:/path/outside/cloud/drives",
   "access": "read-only",
   "review": "auto",
+  "delegate": "auto",
+  "difficulty": "routine",
   "memory": {"project": "canine", "queries": ["panel budget"], "index_path": null},
   "evidence": {"queries": ["sample size"], "required": true},
   "validator": {"records": ["path/to/record.json"]}
@@ -80,7 +112,20 @@ the exact command line and the raw output.
 | `gemini` | none yet | routing may name it; it is skipped with the reason recorded |
 
 Routing is a rule table in the configuration: task type to an ordered list of channels and a
-starting effort. The first usable channel is taken and the candidates, skips and reason are
+starting effort.
+
+| Task type | Channels, in order | Starting effort | Where the rule comes from |
+|---|---|---|---|
+| `manage` | codex, claude | high | working split from the plan of 2026-11-18 |
+| `literature` | gemini, claude, codex | medium | same |
+| `code` | claude, codex | medium | same |
+| `analysis` | codex, claude | high | default, not measured |
+| `figure` | codex, claude | medium | default, not measured |
+| `writing` | claude, codex | medium | default, not measured |
+| `general` | codex, claude | medium | fallback |
+| review | claude, gemini, codex | high | a different channel from the work when possible |
+
+The first usable channel is taken and the candidates, skips, rule source and reason are
 stored with the attempt. The reviewer is a different channel whenever one is usable; if not,
 the attempt is flagged as reviewed by the same channel.
 
@@ -88,6 +133,10 @@ the attempt is flagged as reviewed by the same channel.
 
 - Model routing is rule-based. Nothing here shows that a multi-model run is better or cheaper
   than a single model; that comparison has not been run.
+- Whether a task is "long" is the lead model's judgement, or yours through `--delegate require`.
+  The program does not measure task size. Type and difficulty labels on subtasks are also the
+  lead's judgement; the program only checks that the type has a rule.
+- Routing does not learn from past results.
 - Claims are checked for an exact, admitted quotation. That settles transcription, not whether
   the quotation supports the claim or the claim is true.
 - Building a Validator record from a free-text claim is not automated; a task names record

@@ -36,20 +36,32 @@ def _obj(props: dict[str, Any]) -> dict[str, Any]:
             "required": list(props), "properties": props}
 
 
-WORK_SCHEMA: dict[str, Any] = _obj({
-    "action": {"type": "string", "enum": ["complete", "delegate"]},
-    "summary": _STR,
-    "result": _STR,
-    "claims": {"type": "array", "items": _obj({"text": _STR, "citation": _STR, "quote": _STR})},
-    "unresolved": _STR_LIST,
-    "subtasks": {"type": "array", "items": _obj({
-        "goal": _STR,
-        "task_type": _STR,
-        "acceptance": _STR_LIST,
-        "evidence_queries": _STR_LIST,
-        "memory_queries": _STR_LIST,
-    })},
-})
+DIFFICULTY = ("routine", "hard")
+DEFAULT_TASK_TYPES = ("manage", "literature", "analysis", "code", "figure", "writing", "general")
+
+
+def work_schema(task_types: list[str] | tuple[str, ...]) -> dict[str, Any]:
+    """The reply format for workers. A subtask's type must be one the router has a rule for."""
+    return _obj({
+        "action": {"type": "string", "enum": ["complete", "delegate"]},
+        "summary": _STR,
+        "result": _STR,
+        "claims": {"type": "array", "items": _obj({"text": _STR, "citation": _STR, "quote": _STR})},
+        "unresolved": _STR_LIST,
+        "subtasks": {"type": "array", "items": _obj({
+            "id": _STR,                                   # short label, e.g. "s1"
+            "goal": _STR,
+            "task_type": {"type": "string", "enum": list(task_types)},
+            "difficulty": {"type": "string", "enum": list(DIFFICULTY)},
+            "depends_on": _STR_LIST,                      # ids of subtasks whose results this one needs
+            "acceptance": _STR_LIST,
+            "evidence_queries": _STR_LIST,
+            "memory_queries": _STR_LIST,
+        })},
+    })
+
+
+WORK_SCHEMA: dict[str, Any] = work_schema(DEFAULT_TASK_TYPES)
 
 REVIEW_SCHEMA: dict[str, Any] = _obj({
     "verdict": {"type": "string", "enum": ["accept", "revise", "escalate"]},
@@ -127,6 +139,12 @@ def normalize_spec(spec: dict[str, Any]) -> dict[str, Any]:
     review = spec.get("review", "auto")
     if review not in ("auto", "always", "never"):
         raise ValueError("review must be auto, always or never")
+    difficulty = spec.get("difficulty", "routine")
+    if difficulty not in DIFFICULTY:
+        raise ValueError(f"difficulty must be one of {DIFFICULTY}")
+    delegate = spec.get("delegate", "auto")
+    if delegate not in ("auto", "never", "require"):
+        raise ValueError("delegate must be auto, never or require")
     memory = dict(spec.get("memory") or {})
     evidence = dict(spec.get("evidence") or {})
     validator = dict(spec.get("validator") or {})
@@ -138,6 +156,10 @@ def normalize_spec(spec: dict[str, Any]) -> dict[str, Any]:
         "access": access,
         "workdir": spec.get("workdir"),
         "review": review,
+        "difficulty": difficulty,
+        "delegate": delegate,
+        "label": str(spec.get("label") or ""),
+        "depends_on": [str(x) for x in spec.get("depends_on") or []],   # task ids, set by the engine
         "memory": {"project": memory.get("project"),
                    "queries": [str(x) for x in memory.get("queries") or []],
                    "index_path": memory.get("index_path")},

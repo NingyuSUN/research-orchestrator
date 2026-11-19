@@ -20,10 +20,15 @@ def done(result: str = "ok", claims: list | None = None, unresolved: list | None
             "unresolved": unresolved or [], "subtasks": []}
 
 
-def delegate(*goals: str, task_type: str = "general") -> dict[str, Any]:
+def sub(goal: str, id: str | None = None, task_type: str = "general", difficulty: str = "routine",
+        depends_on: list[str] | None = None) -> dict[str, Any]:
+    return {"id": id or goal.replace(" ", "_"), "goal": goal, "task_type": task_type, "difficulty": difficulty,
+            "depends_on": depends_on or [], "acceptance": [], "evidence_queries": [], "memory_queries": []}
+
+
+def delegate(*parts: Any, task_type: str = "general") -> dict[str, Any]:
     return {"action": "delegate", "summary": "split", "result": "", "claims": [], "unresolved": [],
-            "subtasks": [{"goal": g, "task_type": task_type, "acceptance": [], "evidence_queries": [],
-                          "memory_queries": []} for g in goals]}
+            "subtasks": [part if isinstance(part, dict) else sub(part, task_type=task_type) for part in parts]}
 
 
 def review(verdict: str = "accept", *issues: str) -> dict[str, Any]:
@@ -72,6 +77,7 @@ class Case(unittest.TestCase):
 
     def start(self, engine: Engine, **spec: Any) -> dict[str, Any]:
         spec.setdefault("goal", "root")
+        spec.setdefault("task_type", "general")
         spec.setdefault("workdir", self.tmp.name)
         self.run_id = engine.create_run(spec)
         return engine.run(self.run_id)
@@ -155,11 +161,13 @@ class Delegation(Case):
         self.assertEqual(self.tasks()["child"]["result"]["result"], "did it myself")
 
     def test_a_tree_that_always_delegates_stays_inside_every_limit(self) -> None:
-        engine, _, _ = self.build(lambda r: review() if is_review(r) else delegate("a", "b", "c"),
-                                  {"max_calls": 10, "max_depth": 2})
+        count = iter(range(10 ** 6))
+        engine, _, _ = self.build(
+            lambda r: review() if is_review(r) else delegate(f"part {next(count)}"),
+            {"max_calls": 14, "max_depth": 2})
         summary = self.start(engine)
-        self.assertLessEqual(summary["calls_used"], 10)
-        self.assertLessEqual(max(t["depth"] for t in self.store.tasks(self.run_id)), 2)
+        self.assertLessEqual(summary["calls_used"], 14)
+        self.assertEqual(max(t["depth"] for t in self.store.tasks(self.run_id)), 2)
         self.assertEqual(summary["status"], "failed")       # it never produced a result
 
     def test_too_many_subtasks_are_refused(self) -> None:
@@ -168,6 +176,168 @@ class Delegation(Case):
         self.start(engine, review="never")
         self.assertEqual(len(self.store.tasks(self.run_id)), 1)
         self.assertIn("delegation_rejected", self.kinds())
+
+
+class Allocation(Case):
+    """How a lead's split is turned into scheduled, routed work."""
+
+    def lead(self, *parts: Any, tail: Any = None) -> Any:
+        def responder(request: Request) -> Any:
+            if is_review(request):
+                return review()
+            if "RESULTS FROM YOUR SUBTASKS" in request.prompt:
+                return tail(request) if tail else done("combined")
+            return delegate(*parts) if goal_of(request) == "root" else done("result of " + goal_of(request))
+        return responder
+
+    def test_a_step_waits_for_the_step_it_depends_on_and_receives_its_result(self) -> None:
+        engine, work, _ = self.build(self.lead(sub("fit", "s1"), sub("plot", "s2", depends_on=["s1"]),
+                                               sub("search", "s3")), {"max_parallel": 3})
+        summary = self.start(engine, review="never")
+        order = [goal_of(r) for r in work.requests]
+        self.assertEqual(summary["status"], "completed")
+        self.assertLess(order.index("fit"), order.index("plot"))
+        plot = next(r for r in work.requests if goal_of(r) == "plot")
+        self.assertIn("RESULTS OF THE STEPS THIS TASK DEPENDS ON", plot.prompt)
+        self.assertIn("result of fit", plot.prompt)
+        search = next(r for r in work.requests if goal_of(r) == "search")
+        self.assertNotIn("RESULTS OF THE STEPS", search.prompt)
+
+    def test_a_step_is_not_run_when_what_it_depends_on_failed(self) -> None:
+        def responder(request: Request) -> Any:
+            if "RESULTS FROM YOUR SUBTASKS" in request.prompt:
+                return done("partial", unresolved=["fit failed"])
+            if goal_of(request) == "root":
+                return delegate(sub("fit", "s1"), sub("plot", "s2", depends_on=["s1"]))
+            if goal_of(request) == "fit":
+                raise RuntimeError("no convergence")
+            return done()
+        engine, work, _ = self.build(responder)
+        self.start(engine, review="never")
+        tasks = self.tasks()
+        self.assertEqual((tasks["fit"]["status"], tasks["plot"]["status"]), ("failed", "failed"))
+        self.assertIn("depends on s1", tasks["plot"]["status_reason"])
+        self.assertNotIn("plot", [goal_of(r) for r in work.requests])
+
+    def test_a_split_with_broken_dependencies_is_refused(self) -> None:
+        cases = {
+            "circle": (sub("a", "s1", depends_on=["s2"]), sub("b", "s2", depends_on=["s1"])),
+            "not a subtask": (sub("a", "s1", depends_on=["s9"]),),
+            "its own id": (sub("a", "s1"), sub("b", "s1")),
+        }
+        for expected, parts in cases.items():
+            with self.subTest(expected):
+                engine, _, _ = self.build(
+                    lambda r, parts=parts: done() if "rejected" in r.prompt else delegate(*parts))
+                self.start(engine, review="never")
+                self.assertEqual(len(self.store.tasks(self.run_id)), 1)
+                reason = next(e["data"]["reason"] for e in self.store.events(self.run_id)
+                              if e["kind"] == "delegation_rejected")
+                self.assertIn(expected, reason)
+
+    def test_type_and_difficulty_decide_channel_and_effort(self) -> None:
+        engine, work, check = self.build(self.lead(
+            sub("read papers", "s1", task_type="literature"),
+            sub("hard stats", "s2", task_type="analysis", difficulty="hard"),
+            sub("tidy text", "s3", task_type="writing")), {"max_calls": 20})
+        self.start(engine, review="never")
+        sent = {goal_of(r): (name, r.effort) for name, adapter in (("codex", work), ("claude", check))
+                for r in adapter.requests if not is_review(r)}
+        self.assertEqual(sent["read papers"], ("claude", "medium"))      # gemini is not usable here
+        self.assertEqual(sent["hard stats"], ("codex", "xhigh"))         # analysis starts high, hard adds one
+        self.assertEqual(sent["tidy text"], ("claude", "medium"))
+        plan = next(e["data"]["plan"] for e in self.store.events(self.run_id) if e["kind"] == "delegated")
+        self.assertEqual([(p["id"], p["channel"], p["effort"]) for p in plan],
+                         [("s1", "claude", "medium"), ("s2", "codex", "xhigh"), ("s3", "claude", "medium")])
+
+    def test_a_subtask_type_without_a_routing_rule_is_a_protocol_error(self) -> None:
+        engine, work, _ = self.build(lambda r: delegate(sub("x", task_type="astrology")), {"max_attempts": 1})
+        summary = self.start(engine, review="never")
+        self.assertEqual((summary["status"], summary["attempts"][0]["status"]), ("failed", "invalid_output"))
+
+    def test_a_root_task_without_a_type_is_routed_as_the_lead(self) -> None:
+        engine, work, _ = self.build(lambda r: done())
+        self.run_id = engine.create_run({"goal": "root", "workdir": self.tmp.name, "review": "never"})
+        engine.run(self.run_id)
+        self.assertEqual((self.store.tasks(self.run_id)[0]["task_type"], work.requests[0].effort),
+                         ("manage", "high"))
+        self.assertIn("PLAYBOOK FOR 'manage' TASKS", work.requests[0].prompt)
+
+    def test_the_lead_may_add_one_follow_up_round_and_no_more(self) -> None:
+        rounds = iter([delegate(sub("gap", "s2")), delegate(sub("again", "s3")), done("final")])
+        engine, work, _ = self.build(self.lead(sub("first", "s1"), tail=lambda r: next(rounds)),
+                                     {"max_calls": 20})
+        summary = self.start(engine, review="never")
+        self.assertEqual((summary["status"], summary["result"]["result"]), ("completed", "final"))
+        self.assertEqual(sorted(self.tasks()), ["first", "gap", "root"])      # "again" was refused
+        self.assertIn("delegation rounds", next(e["data"]["reason"] for e in self.store.events(self.run_id)
+                                                if e["kind"] == "delegation_rejected"))
+
+    def test_a_task_marked_to_be_split_is_sent_back_when_answered_directly(self) -> None:
+        def responder(request: Request) -> Any:
+            if "RESULTS FROM YOUR SUBTASKS" in request.prompt or goal_of(request) != "root":
+                return done("combined")
+            return delegate("part") if "marked to be split" in request.prompt else done("did it alone")
+        engine, _, _ = self.build(responder)
+        summary = self.start(engine, review="never", delegate="require")
+        self.assertIn("direct_answer_refused", self.kinds())
+        self.assertEqual((summary["result"]["result"], len(self.tasks())), ("combined", 2))
+
+    def test_a_task_marked_not_to_be_split_cannot_delegate(self) -> None:
+        engine, work, _ = self.build(lambda r: done() if "not to be split" in r.prompt else delegate("part"))
+        summary = self.start(engine, review="never", delegate="never")
+        self.assertEqual((summary["status"], len(self.tasks())), ("completed", 1))
+
+    def test_plan_only_stops_before_any_subtask_runs_and_resume_continues(self) -> None:
+        engine, work, _ = self.build(self.lead(sub("a", "s1"), sub("b", "s2", depends_on=["s1"])))
+        self.run_id = engine.create_run({"goal": "root", "workdir": self.tmp.name, "review": "never",
+                                         "task_type": "general"})
+        summary = engine.run(self.run_id, plan_only=True)
+        self.assertEqual((summary["status"], len(work.requests)), ("planned", 1))
+        self.assertEqual([(t["label"], t["status"], t["depends_on"]) for t in summary["tasks"][1:]],
+                         [("s1", "ready", []), ("s2", "pending", ["t2"])])
+        summary = engine.resume(self.run_id)
+        self.assertEqual((summary["status"], len(work.requests)), ("completed", 4))
+
+    def test_subtasks_share_the_project_index_of_their_parent(self) -> None:
+        index = Path(self.tmp.name) / "PROJECT_INDEX.md"
+        index.write_text("current goal: panel v2", encoding="utf-8")
+        engine, work, _ = self.build(self.lead(sub("a", "s1")))
+        self.start(engine, review="never", memory={"index_path": str(index)})
+        child = next(r for r in work.requests if goal_of(r) == "a")
+        self.assertIn("current goal: panel v2", child.prompt)
+
+
+    def test_a_failed_call_while_combining_results_can_still_be_retried(self) -> None:
+        replies = iter([RuntimeError("network"), done("combined")])
+
+        def tail(request: Request) -> Any:
+            reply = next(replies)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+        engine, _, _ = self.build(self.lead(sub("a", "s1"), tail=tail))
+        summary = self.start(engine, review="never")
+        self.assertEqual((summary["status"], summary["result"]["result"]), ("completed", "combined"))
+
+
+    def test_a_refused_follow_up_round_does_not_throw_away_finished_subtasks(self) -> None:
+        """Seen in a real run: the lead asked for a follow-up the budget could not cover."""
+        def tail(request: Request) -> Any:
+            if "Your delegation was rejected" in request.prompt:
+                return done("combined without the follow-up", unresolved=["gap left open"])
+            return delegate(sub("gap", "s9", task_type="analysis"))       # reviewed type: needs 2 calls
+        engine, _, _ = self.build(self.lead(sub("a", "s1"), sub("b", "s2"), tail=tail), {"max_calls": 5})
+        summary = self.start(engine, review="never", delegate="require")
+        self.assertIn("delegation_rejected", self.kinds())
+        self.assertEqual((summary["status"], summary["result"]["result"]),
+                         ("completed", "combined without the follow-up"))
+
+    def test_the_lead_is_told_how_many_calls_it_can_hand_out(self) -> None:
+        engine, work, _ = self.build(self.lead(sub("a", "s1")), {"max_calls": 9})
+        self.start(engine)
+        self.assertIn("Call budget for subtasks: 6 in total", work.requests[0].prompt)   # 9 - 1 - 2 kept back
+        self.assertIn("manage, literature, analysis", work.requests[0].prompt)
 
 
 class Failures(Case):
@@ -306,6 +476,38 @@ class Recovery(Case):
         self.assertIn("needs_check", summary["note"])
         summary = engine.resume(self.run_id, retry_blocked=True)
         self.assertEqual((summary["status"], len(work.requests)), ("completed", 1))
+
+    def test_an_interrupted_review_is_rerun_even_when_the_task_may_write(self) -> None:
+        engine, work, check = self.build(lambda r: review() if is_review(r) else done())
+        self.run_id = engine.create_run({"goal": "root", "workdir": self.tmp.name, "task_type": "general",
+                                         "access": "workspace-write"})
+        task = self.store.tasks(self.run_id)[0]
+        self.store.update_task(task["task_id"], status="awaiting_validation", substate="review_running",
+                               result=done(), exec_attempts=1)
+        attempt = self.store.insert_attempt(task, "reviewer", engine.router.route_review("codex"), self.tmp.name)
+        self.store.update_attempt(attempt, pid=2 ** 22 + 12345)
+        summary = engine.resume(self.run_id)
+        self.assertEqual((summary["status"], summary["acceptance"]), ("completed", "accepted"))
+        self.assertEqual(len(work.requests), 0)             # the work itself is not repeated
+
+    def test_a_failed_lead_can_be_retried_without_repeating_its_subtasks(self) -> None:
+        state = {"broken": True}
+
+        def responder(request: Request) -> Any:
+            if "RESULTS FROM YOUR SUBTASKS" in request.prompt:
+                if state["broken"]:
+                    raise RuntimeError("service down")
+                return done("combined")
+            return delegate("child A", "child B") if goal_of(request) == "root" else done()
+        engine, work, _ = self.build(responder)
+        summary = self.start(engine, review="never")
+        self.assertEqual(summary["status"], "failed")
+        children_runs = sum(goal_of(r).startswith("child") for r in work.requests)
+        state["broken"] = False
+        self.assertEqual(engine.resume(self.run_id)["status"], "failed")          # not without approval
+        summary = engine.resume(self.run_id, retry_failed=True)
+        self.assertEqual((summary["status"], summary["result"]["result"]), ("completed", "combined"))
+        self.assertEqual(sum(goal_of(r).startswith("child") for r in work.requests), children_runs)
 
     def test_finished_tasks_are_not_run_again_on_resume(self) -> None:
         engine, work, _ = self.build(lambda r: done())

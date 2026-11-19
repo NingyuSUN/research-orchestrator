@@ -16,12 +16,14 @@ class ConfigError(ValueError):
 
 DEFAULTS: dict[str, Any] = {
     "state_dir": "state",
+    "skills_dir": "skills",       # one <task_type>.md playbook per task type, sent with the task
     "limits": {
         "max_depth": 2,          # root is depth 0; at most two parent->child edges
         "max_children": 4,
         "max_calls": 12,         # every model call in the whole tree, reviews included
         "max_attempts": 2,       # executions of one task before it fails
         "max_rework": 1,         # extra rounds after evidence/review findings
+        "max_delegation_rounds": 2,   # a lead may add one follow-up round after seeing results
         "max_parallel": 2,
         "call_timeout_s": 900,
         "deadline_s": 0,         # 0 = no wall-clock limit for the run
@@ -56,12 +58,30 @@ DEFAULTS: dict[str, Any] = {
     },
     "routing": {
         # First available channel wins; the reason and the full candidate list are recorded.
+        # `describe` is shown to the lead so it can label subtasks; `note` says where the rule
+        # comes from and is stored with every routing decision.
         "rules": [
-            {"task_type": "manage", "channels": ["codex", "claude"], "effort": "high"},
-            {"task_type": "code", "channels": ["claude", "codex"], "effort": "medium"},
-            {"task_type": "literature", "channels": ["gemini", "claude", "codex"], "effort": "medium"},
-            {"task_type": "analysis", "channels": ["codex", "claude"], "effort": "high"},
-            {"task_type": "general", "channels": ["codex", "claude"], "effort": "medium"},
+            {"task_type": "manage", "channels": ["codex", "claude"], "effort": "high",
+             "describe": "split a large task, coordinate the parts and combine their results",
+             "note": "lead role; working split from the plan of 2026-11-18"},
+            {"task_type": "literature", "channels": ["gemini", "claude", "codex"], "effort": "medium",
+             "describe": "find, read and quote published sources",
+             "note": "working split from the plan of 2026-11-18"},
+            {"task_type": "analysis", "channels": ["codex", "claude"], "effort": "high",
+             "describe": "statistics, modelling, interpreting data or results",
+             "note": "default; not measured"},
+            {"task_type": "code", "channels": ["claude", "codex"], "effort": "medium",
+             "describe": "write, change or debug code",
+             "note": "working split from the plan of 2026-11-18"},
+            {"task_type": "figure", "channels": ["codex", "claude"], "effort": "medium",
+             "describe": "make or redraw a figure from data",
+             "note": "default; not measured"},
+            {"task_type": "writing", "channels": ["claude", "codex"], "effort": "medium",
+             "describe": "draft or revise text, summaries and reports",
+             "note": "default; not measured"},
+            {"task_type": "general", "channels": ["codex", "claude"], "effort": "medium",
+             "describe": "anything that fits none of the above",
+             "note": "fallback"},
         ],
         "review": {"channels": ["claude", "gemini", "codex"], "effort": "high"},
     },
@@ -152,10 +172,23 @@ def validate_config(config: dict[str, Any]) -> None:
         for channel in rule.get("channels", []):
             if channel not in config["channels"]:
                 raise ConfigError(f"routing names unknown channel {channel!r}")
+    for name, channel in config["channels"].items():
+        # The floor is on what is sent, not only on the policy name: a map entry may not
+        # translate a level into a lower one, and extra arguments may not set effort at all.
+        for level, sent in (channel.get("effort_map") or {}).items():
+            if level not in EFFORT_ORDER or EFFORT_ORDER.index(level) < floor:
+                raise ConfigError(f"channels.{name}.effort_map has level {level!r} below the minimum")
+            if sent in EFFORT_ORDER and EFFORT_ORDER.index(sent) < floor:
+                raise ConfigError(f"channels.{name}.effort_map sends {sent!r} for {level!r}, below the minimum")
+        for key in ("command", "extra_args"):
+            for arg in (channel.get(key) or [])[1 if key == "command" else 0:]:
+                if "effort" in str(arg).lower():
+                    raise ConfigError(f"channels.{name}.{key} may not set effort ({arg!r}); use effort_map")
     if not any(rule.get("task_type") == "general" for rule in config["routing"]["rules"]):
         raise ConfigError("routing.rules needs a 'general' fallback rule")
     limits = config["limits"]
-    for key in ("max_depth", "max_children", "max_calls", "max_attempts", "max_parallel"):
+    for key in ("max_depth", "max_children", "max_calls", "max_attempts", "max_parallel",
+                "max_delegation_rounds"):
         if int(limits[key]) < (0 if key == "max_depth" else 1):
             raise ConfigError(f"limits.{key} is too small")
     if on_cloud_drive(config["state_dir"]):

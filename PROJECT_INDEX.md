@@ -1,6 +1,55 @@
 # research-orchestrator 项目索引
 
-## 当前状态（2026-11-19 14:20 JST 核验）
+## 当前状态（2026-11-19 15:15 JST 核验）
+
+- **目标：** 把 2026-11-19 面试用的两张图（递归委派＋证据检查；共享项目记忆）做成有程序约束的命令行编排器。方案来源：`C:/Users/n.sun/Documents/ChatGPT/githubrepo/interview-prep-2026-11-19/MULTI_MODEL_ENGINEERING_PLAN_ZH.md` v1.3；任务分配部分参考 https://tuva.ai/rao 展示的做法。
+- **阶段：** P0、P1 完成；P2 部分完成；任务分配第二版完成并有一次真实运行；P3（对照评测）未开始。
+- **位置：** `G:/projects/research-orchestrator`，本地 Git，分支 main，无 remote，未 push。
+
+## 2026-11-19 第二轮：任务分配系统（参考 RAO）
+
+**参考范围。** RAO 页面是产品介绍：展示把一个问题拆成几步不同性质的工作并行执行、共享研究记忆、可复用 skill、从建议“Launch subagent”。页面没有写模型、effort、递归或预算，这些仍是本项目自己的设计。页面内容经 WebFetch 读取，未保存原文。
+
+**新增（均有单元测试，共 61 项通过）：**
+
+| 能力 | 做法 |
+|---|---|
+| 是否拆分 | 根任务默认按 lead（manage）路由；lead 的做法说明写明何时拆、何时自己做；`--delegate require` 标记必须拆的长任务（直接回答会被退回一次），`never` 强制单人 |
+| 子任务标注 | 每个子任务带类型（literature／analysis／code／figure／writing／general）、难度（routine／hard）、依赖的步骤 id；没有路由规则的类型算协议错误 |
+| 路由 | 类型决定渠道和起始 effort；hard 加一档；返工再加一档；规则来源写进每次路由记录 |
+| 依赖调度 | 无依赖的并行；有依赖的等上游成功后启动并拿到上游结果；上游失败则不执行并记为失败；循环依赖、未知 id、重复 id 被拒绝 |
+| 追加一轮 | lead 汇总时可为一个具体缺口再开一轮（`max_delegation_rounds=2`） |
+| 先看方案 | `ro run --plan-only` 在拆分后停下；`tools/show_plan.py` 列出每个子任务的渠道、effort、调用额度；`ro resume` 继续 |
+| 做法说明 | `skills/<类型>.md` 随该类型任务下发（manage、literature、analysis、code、figure） |
+| 共享记忆 | 子任务继承父任务的项目索引 |
+| 失败后重试 | `ro resume --retry-failed`：人工确认后重试失败任务，已完成的子任务不重跑 |
+
+**真实运行 `r20261119T055154-1cc0`（任务：核对 README 三条说法与源码是否一致；`examples/split_task.json`）：**
+
+1. lead（codex，gpt-6.1-sol，high）第一次直接自己回答，被程序以“必须拆分”退回；第二次拆成 3 个互相独立的 code 子任务，路由到 claude／medium。
+2. 3 个子任务全部成功（claude 实际模型 claude-opus-5-5，54–70 秒）。
+3. lead 汇总时想追加一轮，剩余预算不够，被拒；按当时的逻辑根任务直接失败，3 个好结果被丢弃。**这是分配逻辑的缺陷，已修：** 被程序拒绝不再占用失败重试次数；提示词告知 lead 可分配的调用数和各类型成本。
+4. 用 `--retry-failed` 续跑：lead 汇总，claude 复核 accept，结果 accepted。全程 8／9 次调用；claude 回报费用合计约 1.00 美元（4 次调用），codex 4 次不回报费用。
+
+**这次运行查出的代码问题（已修并加测试）：**
+
+- effort 下限只检查了策略名：`effort_map = {medium = "low"}`、`extra_args` 或 `command` 里带 `--effort low` 都能绕过。现在三处都会被配置校验拒绝。
+- 可写任务的复核调用被中断后，恢复时被误判为“需人工核对”。复核调用总是只读，现在直接重跑。
+- 汇总那一步失败后没有重试机会（单元测试发现）。
+
+**仍未核实／未实现：**
+
+- 只有这一次真实拆分运行，任务是自查代码；`auto` 模式下 lead 在这个任务上选择不拆。lead 的拆分判断是否合理、标注是否准确，没有系统评估。
+- 真实运行里没有出现依赖、hard 标注、追加一轮成功的情况，这三项只有单元测试。
+- 路由表里 analysis／figure／writing 三条是默认值，没有依据；不参考历史表现。
+- 带证据包的真实任务、claim → Validator 记录自动生成、Gemini 适配器、写权限真实运行、单模型对照：同上一轮，均未做。
+- 子任务目标里出现了 WSL 路径（`/mnt/g/...`），因为 lead 在 WSL 里运行；claude 子任务在 Windows 下仍读到了文件，但跨环境路径没有统一处理。
+
+**环境变化：** `~/.codex/config.toml` 在 14:40 被改为 `gpt-6.2-sol`（非本项目所改），WSL 的 codex 0.160.0 用不了，运行 `r20261119T054900-ce09` 因此失败。`configs/local.toml` 已把 codex 渠道固定为 `gpt-6.1-sol`；没有改动 Codex 配置。
+
+---
+
+## 第一轮状态（2026-11-19 14:20 JST 核验，保留）
 
 - **目标：** 把 2026-11-19 面试用的两张图（递归委派＋证据检查；共享项目记忆）从“写在 Codex 规则和提示词里的做法”变成有程序约束的命令行编排器。方案来源：`C:/Users/n.sun/Documents/ChatGPT/githubrepo/interview-prep-2026-11-19/MULTI_MODEL_ENGINEERING_PLAN_ZH.md` v1.3。
 - **阶段：** 方案 P0、P1 完成；P2 部分完成（三个组件已接入，中断恢复已实现）；P3（对照评测）未开始。
@@ -10,7 +59,7 @@
 
 | 项目 | 依据 |
 |---|---|
-| 任务树、深度上限、子任务数上限、调用预算从父任务扣减、Medium 最低 effort、失败传播、执行与验收分开、取消、截止时间、中断恢复 | `tests/` 44 项单元测试通过（脚本化适配器，不调用模型）。这是控制逻辑的工程检查，不是模型效果 |
+| 任务树、深度上限、子任务数上限、调用预算从父任务扣减、Medium 最低 effort、失败传播、执行与验收分开、取消、截止时间、中断恢复 | 当时 `tests/` 44 项单元测试通过（脚本化适配器，不调用模型）。这是控制逻辑的工程检查，不是模型效果 |
 | 真实链路：codex 执行 → claude 独立复核 → 接受 | 运行 `r20261119T051822-74c1`：2 次调用，codex（WSL，0.160.0，medium）读取文件 1 条命令，claude 复核（high，实际模型 claude-opus-5-5）accept，结果 accepted |
 | 复核能拦住工具失败 | 运行 `r20261119T051056-d0a3`：Windows 版 codex 读不了文件、交回空结果；claude 复核（实际模型 claude-fable-5-2）判 revise；返工时 effort 自动升到 high；预算 3 次用完后没有再复核，结果如实标为 review_required 而不是 accepted |
 | 渠道故障被记为失败 | 运行 `r20261119T051632-a371`：WSL 未加载登录环境时 codex 返回 401，两次尝试后任务 failed，没有被当成成功 |

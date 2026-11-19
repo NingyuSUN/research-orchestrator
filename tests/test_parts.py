@@ -53,6 +53,18 @@ class Config(unittest.TestCase):
         with self.assertRaises(ConfigError):
             load_config(None, {"routing": {"review": {"channels": ["claude"], "effort": "low"}}})
 
+    def test_the_effort_floor_cannot_be_bypassed_through_a_channel(self) -> None:
+        """Found by a real audit run: only policy names were checked, not what is sent."""
+        with self.assertRaises(ConfigError):
+            load_config(None, {"channels": {"claude": {"effort_map": {"medium": "low"}}}})
+        with self.assertRaises(ConfigError):
+            load_config(None, {"channels": {"codex": {"effort_map": {"low": "low"}}}})
+        with self.assertRaises(ConfigError):
+            load_config(None, {"channels": {"claude": {"extra_args": ["--effort", "low"]}}})
+        with self.assertRaises(ConfigError):
+            load_config(None, {"channels": {"claude": {"command": ["claude", "--effort", "low"]}}})
+        load_config(None, {"channels": {"claude": {"effort_map": {"medium": "think"}}}})   # a channel's own word
+
     def test_drive_paths_are_recognised(self) -> None:
         for path in ("D:\\My Drive\\resume", "d:/x", "/mnt/d/My Drive", "/d/My Drive"):
             self.assertTrue(on_cloud_drive(path), path)
