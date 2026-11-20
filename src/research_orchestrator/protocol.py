@@ -38,10 +38,10 @@ def _obj(props: dict[str, Any]) -> dict[str, Any]:
 
 # Two labels, set independently, decide how a piece of work is run.
 # Difficulty sets the effort:
-#   easy     clear steps, little to reason about: the lowest allowed effort
-#   routine  the usual case: the starting effort of the task type's rule
+#   speed  clear steps, little to reason about: the lowest allowed effort, so it comes back fast
+#   basic  the ordinary case and the default: the starting effort of the task type's rule
 #   hard     multi-constraint reasoning: one step above that
-DIFFICULTY = ("easy", "routine", "hard")
+DIFFICULTY = ("speed", "basic", "hard")
 # Model class sets the model:
 #   main   the channel's strongest model
 #   light  its second-tier model, for plain work whose result can be checked directly
@@ -149,7 +149,9 @@ def normalize_spec(spec: dict[str, Any]) -> dict[str, Any]:
     review = spec.get("review", "auto")
     if review not in ("auto", "always", "never"):
         raise ValueError("review must be auto, always or never")
-    difficulty = spec.get("difficulty", "routine")
+    # Names used before 2026-11-20 are still read, so older task files keep working.
+    difficulty = {"easy": "speed", "routine": "basic"}.get(spec.get("difficulty", "basic"),
+                                                           spec.get("difficulty", "basic"))
     if difficulty not in DIFFICULTY:
         raise ValueError(f"difficulty must be one of {DIFFICULTY}")
     model_class = spec.get("model_class", "main")

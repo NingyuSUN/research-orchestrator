@@ -22,7 +22,7 @@
 
 | 标注 | 取值 | 决定什么 |
 |---|---|---|
-| 难度 `difficulty` | `easy` / `routine` / `hard` | effort：easy 从 medium 起，routine 从该类型的起始档（high）起，hard 再升一档 |
+| 难度 `difficulty` | `speed` / `basic` / `hard` | effort：speed 从 medium 起，basic（默认）从该类型的起始档（high）起，hard 再升一档 |
 | 模型档 `model_class` | `main` / `light` | 模型：main 用最强的，light 用次一档的 |
 
 次一档模型（使用者 2026-11-20 决定用于比较基础的工作，并要求 effort 仍按难度分配，不随模型一起降）：

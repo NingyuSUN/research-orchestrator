@@ -112,14 +112,21 @@ class Config(unittest.TestCase):
                          {"claude": "claude-opus-5-5", "codex": "gpt-6.2-sol", "gemini": "gemini-4-neon"})
         light = router.route_task("code", light=True)                       # second-tier model, usual effort
         self.assertEqual((light["model"], light["effort_param"]), ("claude-opus-5-5", "high"))
-        easy = router.route_task("analysis", easy=True)                     # main model, low effort
-        self.assertEqual((easy["model"], easy["effort_param"]), ("gpt-6.2-astra", "medium"))
-        both = router.route_task("literature", easy=True, light=True)
+        speed = router.route_task("analysis", speed=True)                     # main model, low effort
+        self.assertEqual((speed["model"], speed["effort_param"]), ("gpt-6.2-astra", "medium"))
+        both = router.route_task("literature", speed=True, light=True)
         self.assertEqual((both["model"], both["effort_param"]), ("gemini-4-neon", "medium"))
         with self.assertRaises(ConfigError):
-            load_config(None, {"effort": {"easy": "low"}})
+            load_config(None, {"effort": {"speed": "low"}})
         with self.assertRaises(ConfigError):
             load_config(None, {"channels": {"gemini": {"light_model": "gemini-4-neon-low"}}})
+
+    def test_the_earlier_difficulty_names_are_still_read(self) -> None:
+        self.assertEqual(normalize_spec({"goal": "x", "difficulty": "easy"})["difficulty"], "speed")
+        self.assertEqual(normalize_spec({"goal": "x", "difficulty": "routine"})["difficulty"], "basic")
+        self.assertEqual(normalize_spec({"goal": "x"})["difficulty"], "basic")
+        with self.assertRaises(ValueError):
+            normalize_spec({"goal": "x", "difficulty": "trivial"})
 
     def test_tier_settings_are_checked(self) -> None:
         with self.assertRaises(ConfigError):

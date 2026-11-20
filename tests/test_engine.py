@@ -20,7 +20,7 @@ def done(result: str = "ok", claims: list | None = None, unresolved: list | None
             "unresolved": unresolved or [], "subtasks": []}
 
 
-def sub(goal: str, id: str | None = None, task_type: str = "general", difficulty: str = "routine",
+def sub(goal: str, id: str | None = None, task_type: str = "general", difficulty: str = "basic",
         depends_on: list[str] | None = None, model_class: str = "main") -> dict[str, Any]:
     return {"id": id or goal.replace(" ", "_"), "goal": goal, "task_type": task_type, "difficulty": difficulty,
             "model_class": model_class, "depends_on": depends_on or [], "acceptance": [],
@@ -379,10 +379,10 @@ class ModelAndEffort(Case):
 
     def test_effort_follows_difficulty_and_the_model_follows_the_model_class(self) -> None:
         engine = self.build_with_models(self.lead(
-            sub("convert table", "s1", difficulty="easy", model_class="light"),
-            sub("extract fields carefully", "s2", difficulty="routine", model_class="light"),
+            sub("convert table", "s1", difficulty="speed", model_class="light"),
+            sub("extract fields carefully", "s2", difficulty="basic", model_class="light"),
             sub("tricky cleanup", "s3", difficulty="hard", model_class="light"),
-            sub("quick check", "s4", difficulty="easy"),
+            sub("quick check", "s4", difficulty="speed"),
             sub("interpret result", "s5", task_type="analysis", difficulty="hard")), {"max_children": 5})
         self.start(engine, review="never")
         sent = self.sent()
@@ -422,7 +422,7 @@ class ModelAndEffort(Case):
             if "RESULTS FROM YOUR SUBTASKS" in request.prompt:
                 return done("combined")
             if goal_of(request) == "root":
-                return delegate(sub("convert", "s1", difficulty="easy", model_class="light"))
+                return delegate(sub("convert", "s1", difficulty="speed", model_class="light"))
             calls["n"] += 1
             if calls["n"] == 1:
                 raise RuntimeError("garbled output")
@@ -439,7 +439,7 @@ class ModelAndEffort(Case):
         self.assertEqual(convert.model, "cli-default")
 
     def test_the_plan_shows_the_model_and_effort_each_part_would_get(self) -> None:
-        engine = self.build_with_models(self.lead(sub("convert", "s1", difficulty="easy", model_class="light"),
+        engine = self.build_with_models(self.lead(sub("convert", "s1", difficulty="speed", model_class="light"),
                                                   sub("interpret", "s2", task_type="analysis", difficulty="hard")))
         self.start(engine, review="never")
         plan = next(e["data"]["plan"] for e in self.store.events(self.run_id) if e["kind"] == "delegated")

@@ -139,8 +139,9 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--review", choices=["auto", "always", "never"])
     run.add_argument("--delegate", choices=["auto", "never", "require"],
                      help="auto: the lead decides; require: a long task that must be split; never: one worker")
-    run.add_argument("--difficulty", choices=["easy", "routine", "hard"],
-                     help="sets the effort: easy starts at the lowest allowed level, hard one step "
+    run.add_argument("--difficulty", choices=["speed", "basic", "hard"],
+                     help="sets the effort: speed starts at the lowest allowed level, basic (default) "
+                          "at the task type's usual level, hard one step "
                           "above the task type's usual level")
     run.add_argument("--model-class", dest="model_class", choices=["main", "light"],
                      help="sets the model: light uses each channel's second-tier model, for plain "

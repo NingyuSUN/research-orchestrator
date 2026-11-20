@@ -10,12 +10,13 @@ A good split:
 - puts search terms in "evidence_queries" for any part that must cite papers, and in
   "memory_queries" for any part that needs earlier decisions;
 - sets two labels honestly, each on its own terms. Difficulty is how much thinking the part needs
-  and decides its effort: "easy", "routine" or "hard". Model class is who should do it: "light"
+  and decides its effort: "speed" (clear steps, a quick answer is right), "basic" (the ordinary
+  level, the default) or "hard". Model class is who should do it: "light"
   is for plain work whose result you can check at a glance (converting a format, pulling named
   fields out of a file, running a known command, tidying a table); it goes to a lighter model and
   is not reviewed on its own. Anything whose errors would be hard to see stays "main": literature
-  claims, statistics, biological judgement, design. Light work can still be "routine" or "hard"
-  when it needs care. When unsure, use "main" and "routine";
+  claims, statistics, biological judgement, design. Light work can still be "basic" or "hard"
+  when it needs care. When unsure, use "main" and "basic";
 - keeps the number of parts small. Two or three well-cut parts beat six thin ones, and every part
   costs calls from a fixed budget.
 

@@ -39,8 +39,8 @@ DEFAULTS: dict[str, Any] = {
     },
     # Policy levels. Each channel maps them to what it is actually sent (see effort_map); a level a
     # channel lacks falls to the nearest lower one it has.
-    # `easy` is the starting level for work marked easy; it may not be below the minimum.
-    "effort": {"minimum": "medium", "maximum": "max", "easy": "medium"},
+    # `speed` is the starting level for work marked speed; it may not be below the minimum.
+    "effort": {"minimum": "medium", "maximum": "max", "speed": "medium"},
     "review": {
         # auto: review the root task and the task types listed here
         "task_types": ["manage", "literature", "analysis"],
@@ -200,9 +200,9 @@ def validate_config(config: dict[str, Any]) -> None:
     floor = EFFORT_ORDER.index(effort["minimum"])
     if floor < EFFORT_ORDER.index("medium"):
         raise ConfigError("effort.minimum may not be below medium (low effort is not used)")
-    easy = effort.get("easy", effort["minimum"])
-    if easy not in EFFORT_ORDER or EFFORT_ORDER.index(easy) < floor:
-        raise ConfigError(f"effort.easy {easy!r} is below the minimum {effort['minimum']!r}")
+    speed = effort.get("speed", effort["minimum"])
+    if speed not in EFFORT_ORDER or EFFORT_ORDER.index(speed) < floor:
+        raise ConfigError(f"effort.speed {speed!r} is below the minimum {effort['minimum']!r}")
     if EFFORT_ORDER.index(effort["maximum"]) < floor:
         raise ConfigError("effort.maximum is below effort.minimum")
     rules = config["routing"]["rules"] + [config["routing"]["review"]]

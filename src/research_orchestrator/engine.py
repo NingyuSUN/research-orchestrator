@@ -380,7 +380,7 @@ class Engine:
             spec = task["spec"]
             marked_light = spec.get("model_class") == "light"
             route = self.router.route_task(task["task_type"], escalation=task["rework_rounds"],
-                                           hard=spec["difficulty"] == "hard", easy=spec["difficulty"] == "easy",
+                                           hard=spec["difficulty"] == "hard", speed=spec["difficulty"] == "speed",
                                            effort=self._tier_effort(spec),
                                            light=marked_light and task["exec_attempts"] == 0)
             if marked_light and not route["light"]:
@@ -709,7 +709,7 @@ class Engine:
     def _preview_route(self, spec: dict[str, Any]) -> dict[str, Any]:
         try:
             route = self.router.route_task(spec["task_type"], hard=spec["difficulty"] == "hard",
-                                           easy=spec["difficulty"] == "easy", effort=self._tier_effort(spec),
+                                           speed=spec["difficulty"] == "speed", effort=self._tier_effort(spec),
                                            light=spec.get("model_class") == "light")
             return {"channel": route["channel"], "model": route["model"], "effort": route["effort"]}
         except RoutingError as error:

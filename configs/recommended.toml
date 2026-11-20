@@ -13,11 +13,11 @@ max_parallel = 3               # the three reviews of one result run side by sid
 [effort]
 minimum = "medium"             # the owner's floor; nothing below is ever sent
 maximum = "max"
-easy = "medium"                # work marked easy starts at the floor; routine at the rule's level; hard one step up
+speed = "medium"                # work marked speed starts at the floor; basic at the rule's level; hard one step up
 
 # --- which model each channel runs -----------------------------------------------------------
 
-# Model and effort are chosen separately. Effort follows the difficulty label (easy / routine /
+# Model and effort are chosen separately. Effort follows the difficulty label (speed / basic /
 # hard). The model follows the model class: `model` does "main" work; `light_model` does work the
 # lead marks "light" (plain, directly checkable steps) at whatever effort its difficulty calls
 # for, once: if that attempt fails or is sent back, `model` redoes it. Light subtasks are not

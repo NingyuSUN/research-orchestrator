@@ -1,10 +1,14 @@
 # research-orchestrator 项目索引
 
-## 当前状态（2026-11-20 11:50 JST 核验）
+## 当前状态（2026-11-20 12:00 JST 核验）
 
 - **目标：** 把 2026-11-19 面试用的两张图（递归委派＋证据检查；共享项目记忆）做成有程序约束的命令行编排器。方案来源：`C:/Users/n.sun/Documents/ChatGPT/githubrepo/interview-prep-2026-11-19/MULTI_MODEL_ENGINEERING_PLAN_ZH.md` v1.3；任务分配部分参考 https://tuva.ai/rao 展示的做法。
 - **阶段：** P0、P1 完成；P2 部分完成；任务分配第二版完成并有一次真实运行；模型与 effort 已按公开证据选定；P3（在自己任务上的对照评测）未开始。
 - **位置：** `G:/projects/research-orchestrator`，本地 Git，分支 main，无 remote，未 push。
+
+## 2026-11-20 第九轮：难度改名为 speed / basic / hard（12:00 JST 核验）
+
+用户要求改名。难度的三个值由 easy／routine／hard 改为 **speed／basic／hard**（含义不变：speed 从 `effort.speed`＝medium 起，basic 是默认、从该类型规则的起始档起，hard 再升一档）。配置键 `effort.easy` 改为 `effort.speed`。模型档 main／light 未改。旧名 easy、routine 在任务文件里仍被读取并换成新名。下文第八轮及更早的条目里出现的 easy／routine 是当时的名字。118 项单元测试通过；未做真实模型运行。注意：这里的 basic 指“普通难度”，不是第八轮讨论里“基础工作”的意思；基础工作对应的是模型档 light。
 
 ## 2026-11-20 第八轮：基础工作交给次一档模型，模型和 effort 分开标（11:50 JST 核验）
 

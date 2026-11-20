@@ -20,7 +20,7 @@ WORK_FIELDS = """Reply fields (all required):
   "memory_queries"}:
   "id" a short label such as "s1"; "goal" self-contained, because that worker sees only what you
   write plus its own memory and evidence packs; "task_type" one of the listed types;
-  "difficulty" "easy", "routine" or "hard"; "model_class" "main" or "light"; "depends_on" the ids of
+  "difficulty" "speed", "basic" or "hard"; "model_class" "main" or "light"; "depends_on" the ids of
   subtasks whose results it needs
   ([] to let it run in parallel); "acceptance" how its result will be judged; the two query lists
   are search terms for the evidence library and the project memory ([] when not needed)."""
@@ -38,16 +38,17 @@ SPLIT_RULES = """When to split, and how:
 - One subtask = one kind of work, one deliverable, its own acceptance criteria.
 - Use "depends_on" only where a step truly needs another step's result; everything else runs in parallel.
 - Two labels are set separately. Label each for what the part really asks.
-  "difficulty" decides how much reasoning effort the part gets: "easy" when the steps are clear
-  and there is little to think through; "hard" for multi-constraint reasoning, study design or
-  difficult debugging; "routine" for everything else.
+  "difficulty" decides how much reasoning effort the part gets: "speed" when the steps are clear
+  and there is little to think through, so a quick answer is the right one; "hard" for
+  multi-constraint reasoning, study design or difficult debugging; "basic" is the ordinary level
+  and the default for everything else (it does not mean trivial).
   "model_class" decides which model does it: "light" only for plain work whose result can be
   checked directly, such as converting a format, extracting named fields, running a known command
   and reporting its output, or tidying a table. Light work goes to a lighter model and is not
   reviewed on its own, so you must check it when you combine the results. Use "main" for anything
   where a mistake would be hard to see: a claim from the literature, a statistical interpretation,
   a judgement about biology, a design choice.
-  The two are independent: light work that needs care is "light" with "routine" or "hard"."""
+  The two are independent: light work that needs care is "light" with "basic" or "hard"."""
 
 
 def _lines(title: str, items: list[str]) -> str:

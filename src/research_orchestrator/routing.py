@@ -68,11 +68,11 @@ class Router:
                 "independent": independent, "reason": reason, "light": light}
 
     def route_task(self, task_type: str, escalation: int = 0, hard: bool = False,
-                   effort: str | None = None, easy: bool = False, light: bool = False) -> dict[str, Any]:
+                   effort: str | None = None, speed: bool = False, light: bool = False) -> dict[str, Any]:
         """Channel, model and effort for a piece of work.
 
         Effort follows difficulty and nothing else. The starting level is the rule's, unless the
-        run's tier names another (`effort`); `easy` starts at the configured easy level instead and
+        run's tier names another (`effort`); `speed` starts at the configured speed level instead and
         `hard` one step higher; each revision already asked for (`escalation`) adds a step.
 
         The model follows the model class: `light` picks the channel's second-tier model, at
@@ -84,10 +84,10 @@ class Router:
         if effort and effort != rule.get("effort"):
             rule = {**rule, "effort": effort}
             purpose += f", starting effort {effort} set by the tier"
-        if easy:
-            level = self.config["effort"].get("easy") or self.config["effort"]["minimum"]
+        if speed:
+            level = self.config["effort"].get("speed") or self.config["effort"]["minimum"]
             rule = {**rule, "effort": level}
-            purpose += f", marked easy: starts at {level}"
+            purpose += f", marked speed: starts at {level}"
         elif hard:
             purpose += ", marked hard"
         if light:

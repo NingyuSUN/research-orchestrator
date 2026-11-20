@@ -28,11 +28,11 @@ gives no detail on models, effort or limits; those parts are this project's own.
    marks a long task that must be split (a direct answer is sent back once); `--delegate never`
    forces one worker.
 2. **Each part is labelled.** A subtask carries a type (`literature`, `analysis`, `code`,
-   `figure`, `writing`, `general`), a difficulty (`easy`, `routine` or `hard`), a model class
+   `figure`, `writing`, `general`), a difficulty (`speed`, `basic` or `hard`), a model class
    (`main` or `light`) and the ids of the steps it depends on. A type with no routing rule is a
    protocol error.
 3. **The program routes it.** Three things are decided separately. Type picks the channel.
-   Difficulty picks the effort: `easy` starts at the lowest allowed level, `routine` at the rule's
+   Difficulty picks the effort: `speed` starts at the lowest allowed level, `basic` at the rule's
    level, `hard` one step higher, and each revision adds a step. Model class picks the model:
    `main` is the channel's strongest; `light` is its second-tier model, meant for plain work
    whose result can be checked directly. Light work runs at whatever effort its difficulty calls
@@ -119,7 +119,7 @@ A task is a JSON file:
   "access": "read-only",
   "review": "auto",
   "delegate": "auto",
-  "difficulty": "routine",
+  "difficulty": "basic",
   "model_class": "main",
   "tier": "standard",
   "memory": {"project": "canine", "queries": ["panel budget"], "index_path": null},

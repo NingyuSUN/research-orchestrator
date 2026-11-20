@@ -26,7 +26,7 @@ def summarize(store: Store, run_id: str) -> dict[str, Any]:
         "result": root["result"],
         "tasks": [{
             "task_id": t["task_id"], "parent_id": t["parent_id"], "depth": t["depth"], "task_type": t["task_type"],
-            "label": t["spec"].get("label", ""), "difficulty": t["spec"].get("difficulty", "routine"),
+            "label": t["spec"].get("label", ""), "difficulty": t["spec"].get("difficulty", "basic"),
             "model_class": t["spec"].get("model_class", "main"),
             "depends_on": [d.rsplit(".", 1)[-1] for d in t["spec"].get("depends_on", [])],
             "goal": t["goal"], "status": t["status"], "acceptance": t["acceptance"], "note": t["status_reason"],
@@ -54,7 +54,7 @@ def tree(summary: dict[str, Any]) -> str:
         pad = "  " * (task["depth"] + 1)
         goal = task["goal"] if len(task["goal"]) <= 70 else task["goal"][:67] + "..."
         name = task["task_id"].rsplit(".", 1)[-1] + (f" ({task['label']})" if task.get("label") else "")
-        kind = task["task_type"] + (f"/{task['difficulty']}" if task.get("difficulty") in ("hard", "easy") else "") \
+        kind = task["task_type"] + (f"/{task['difficulty']}" if task.get("difficulty") in ("hard", "speed") else "") \
             + ("/light" if task.get("model_class") == "light" else "")
         after = f" after {', '.join(task['depends_on'])}" if task.get("depends_on") else ""
         lines.append(f"{pad}{name} [{kind}]{after} {task['status']}"
