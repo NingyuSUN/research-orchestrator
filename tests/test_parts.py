@@ -225,12 +225,14 @@ class Antigravity(unittest.TestCase):
         return AntigravityCliAdapter("gemini", {"command": ["wsl.exe", "--exec", "/bin/bash", "-lc"],
                                                 "binary": "agy", "wsl": True})
 
-    def test_the_prompt_is_handed_over_from_a_file_in_plan_mode(self) -> None:
+    def test_the_prompt_is_handed_over_from_a_file_in_the_default_mode(self) -> None:
+        """--mode plan and --mode accept-edits both make every shell command need approval, which
+        headless agy can only deny; the default mode with --sandbox runs them (agy 1.5.13)."""
         from pathlib import Path
         argv = self.adapter().argv(self.request(), Path(r"C:\out\prompt.txt"), Path(r"C:\out\schema.json"))
         script = argv.index('cd "$2" && exec "$0" -p="$(cat "$1")" "${@:3}"')
         self.assertEqual(argv[script + 1:script + 4], ["agy", "/mnt/c/out/prompt.txt", "/mnt/g/work"])
-        self.assertEqual(argv[argv.index("--mode") + 1], "plan")
+        self.assertNotIn("--mode", argv)
         self.assertEqual(argv[argv.index("--effort") + 1], "high")
         self.assertEqual(argv[argv.index("--json-schema") + 1], "/mnt/c/out/schema.json")
         self.assertIn("--sandbox", argv)
@@ -241,8 +243,18 @@ class Antigravity(unittest.TestCase):
         from pathlib import Path
         argv = self.adapter().argv(self.request("workspace-write", "gemini-4-carbon-high"),
                                    Path("p.txt"), Path("s.json"))
-        self.assertEqual(argv[argv.index("--mode") + 1], "accept-edits")
+        self.assertNotIn("--mode", argv)
+        self.assertIn("--sandbox", argv)
         self.assertEqual(argv[argv.index("--model") + 1], "gemini-4-carbon-high")
+
+    def test_commands_can_be_switched_off(self) -> None:
+        from pathlib import Path
+        from research_orchestrator.adapters.antigravity_cli import AntigravityCliAdapter
+        adapter = AntigravityCliAdapter("gemini", {"command": ["/bin/bash", "-lc"], "run_commands": False})
+        read = adapter.argv(self.request(), Path("p.txt"), Path("s.json"))
+        write = adapter.argv(self.request("workspace-write"), Path("p.txt"), Path("s.json"))
+        self.assertEqual((read[read.index("--mode") + 1], write[write.index("--mode") + 1]), ("plan", "accept-edits"))
+        self.assertTrue(load_config(None, {})["channels"]["gemini"]["run_commands"])
 
     def test_the_result_object_printed_by_agy_is_read(self) -> None:
         from research_orchestrator.adapters.antigravity_cli import parse_result
@@ -278,10 +290,17 @@ class Antigravity(unittest.TestCase):
         self.assertFalse(result.ok)
         self.assertIn("a tool call was denied (command: Bash)", result.error)
         self.assertEqual(result.actual["denied_actions"], ["command: Bash"])
-        self.assertTrue(seen["prompt"].startswith("SESSION LIMITS: you can read and search files, but you cannot run"))
+        self.assertTrue(seen["prompt"].startswith("SESSION LIMITS: this task is read-only. You may run shell"))
+        self.assertEqual((result.actual["mode"], result.actual["commands_allowed"],
+                          result.actual["read_only_enforced"]), ("default", True, False))
         with mock.patch.object(AntigravityCliAdapter, "execute", fake):          # a task that may write
             self.adapter().run(self.request("workspace-write"))
-        self.assertFalse(seen["prompt"].startswith("SESSION LIMITS"))
+        self.assertTrue(seen["prompt"].startswith("SESSION LIMITS: Shell commands run in a sandbox"))
+        plan = AntigravityCliAdapter("gemini", {"command": ["/bin/bash", "-lc"], "run_commands": False})
+        with mock.patch.object(AntigravityCliAdapter, "execute", fake):          # commands switched off
+            result = plan.run(self.request())
+        self.assertTrue(seen["prompt"].startswith("SESSION LIMITS: you can read and search files, but you cannot run"))
+        self.assertEqual((result.actual["mode"], result.actual["read_only_enforced"]), ("plan", True))
 
     def test_a_model_id_that_carries_low_effort_is_refused(self) -> None:
         with self.assertRaises(ConfigError):

@@ -72,6 +72,9 @@ DEFAULTS: dict[str, Any] = {
             "model": "",          # a full agy id, or a base name when model_effort_suffix is true
             "light_model": "",
             "model_effort_suffix": False,   # true: send "<model>-<effort>", e.g. gemini-4-carbon-high
+            # true: agy's default mode with --sandbox, so Gemini can run shell commands (read-only
+            # work is then read-only only by instruction); false: plan mode, no commands at all
+            "run_commands": True,
             "effort_map": {"medium": "medium", "high": "high", "xhigh": "xhigh"},
             "extra_args": [],
         },

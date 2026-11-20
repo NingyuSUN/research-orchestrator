@@ -138,7 +138,12 @@ the exact command line and the raw output.
 |---|---|---|
 | `codex` | `codex exec --json --output-schema` | read-only sandbox unless the task allows writing |
 | `claude` | `claude -p --output-format json --json-schema` | only `Read, Grep, Glob` unless the task allows writing |
-| `gemini` | `agy -p --output-format json --json-schema` (Antigravity CLI) | plan mode and sandbox unless the task allows writing; the prompt is passed from a file; the model that ran is not reported |
+| `gemini` | `agy -p --output-format json --json-schema` (Antigravity CLI) | default mode with `--sandbox`, so shell commands run inside the terminal sandbox (no network; writes only in the working directory and temp folders); a read-only task is read-only only by instruction, and `run_commands = false` brings back plan mode with no commands; the prompt is passed from a file; the model that ran is not reported |
+
+Why not `--mode plan` or `--mode accept-edits`: in both, every shell command needs approval, and
+headless `agy` can only deny it (checked with agy 1.5.13). `permissions.allow` rules in
+`~/.gemini/antigravity-cli/settings.json` apply inside and outside the sandbox, so a broad rule such
+as `command(powershell.exe)` lets Gemini run that command unsandboxed without asking.
 
 Routing is a rule table in the configuration: task type to an ordered list of channels and a
 starting effort. The table below is the built-in default. `configs/recommended.toml` replaces it

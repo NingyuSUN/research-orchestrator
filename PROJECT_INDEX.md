@@ -8,6 +8,14 @@
 
 ## v1 之后的使用记录
 
+### 2026-11-20 修复：Gemini 渠道不能运行命令（分支 `fix/gemini-commands`）
+
+- **用户决定：** 给 Gemini 开放命令权限（即 v1 待定事项第 4 条里的这一项），要求修复。
+- **原因：** 不是 `agy` 无交互模式本身的限制。适配器固定传 `--mode plan`（只读）或 `--mode accept-edits`（可写），这两种模式下每条命令都要审批，无交互时只能被拒。此前“Gemini 在无交互模式下不能跑任何命令”的说法有误。
+- **实测（agy 1.5.13，WSL，空目录）：** `plan` 和 `accept-edits` 下命令都被拒（`denied_actions: command/Bash`）；默认模式加 `--sandbox` 下命令执行（读到随机 UUID，与写入文件一致），编辑工具也能在工作目录写文件；在工作目录外写文件被沙箱挡住。`--mode auto` 对本账户不可用，会退回默认模式。
+- **改动：** 适配器默认不传 `--mode`，一律 `--sandbox`；提示开头说明沙箱限制，只读任务写明不得改文件；新配置项 `channels.gemini.run_commands`（默认 true，false 时恢复 plan／accept-edits 的旧行为）；记录里增加 `commands_allowed`、`read_only_enforced`。
+- **限制：** 只读任务的“只读”只靠提示约束，`agy` 没有只读沙箱，也没有按次调用设置权限的参数（只有全局 `settings.json`）。`permissions.allow` 规则对沙箱内外都生效：本机 `~/.gemini/antigravity-cli/settings.json` 里的 `command(powershell.exe)`、`command(cmd.exe)` 让 Gemini 可以不经批准在沙箱外运行这两个程序，未改动，需用户决定。
+
 ### 2026-11-20 用 v1 流程为共享记忆 Network 出完善方案（15:40 JST 核验）
 
 - **任务：** `examples/memory_network_plan_task.json`，deep 档、hard 难度，只读，工作目录是记忆 Network 的程序仓库（`C:/Users/n.sun/Documents/Codex/projects/project-knowledge-network`）。目标是对照用户的示意图评估现状并给出分阶段完善方案，含编排器双向接入和 vm17。

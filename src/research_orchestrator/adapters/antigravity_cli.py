@@ -3,6 +3,14 @@
 `agy` takes the prompt as the value of `-p` and does not read it from stdin, so the prompt is
 written to a file and a one-line shell script hands it over. `command` is the shell that runs
 that script: a local one, or a WSL login shell when `agy` is installed inside WSL.
+
+Commands. Headless `agy` cannot ask for permission, so anything that needs approval is denied.
+`--mode plan` and `--mode accept-edits` both make every shell command need approval; the default
+mode with `--sandbox` runs commands inside the terminal sandbox without asking (no network, writes
+only in the working directory and temp folders) and lets the editing tools change workspace files.
+Checked with agy 1.5.13 on 2026-11-20. So every call uses the default mode with `--sandbox`. A
+read-only call is then read-only only because the prompt says so; `run_commands = false` brings
+back plan mode, where Gemini cannot run anything.
 """
 from __future__ import annotations
 
@@ -19,8 +27,17 @@ from .codex_cli import to_wsl_path
 # $0 = the agy binary, $1 = prompt file, $2 = working directory, the rest = agy flags.
 SCRIPT = 'cd "$2" && exec "$0" -p="$(cat "$1")" "${@:3}"'
 MAX_PROMPT_BYTES = 120_000      # one argument on Linux may not exceed 128 KiB
-# In headless mode agy cannot ask for permission. A shell command is denied, and the run then
-# ends with an empty answer while still reporting success. Say so up front.
+# Prepended to the prompt so the model knows its limits before it tries anything.
+SANDBOX_LIMITS = ("Shell commands run in a sandbox: no network access, and files can be written only "
+                  "inside the working directory and temporary folders. A command that needs more is "
+                  "denied, and a denied command can end the session without an answer.")
+READ_ONLY_NOTE = ("SESSION LIMITS: this task is read-only. You may run shell commands, scripts and code "
+                  "to read, search, count and recompute, but do not create, change or delete any file in "
+                  "the working directory, with commands or with your editing tools. " + SANDBOX_LIMITS
+                  + "\n\n")
+WRITE_NOTE = "SESSION LIMITS: " + SANDBOX_LIMITS + "\n\n"
+# run_commands = false: plan mode, where a shell command is denied and the run then ends with an
+# empty answer while still reporting success.
 NO_SHELL_NOTE = ("SESSION LIMITS: you can read and search files, but you cannot run shell commands, "
                  "scripts or code in this session. An attempt is denied and ends the session without "
                  "an answer. Do any counting or arithmetic yourself from what you read, and say when a "
@@ -37,8 +54,21 @@ def parse_result(stdout: str) -> dict[str, Any] | None:
 
 class AntigravityCliAdapter(CliAdapter):
     """Settings: command (shell prefix, e.g. ["/bin/bash", "-lc"] or
-    ["wsl.exe", "-d", "Ubuntu", "--exec", "/bin/bash", "-lc"]), binary ("agy"), wsl, model, extra_args."""
+    ["wsl.exe", "-d", "Ubuntu", "--exec", "/bin/bash", "-lc"]), binary ("agy"), wsl, model, extra_args,
+    run_commands (default true: Gemini may run sandboxed shell commands)."""
     name = "antigravity_cli"
+
+    def mode(self, request: Request) -> str:
+        """The agy execution mode: "default" (sent as no --mode flag) when commands are allowed;
+        otherwise plan mode for read-only work and accept-edits for work that may write."""
+        if self.settings.get("run_commands", True):
+            return "default"
+        return "accept-edits" if request.access == "workspace-write" else "plan"
+
+    def note(self, request: Request) -> str:
+        if self.mode(request) != "default":
+            return "" if request.access == "workspace-write" else NO_SHELL_NOTE
+        return WRITE_NOTE if request.access == "workspace-write" else READ_ONLY_NOTE
 
     def _shell(self) -> list[str]:
         exe = self.executable() or self.settings["command"][0]
@@ -68,11 +98,11 @@ class AntigravityCliAdapter(CliAdapter):
 
     def argv(self, request: Request, prompt_path: Path, schema_path: Path) -> list[str]:
         convert = to_wsl_path if self.settings.get("wsl") else str
-        write = request.access == "workspace-write"
+        mode = self.mode(request)
         argv = [*self._shell(), SCRIPT, self._binary(), convert(prompt_path), convert(request.workdir),
                 "--output-format", "json", "--json-schema", convert(schema_path),
                 "--effort", request.effort_param,
-                "--mode", "accept-edits" if write else "plan", "--sandbox",
+                *([] if mode == "default" else ["--mode", mode]), "--sandbox",
                 "--print-timeout", f"{max(request.timeout_s - 15, 30)}s"]
         model = self.model_id(request)
         if model:
@@ -95,8 +125,9 @@ class AntigravityCliAdapter(CliAdapter):
         if len(request.prompt.encode("utf-8")) > MAX_PROMPT_BYTES:
             return Result(ok=False, kind="exit", error=(
                 f"prompt is larger than {MAX_PROMPT_BYTES} bytes, which agy cannot take as one argument"))
-        if request.access != "workspace-write":
-            request = dataclasses.replace(request, prompt=NO_SHELL_NOTE + request.prompt)
+        note = self.note(request)
+        if note:
+            request = dataclasses.replace(request, prompt=note + request.prompt)
         schema_path = out_dir / "schema.json"
         schema_path.write_text(json.dumps(request.schema), encoding="utf-8")
         argv = self.argv(request, out_dir / "prompt.txt", schema_path)       # execute() writes prompt.txt
@@ -106,7 +137,10 @@ class AntigravityCliAdapter(CliAdapter):
         actual = {"model": self.model_id(request) or request.model,
                   "model_reported": False,      # agy does not say which model ran
                   "effort_param": request.effort_param, "session_id": reply.get("conversation_id"),
-                  "mode": "accept-edits" if request.access == "workspace-write" else "plan",
+                  "mode": self.mode(request), "sandbox": True,
+                  "commands_allowed": self.mode(request) == "default",
+                  # read-only access is enforced by agy only in plan mode; otherwise only the prompt asks
+                  "read_only_enforced": request.access != "workspace-write" and self.mode(request) == "plan",
                   "via_wsl": bool(self.settings.get("wsl")), "turns": reply.get("num_turns")}
         denied = [f"{d.get('action')}: {d.get('display_name')}" for d in reply.get("denied_actions") or []
                   if isinstance(d, dict)]
