@@ -39,7 +39,8 @@ DEFAULTS: dict[str, Any] = {
     },
     # Policy levels. Each channel maps them to what it is actually sent (see effort_map); a level a
     # channel lacks falls to the nearest lower one it has.
-    "effort": {"minimum": "medium", "maximum": "max"},
+    # `easy` is the starting level for work marked easy; it may not be below the minimum.
+    "effort": {"minimum": "medium", "maximum": "max", "easy": "medium"},
     "review": {
         # auto: review the root task and the task types listed here
         "task_types": ["manage", "literature", "analysis"],
@@ -49,6 +50,7 @@ DEFAULTS: dict[str, Any] = {
             "adapter": "codex_cli",
             "command": ["codex"],
             "model": "",          # empty = the CLI's own default (recorded as "cli-default")
+            "light_model": "",    # second-tier model for work marked light; empty = use `model`
             "effort_map": {"medium": "medium", "high": "high", "xhigh": "xhigh"},
             "extra_args": [],
         },
@@ -56,6 +58,7 @@ DEFAULTS: dict[str, Any] = {
             "adapter": "claude_cli",
             "command": ["claude"],
             "model": "",
+            "light_model": "",
             "effort_map": {"medium": "medium", "high": "high", "xhigh": "xhigh"},
             "extra_args": ["--strict-mcp-config"],
         },
@@ -67,6 +70,7 @@ DEFAULTS: dict[str, Any] = {
             "binary": "agy",
             "wsl": False,
             "model": "",          # a full agy id, or a base name when model_effort_suffix is true
+            "light_model": "",
             "model_effort_suffix": False,   # true: send "<model>-<effort>", e.g. gemini-4-carbon-high
             "effort_map": {"medium": "medium", "high": "high", "xhigh": "xhigh"},
             "extra_args": [],
@@ -196,6 +200,9 @@ def validate_config(config: dict[str, Any]) -> None:
     floor = EFFORT_ORDER.index(effort["minimum"])
     if floor < EFFORT_ORDER.index("medium"):
         raise ConfigError("effort.minimum may not be below medium (low effort is not used)")
+    easy = effort.get("easy", effort["minimum"])
+    if easy not in EFFORT_ORDER or EFFORT_ORDER.index(easy) < floor:
+        raise ConfigError(f"effort.easy {easy!r} is below the minimum {effort['minimum']!r}")
     if EFFORT_ORDER.index(effort["maximum"]) < floor:
         raise ConfigError("effort.maximum is below effort.minimum")
     rules = config["routing"]["rules"] + [config["routing"]["review"]]
@@ -215,10 +222,11 @@ def validate_config(config: dict[str, Any]) -> None:
             if sent in EFFORT_ORDER and EFFORT_ORDER.index(sent) < floor:
                 raise ConfigError(f"channels.{name}.effort_map sends {sent!r} for {level!r}, below the minimum")
         # Some CLIs put the effort in the model id (for example "...-low").
-        model = str(channel.get("model") or "")
-        for level in EFFORT_ORDER[:floor]:
-            if model.lower().endswith(f"-{level}"):
-                raise ConfigError(f"channels.{name}.model {model!r} names an effort below the minimum")
+        for key in ("model", "light_model"):
+            model = str(channel.get(key) or "")
+            for level in EFFORT_ORDER[:floor]:
+                if model.lower().endswith(f"-{level}"):
+                    raise ConfigError(f"channels.{name}.{key} {model!r} names an effort below the minimum")
         for key in ("command", "extra_args"):
             for arg in (channel.get(key) or [])[1 if key == "command" else 0:]:
                 if "effort" in str(arg).lower():

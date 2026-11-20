@@ -16,6 +16,27 @@
 
 所有类型从 high 起步；最低仍是 medium（不会发送 low）。
 
+### 模型和 effort 分开定
+
+子任务有两个互不相干的标注，由 lead 来标：
+
+| 标注 | 取值 | 决定什么 |
+|---|---|---|
+| 难度 `difficulty` | `easy` / `routine` / `hard` | effort：easy 从 medium 起，routine 从该类型的起始档（high）起，hard 再升一档 |
+| 模型档 `model_class` | `main` / `light` | 模型：main 用最强的，light 用次一档的 |
+
+次一档模型（使用者 2026-11-20 决定用于比较基础的工作，并要求 effort 仍按难度分配，不随模型一起降）：
+
+| 渠道 | main | light |
+|---|---|---|
+| claude | `claude-fable-5-2` | `claude-opus-5-5` |
+| codex | `gpt-6.2-astra` | `gpt-6.2-sol` |
+| gemini | `gemini-4-carbon` | `gemini-4-neon` |
+
+`light` 只用于步骤明确、结果能直接核对的活（格式转换、按字段抽取、跑已知命令并报告、整理表格）。出错了不容易看出来的活（文献结论、统计解释、生物学判断、方案设计）一律 `main`。light 的子任务不单独复核，由 lead 汇总时检查；不能再往下拆；第一次失败或被退回后改由 main 模型重做。
+
+依据见上面三对模型的对比：Opus 5.5 和 Neon 在多数评测上与 Fable、Carbon 接近；Sol 6.2 在生物类科学评测上比 Astra 6.2 低 10 到 13 分（Vals Science 57.8 对 68.4，Terminal-Bench Science 58.6 对 71.4），对良性生物学提问也更容易拒答（不被拒的比例 86.2% 对 90.9%），所以只该接纯机械的活。手里的评测测的都是难任务，没有专门测基础工作的数据，“次一档做基础工作够用”是推断。
+
 运行分两档，按任务选（`ro run --tier deep` 或任务文件里写 `"tier": "deep"`），子任务沿用父任务的档位：
 
 | 档位 | 适用 | lead 的 effort | 拆分方案 |

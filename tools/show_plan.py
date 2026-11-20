@@ -36,8 +36,9 @@ def main() -> None:
             print(f"\nround {data['round']} by {event['task_id'].rsplit('.', 1)[-1]}: {data['why']}")
             for part in data["plan"]:
                 after = f" after {', '.join(part['depends_on'])}" if part["depends_on"] else ""
-                print(f"  {part['id']:<5} {part['type']}/{part['difficulty']}{after} -> {part['channel']} at "
-                      f"{part['effort']}, {part['calls']} call(s)")
+                print(f"  {part['id']:<5} {part['type']}/{part['difficulty']}"
+                      f"{'/light' if part.get('model_class') == 'light' else ''}{after} -> {part['channel']} "
+                      f"({part.get('model') or 'model not recorded'}) at {part['effort']}, {part['calls']} call(s)")
                 print(f"        {goals[part['task_id']][:260]}")
         elif kind == "plan_review_concluded":
             print(f"\nplan review at {event['task_id'].rsplit('.', 1)[-1]}: {data.get('verdicts')}"

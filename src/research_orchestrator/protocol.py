@@ -36,7 +36,16 @@ def _obj(props: dict[str, Any]) -> dict[str, Any]:
             "required": list(props), "properties": props}
 
 
-DIFFICULTY = ("routine", "hard")
+# Two labels, set independently, decide how a piece of work is run.
+# Difficulty sets the effort:
+#   easy     clear steps, little to reason about: the lowest allowed effort
+#   routine  the usual case: the starting effort of the task type's rule
+#   hard     multi-constraint reasoning: one step above that
+DIFFICULTY = ("easy", "routine", "hard")
+# Model class sets the model:
+#   main   the channel's strongest model
+#   light  its second-tier model, for plain work whose result can be checked directly
+MODEL_CLASSES = ("main", "light")
 DEFAULT_TASK_TYPES = ("manage", "literature", "analysis", "code", "figure", "writing", "general")
 
 
@@ -53,6 +62,7 @@ def work_schema(task_types: list[str] | tuple[str, ...]) -> dict[str, Any]:
             "goal": _STR,
             "task_type": {"type": "string", "enum": list(task_types)},
             "difficulty": {"type": "string", "enum": list(DIFFICULTY)},
+            "model_class": {"type": "string", "enum": list(MODEL_CLASSES)},
             "depends_on": _STR_LIST,                      # ids of subtasks whose results this one needs
             "acceptance": _STR_LIST,
             "evidence_queries": _STR_LIST,
@@ -142,6 +152,9 @@ def normalize_spec(spec: dict[str, Any]) -> dict[str, Any]:
     difficulty = spec.get("difficulty", "routine")
     if difficulty not in DIFFICULTY:
         raise ValueError(f"difficulty must be one of {DIFFICULTY}")
+    model_class = spec.get("model_class", "main")
+    if model_class not in MODEL_CLASSES:
+        raise ValueError(f"model_class must be one of {MODEL_CLASSES}")
     delegate = spec.get("delegate", "auto")
     if delegate not in ("auto", "never", "require"):
         raise ValueError("delegate must be auto, never or require")
@@ -157,6 +170,7 @@ def normalize_spec(spec: dict[str, Any]) -> dict[str, Any]:
         "workdir": spec.get("workdir"),
         "review": review,
         "difficulty": difficulty,
+        "model_class": model_class,
         "delegate": delegate,
         "label": str(spec.get("label") or ""),
         "tier": str(spec.get("tier") or ""),            # "" = the configured default tier

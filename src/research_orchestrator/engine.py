@@ -291,6 +291,8 @@ class Engine:
         policy = task["spec"]["review"]
         if policy != "auto":
             return policy == "always"
+        if task["depth"] > 0 and task["spec"].get("model_class") == "light":
+            return False        # light subtasks are checked by the lead when it combines the results
         return task["depth"] == 0 or task["task_type"] in self.config["review"]["task_types"]
 
     def _plan_cost(self, task: dict[str, Any]) -> int:
@@ -311,6 +313,8 @@ class Engine:
         `plan_paid` is true once the review of its split has been spent."""
         if task["spec"]["delegate"] == "never":
             return False, "this task is marked not to be split"
+        if task["spec"].get("model_class") == "light":
+            return False, "light work is not split"
         if task["delegation_rounds"] >= int(self.limits["max_delegation_rounds"]):
             return False, "this task has used its delegation rounds"
         if task["depth"] >= int(self.limits["max_depth"]):
@@ -370,9 +374,18 @@ class Engine:
             self._fail(task, "call budget exhausted")
             return None
         try:
+            # Light work gets the second-tier model once. If that attempt failed or was sent back,
+            # the main model takes over instead of the lighter one trying again. Effort is set by
+            # difficulty alone, whichever model runs.
+            spec = task["spec"]
+            marked_light = spec.get("model_class") == "light"
             route = self.router.route_task(task["task_type"], escalation=task["rework_rounds"],
-                                           hard=task["spec"]["difficulty"] == "hard",
-                                           effort=self._tier_effort(task["spec"]))
+                                           hard=spec["difficulty"] == "hard", easy=spec["difficulty"] == "easy",
+                                           effort=self._tier_effort(spec),
+                                           light=marked_light and task["exec_attempts"] == 0)
+            if marked_light and not route["light"]:
+                route["reason"] += "; light work moved to the main model after an earlier attempt"
+                self.store.event(task["run_id"], "light_escalated", task["task_id"], model=route["model"])
         except RoutingError as error:
             self._fail(task, f"routing failed: {error}")
             return None
@@ -608,7 +621,8 @@ class Engine:
         parent = task["spec"]
         specs = [normalize_spec({
             "goal": sub["goal"], "task_type": sub["task_type"], "acceptance": sub["acceptance"],
-            "difficulty": sub["difficulty"], "label": sub["id"].strip(), "tier": parent.get("tier", ""),
+            "difficulty": sub["difficulty"], "model_class": sub["model_class"],
+            "label": sub["id"].strip(), "tier": parent.get("tier", ""),
             "access": parent["access"], "workdir": parent["workdir"], "review": "auto",
             "memory": {"project": parent["memory"]["project"], "queries": sub["memory_queries"],
                        "index_path": parent["memory"]["index_path"]},   # one shared project memory
@@ -651,12 +665,18 @@ class Engine:
         parts = []
         for sub, budget in zip(data["subtasks"], budgets):
             route = self._preview_route({"task_type": sub["task_type"], "difficulty": sub["difficulty"],
+                                         "model_class": sub["model_class"],
                                          "tier": task["spec"].get("tier", "")})
             parts.append({"id": sub["id"], "goal": sub["goal"], "task_type": sub["task_type"],
-                          "difficulty": sub["difficulty"], "depends_on": sub["depends_on"],
+                          "difficulty": sub["difficulty"], "model_class": sub["model_class"],
+                          "depends_on": sub["depends_on"],
                           "acceptance": sub["acceptance"], "evidence_queries": sub["evidence_queries"],
                           "memory_queries": sub["memory_queries"], "would_run_on": route.get("channel"),
-                          "effort": route.get("effort"), "calls": budget})
+                          "model": route.get("model"), "effort": route.get("effort"),
+                          "reviewed_on_its_own": self._needs_review(
+                              {"depth": task["depth"] + 1, "task_type": sub["task_type"],
+                               "spec": {"review": "auto", "model_class": sub["model_class"]}}),
+                          "calls": budget})
         return parts
 
     def _materialize(self, task: dict[str, Any], data: dict[str, Any], specs: list[dict[str, Any]],
@@ -677,7 +697,8 @@ class Engine:
                         status="pending" if needs else "ready")
                     route = self._preview_route(spec)
                     plan.append({"id": spec["label"], "task_id": ids[spec["label"]], "type": spec["task_type"],
-                                 "difficulty": spec["difficulty"], "depends_on": needs, "calls": budget, **route})
+                                 "difficulty": spec["difficulty"], "model_class": spec["model_class"],
+                                 "depends_on": needs, "calls": budget, **route})
                     todo.remove(item)
                     break
         self.store.update_task(task["task_id"], status="waiting_children", substate="",
@@ -688,10 +709,11 @@ class Engine:
     def _preview_route(self, spec: dict[str, Any]) -> dict[str, Any]:
         try:
             route = self.router.route_task(spec["task_type"], hard=spec["difficulty"] == "hard",
-                                           effort=self._tier_effort(spec))
-            return {"channel": route["channel"], "effort": route["effort"]}
+                                           easy=spec["difficulty"] == "easy", effort=self._tier_effort(spec),
+                                           light=spec.get("model_class") == "light")
+            return {"channel": route["channel"], "model": route["model"], "effort": route["effort"]}
         except RoutingError as error:
-            return {"channel": None, "effort": None, "routing_error": str(error)}
+            return {"channel": None, "model": None, "effort": None, "routing_error": str(error)}
 
     # ----------------------------------------------------------- verification
     def _round_checks(self, task: dict[str, Any]) -> list[dict[str, Any]]:

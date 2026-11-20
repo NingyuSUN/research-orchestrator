@@ -36,7 +36,7 @@ class Router:
         return EFFORT_ORDER[level], mapping[EFFORT_ORDER[level]]
 
     def _pick(self, rule: dict[str, Any], escalation: int, exclude: str | None,
-              purpose: str) -> dict[str, Any]:
+              purpose: str, light: bool = False) -> dict[str, Any]:
         candidates = list(rule["channels"])
         skipped: dict[str, str] = {}
         chosen = None
@@ -54,7 +54,8 @@ class Router:
         if chosen is None:
             raise RoutingError(f"no usable channel for {purpose}: {skipped}")
         level, actual = self._effort(rule.get("effort", self.config["effort"]["minimum"]), escalation, chosen)
-        model = self.config["channels"][chosen].get("model") or ""
+        channel = self.config["channels"][chosen]
+        model = (channel.get("light_model") if light else "") or channel.get("model") or ""
         reason = f"{purpose}: first usable of {candidates}"
         if skipped:
             reason += f"; skipped {skipped}"
@@ -64,20 +65,34 @@ class Router:
             reason += f"; rule source: {rule['note']}"
         return {"channel": chosen, "model": model or "cli-default", "effort": level,
                 "effort_param": actual, "candidates": candidates, "skipped": skipped,
-                "independent": independent, "reason": reason}
+                "independent": independent, "reason": reason, "light": light}
 
     def route_task(self, task_type: str, escalation: int = 0, hard: bool = False,
-                   effort: str | None = None) -> dict[str, Any]:
-        """`escalation` counts revisions already asked for; `hard` is the difficulty mark set by
-        the lead. Each raises the effort one step above the starting level, which is the rule's
-        unless the run's tier names another (`effort`)."""
+                   effort: str | None = None, easy: bool = False, light: bool = False) -> dict[str, Any]:
+        """Channel, model and effort for a piece of work.
+
+        Effort follows difficulty and nothing else. The starting level is the rule's, unless the
+        run's tier names another (`effort`); `easy` starts at the configured easy level instead and
+        `hard` one step higher; each revision already asked for (`escalation`) adds a step.
+
+        The model follows the model class: `light` picks the channel's second-tier model, at
+        whatever effort the difficulty calls for. The engine asks for it on a first attempt only,
+        so light work that failed or was sent back is redone by the main model."""
         rule = self._rule(task_type)
         note = "" if rule["task_type"] == task_type else f" (no rule for {task_type!r}, used 'general')"
-        purpose = f"task type {task_type!r}{note}" + (", marked hard" if hard else "")
+        purpose = f"task type {task_type!r}{note}"
         if effort and effort != rule.get("effort"):
             rule = {**rule, "effort": effort}
             purpose += f", starting effort {effort} set by the tier"
-        return self._pick(rule, escalation + (1 if hard else 0), None, purpose)
+        if easy:
+            level = self.config["effort"].get("easy") or self.config["effort"]["minimum"]
+            rule = {**rule, "effort": level}
+            purpose += f", marked easy: starts at {level}"
+        elif hard:
+            purpose += ", marked hard"
+        if light:
+            purpose += ", light work: second-tier model"
+        return self._pick(rule, escalation + (1 if hard else 0), None, purpose, light=light)
 
     def task_types(self) -> dict[str, str]:
         return {rule["task_type"]: rule.get("describe", "") for rule in self.config["routing"]["rules"]}

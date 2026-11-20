@@ -104,6 +104,23 @@ class Config(unittest.TestCase):
                          (["claude", "gemini", "codex"], [True, True, False], {}))
         self.assertEqual({r["effort_param"] for r in panel}, {"high"})
 
+    def test_the_recommended_light_models_and_easy_effort(self) -> None:
+        from research_orchestrator.config import repo_root
+        config = load_config(repo_root() / "configs" / "recommended.toml", {"state_dir": "C:/tmp/ro-state"})
+        router = Router(config, {"codex": "", "claude": "", "gemini": ""})
+        self.assertEqual({name: channel["light_model"] for name, channel in config["channels"].items()},
+                         {"claude": "claude-opus-5-5", "codex": "gpt-6.2-sol", "gemini": "gemini-4-neon"})
+        light = router.route_task("code", light=True)                       # second-tier model, usual effort
+        self.assertEqual((light["model"], light["effort_param"]), ("claude-opus-5-5", "high"))
+        easy = router.route_task("analysis", easy=True)                     # main model, low effort
+        self.assertEqual((easy["model"], easy["effort_param"]), ("gpt-6.2-astra", "medium"))
+        both = router.route_task("literature", easy=True, light=True)
+        self.assertEqual((both["model"], both["effort_param"]), ("gemini-4-neon", "medium"))
+        with self.assertRaises(ConfigError):
+            load_config(None, {"effort": {"easy": "low"}})
+        with self.assertRaises(ConfigError):
+            load_config(None, {"channels": {"gemini": {"light_model": "gemini-4-neon-low"}}})
+
     def test_tier_settings_are_checked(self) -> None:
         with self.assertRaises(ConfigError):
             load_config(None, {"default_tier": "nonexistent"})

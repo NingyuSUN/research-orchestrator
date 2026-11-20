@@ -16,10 +16,12 @@ WORK_FIELDS = """Reply fields (all required):
   A claim you cannot tie to a listed passage does not belong here; put it under "unresolved".
 - "unresolved": what you could not do or verify, stated plainly ([] if nothing)
 - "subtasks": [] unless action is "delegate". Each subtask is
-  {"id", "goal", "task_type", "difficulty", "depends_on", "acceptance", "evidence_queries", "memory_queries"}:
+  {"id", "goal", "task_type", "difficulty", "model_class", "depends_on", "acceptance", "evidence_queries",
+  "memory_queries"}:
   "id" a short label such as "s1"; "goal" self-contained, because that worker sees only what you
   write plus its own memory and evidence packs; "task_type" one of the listed types;
-  "difficulty" "routine" or "hard"; "depends_on" the ids of subtasks whose results it needs
+  "difficulty" "easy", "routine" or "hard"; "model_class" "main" or "light"; "depends_on" the ids of
+  subtasks whose results it needs
   ([] to let it run in parallel); "acceptance" how its result will be judged; the two query lists
   are search terms for the evidence library and the project memory ([] when not needed)."""
 
@@ -35,8 +37,17 @@ SPLIT_RULES = """When to split, and how:
   an analysis, a figure), or independent checks that can run side by side.
 - One subtask = one kind of work, one deliverable, its own acceptance criteria.
 - Use "depends_on" only where a step truly needs another step's result; everything else runs in parallel.
-- Mark a subtask "hard" for multi-constraint reasoning, study design or difficult debugging. Long but
-  mechanical work is "routine". The program picks the model and effort from type and difficulty."""
+- Two labels are set separately. Label each for what the part really asks.
+  "difficulty" decides how much reasoning effort the part gets: "easy" when the steps are clear
+  and there is little to think through; "hard" for multi-constraint reasoning, study design or
+  difficult debugging; "routine" for everything else.
+  "model_class" decides which model does it: "light" only for plain work whose result can be
+  checked directly, such as converting a format, extracting named fields, running a known command
+  and reporting its output, or tidying a table. Light work goes to a lighter model and is not
+  reviewed on its own, so you must check it when you combine the results. Use "main" for anything
+  where a mistake would be hard to see: a claim from the literature, a statistical interpretation,
+  a judgement about biology, a design choice.
+  The two are independent: light work that needs care is "light" with "routine" or "hard"."""
 
 
 def _lines(title: str, items: list[str]) -> str:

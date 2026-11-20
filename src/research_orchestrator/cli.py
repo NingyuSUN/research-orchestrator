@@ -67,7 +67,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         spec = {"goal": args.goal}
     else:
         raise EngineError("give --task FILE or --goal TEXT")
-    for key in ("task_type", "workdir", "review", "delegate", "difficulty", "tier"):
+    for key in ("task_type", "workdir", "review", "delegate", "difficulty", "model_class", "tier"):
         if getattr(args, key):
             spec[key] = getattr(args, key)
     store = _store(config)
@@ -139,7 +139,12 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--review", choices=["auto", "always", "never"])
     run.add_argument("--delegate", choices=["auto", "never", "require"],
                      help="auto: the lead decides; require: a long task that must be split; never: one worker")
-    run.add_argument("--difficulty", choices=["routine", "hard"], help="hard raises the effort one step")
+    run.add_argument("--difficulty", choices=["easy", "routine", "hard"],
+                     help="sets the effort: easy starts at the lowest allowed level, hard one step "
+                          "above the task type's usual level")
+    run.add_argument("--model-class", dest="model_class", choices=["main", "light"],
+                     help="sets the model: light uses each channel's second-tier model, for plain "
+                          "work whose result can be checked directly")
     run.add_argument("--tier", help="How much scrutiny the run gets, e.g. standard (default) or deep: "
                                     "in deep the lead works at its highest effort and its split is "
                                     "cross-validated before any subtask runs. See `ro capabilities`.")

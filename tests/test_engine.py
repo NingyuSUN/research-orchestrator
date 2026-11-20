@@ -21,9 +21,10 @@ def done(result: str = "ok", claims: list | None = None, unresolved: list | None
 
 
 def sub(goal: str, id: str | None = None, task_type: str = "general", difficulty: str = "routine",
-        depends_on: list[str] | None = None) -> dict[str, Any]:
+        depends_on: list[str] | None = None, model_class: str = "main") -> dict[str, Any]:
     return {"id": id or goal.replace(" ", "_"), "goal": goal, "task_type": task_type, "difficulty": difficulty,
-            "depends_on": depends_on or [], "acceptance": [], "evidence_queries": [], "memory_queries": []}
+            "model_class": model_class, "depends_on": depends_on or [], "acceptance": [],
+            "evidence_queries": [], "memory_queries": []}
 
 
 def delegate(*parts: Any, task_type: str = "general") -> dict[str, Any]:
@@ -341,6 +342,109 @@ class Allocation(Case):
         self.start(engine)
         self.assertIn("Call budget for subtasks: 6 in total", work.requests[0].prompt)   # 9 - 1 - 2 kept back
         self.assertIn("manage, literature, analysis", work.requests[0].prompt)
+
+
+class ModelAndEffort(Case):
+    """Which model runs a part and how much effort it gets are two separate labels."""
+
+    MODELS = {"channels": {"codex": {"model": "big-codex", "light_model": "small-codex"},
+                           "claude": {"model": "big-claude", "light_model": "small-claude"}}}
+
+    def build_with_models(self, responder: Callable[[Request], Any], limits: dict | None = None):
+        config = load_config(None, {"state_dir": str(Path(self.tmp.name) / "state"),
+                                    "limits": {"max_calls": 30, **(limits or {})}, **self.MODELS})
+        self.store = Store(Path(config["state_dir"]) / "db.sqlite")
+        self.addCleanup(self.store.close)
+        self.work = MockAdapter("codex", {}, responder)
+        self.check = MockAdapter("claude", {}, responder)
+        return Engine(config, self.store, {"codex": self.work, "claude": self.check})
+
+    def sent(self) -> dict[str, list[tuple[str, str]]]:
+        """goal -> [(model, effort), ...] of every non-review call, in order."""
+        out: dict[str, list[tuple[str, str]]] = {}
+        for adapter in (self.work, self.check):
+            for request in adapter.requests:
+                if not is_review(request):
+                    out.setdefault(goal_of(request), []).append((request.model, request.effort))
+        return out
+
+    def lead(self, *parts: Any) -> Callable[[Request], Any]:
+        def responder(request: Request) -> Any:
+            if is_review(request):
+                return review()
+            if "RESULTS FROM YOUR SUBTASKS" in request.prompt:
+                return done("combined")
+            return delegate(*parts) if goal_of(request) == "root" else done("did " + goal_of(request))
+        return responder
+
+    def test_effort_follows_difficulty_and_the_model_follows_the_model_class(self) -> None:
+        engine = self.build_with_models(self.lead(
+            sub("convert table", "s1", difficulty="easy", model_class="light"),
+            sub("extract fields carefully", "s2", difficulty="routine", model_class="light"),
+            sub("tricky cleanup", "s3", difficulty="hard", model_class="light"),
+            sub("quick check", "s4", difficulty="easy"),
+            sub("interpret result", "s5", task_type="analysis", difficulty="hard")), {"max_children": 5})
+        self.start(engine, review="never")
+        sent = self.sent()
+        self.assertEqual(sent["convert table"], [("small-codex", "medium")])
+        self.assertEqual(sent["extract fields carefully"], [("small-codex", "medium")])   # general starts at medium
+        self.assertEqual(sent["tricky cleanup"], [("small-codex", "high")])               # light, yet one step up
+        self.assertEqual(sent["quick check"], [("big-codex", "medium")])                  # main model, low effort
+        self.assertEqual(sent["interpret result"], [("big-codex", "xhigh")])              # analysis: high + 1
+
+    def test_light_work_is_not_reviewed_on_its_own_and_cannot_split(self) -> None:
+        def responder(request: Request) -> Any:
+            if is_review(request):
+                return review()
+            if "RESULTS FROM YOUR SUBTASKS" in request.prompt:
+                return done("combined")
+            if goal_of(request) == "root":
+                return delegate(sub("tidy table", "s1", task_type="analysis", model_class="light"),
+                                sub("interpret", "s2", task_type="analysis"))
+            if goal_of(request) == "tidy table" and "light work is not split" not in request.prompt:
+                return delegate(sub("deeper", "x1"))
+            return done()
+        engine = self.build_with_models(responder)
+        summary = self.start(engine)
+        tasks = self.tasks()
+        self.assertEqual((tasks["tidy table"]["acceptance"], tasks["interpret"]["acceptance"]),
+                         ("not_reviewed", "accepted"))
+        self.assertNotIn("deeper", tasks)
+        self.assertIn("Delegation: not available (light work is not split)", self.work.requests[1].prompt
+                      if goal_of(self.work.requests[1]) == "tidy table" else
+                      next(r.prompt for r in self.work.requests if goal_of(r) == "tidy table"))
+        self.assertEqual(summary["status"], "completed")
+
+    def test_light_work_that_fails_is_redone_by_the_main_model(self) -> None:
+        calls = {"n": 0}
+
+        def responder(request: Request) -> Any:
+            if "RESULTS FROM YOUR SUBTASKS" in request.prompt:
+                return done("combined")
+            if goal_of(request) == "root":
+                return delegate(sub("convert", "s1", difficulty="easy", model_class="light"))
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise RuntimeError("garbled output")
+            return done()
+        engine = self.build_with_models(responder)
+        self.start(engine, review="never")
+        self.assertEqual(self.sent()["convert"], [("small-codex", "medium"), ("big-codex", "medium")])
+        self.assertIn("light_escalated", self.kinds())
+
+    def test_a_channel_without_a_second_tier_model_uses_its_main_model(self) -> None:
+        engine, work, _ = self.build(self.lead(sub("convert", "s1", model_class="light")))
+        self.start(engine, review="never")
+        convert = next(r for r in work.requests if goal_of(r) == "convert")
+        self.assertEqual(convert.model, "cli-default")
+
+    def test_the_plan_shows_the_model_and_effort_each_part_would_get(self) -> None:
+        engine = self.build_with_models(self.lead(sub("convert", "s1", difficulty="easy", model_class="light"),
+                                                  sub("interpret", "s2", task_type="analysis", difficulty="hard")))
+        self.start(engine, review="never")
+        plan = next(e["data"]["plan"] for e in self.store.events(self.run_id) if e["kind"] == "delegated")
+        self.assertEqual([(p["id"], p["model_class"], p["model"], p["effort"]) for p in plan],
+                         [("s1", "light", "small-codex", "medium"), ("s2", "main", "big-codex", "xhigh")])
 
 
 class Failures(Case):

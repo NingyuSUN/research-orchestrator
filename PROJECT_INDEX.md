@@ -1,10 +1,21 @@
 # research-orchestrator 项目索引
 
-## 当前状态（2026-11-20 11:30 JST 核验）
+## 当前状态（2026-11-20 11:50 JST 核验）
 
 - **目标：** 把 2026-11-19 面试用的两张图（递归委派＋证据检查；共享项目记忆）做成有程序约束的命令行编排器。方案来源：`C:/Users/n.sun/Documents/ChatGPT/githubrepo/interview-prep-2026-11-19/MULTI_MODEL_ENGINEERING_PLAN_ZH.md` v1.3；任务分配部分参考 https://tuva.ai/rao 展示的做法。
 - **阶段：** P0、P1 完成；P2 部分完成；任务分配第二版完成并有一次真实运行；模型与 effort 已按公开证据选定；P3（在自己任务上的对照评测）未开始。
 - **位置：** `G:/projects/research-orchestrator`，本地 Git，分支 main，无 remote，未 push。
+
+## 2026-11-20 第八轮：基础工作交给次一档模型，模型和 effort 分开标（11:50 JST 核验）
+
+用户决定：比较基础的工作交给次一档模型（Opus 5.5、Sol 6.2、Neon）；随后补充：用次一档模型不一定同时降 effort，effort 仍按任务难度分配。
+
+- **做法：** 子任务有两个独立标注。`difficulty`（easy／routine／hard）只决定 effort：easy 从 `effort.easy`（medium）起，routine 从该类型规则的起始档起，hard 再升一档，返工每次再升一档。`model_class`（main／light）只决定模型：light 用渠道的 `light_model`。两者可以任意组合，例如 light 加 hard 是次一档模型跑高一档 effort。
+- **light 的附带规则：** 不单独复核（lead 汇总时检查，做法说明里写明）；不能再拆分；只在第一次尝试时用次一档模型，失败或被退回后改由 main 模型重做（事件 `light_escalated`）。根任务即使标 light 也照常复核。
+- **配置：** `configs/recommended.toml` 里三个渠道的 `light_model` 分别是 `claude-opus-5-5`、`gpt-6.2-sol`、`gemini-4-neon`；`effort.easy = "medium"`。命令行加了 `--model-class`，`--difficulty` 增加 `easy`。
+- **过程：** 第一版把“基础”做成一个难度值 basic，同时换模型和降到 medium；用户指出两者不该绑在一起后改成现在的两个标注，basic 这个值已去掉，没有单独提交过。
+- **VERIFIED：** 117 项单元测试通过（新增：五种难度与模型档组合各自得到的模型和 effort、light 不单独复核且不能拆分、light 失败后由 main 重做、渠道没配次一档模型时退回主模型、方案里显示每块的模型和 effort、推荐配置的 light 模型与 easy 档、低于下限的设置被拒绝）。
+- **NOT VERIFIED：** 没有做真实模型运行。lead 实际会怎么标难度和模型档、标得准不准，没有任何实测。三个 light 模型此前各自单独调通过（Opus 5.5 high、Sol 6.2 medium、Neon high），但没有经编排器按 light 路由跑过；`gemini-4-neon-medium` 这个 id 只在 `agy models` 列表里见过，没有实际调用过。
 
 ## 2026-11-20 第七轮：改为分档，一般任务恢复直接分配（11:30 JST 核验）
 

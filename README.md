@@ -28,10 +28,17 @@ gives no detail on models, effort or limits; those parts are this project's own.
    marks a long task that must be split (a direct answer is sent back once); `--delegate never`
    forces one worker.
 2. **Each part is labelled.** A subtask carries a type (`literature`, `analysis`, `code`,
-   `figure`, `writing`, `general`), a difficulty (`routine` or `hard`) and the ids of the steps it
-   depends on. A type with no routing rule is a protocol error.
-3. **The program routes it.** Type picks the channel and the starting effort from the rule table;
-   `hard` adds one effort step; a revision adds another. The lead does not choose the model.
+   `figure`, `writing`, `general`), a difficulty (`easy`, `routine` or `hard`), a model class
+   (`main` or `light`) and the ids of the steps it depends on. A type with no routing rule is a
+   protocol error.
+3. **The program routes it.** Three things are decided separately. Type picks the channel.
+   Difficulty picks the effort: `easy` starts at the lowest allowed level, `routine` at the rule's
+   level, `hard` one step higher, and each revision adds a step. Model class picks the model:
+   `main` is the channel's strongest; `light` is its second-tier model, meant for plain work
+   whose result can be checked directly. Light work runs at whatever effort its difficulty calls
+   for, is not reviewed on its own (the lead checks it when combining), cannot split further, and
+   is redone by the main model if its first attempt fails or is sent back. The lead sets the
+   labels; it does not name a model.
 4. **Independent parts run in parallel; dependent parts wait.** A step starts when the steps it
    depends on have succeeded and receives their results. If one of them failed, the step is not
    run and is reported as failed. Circular or unknown dependencies are refused.
@@ -113,6 +120,7 @@ A task is a JSON file:
   "review": "auto",
   "delegate": "auto",
   "difficulty": "routine",
+  "model_class": "main",
   "tier": "standard",
   "memory": {"project": "canine", "queries": ["panel budget"], "index_path": null},
   "evidence": {"queries": ["sample size"], "required": true},
@@ -161,6 +169,9 @@ the attempt is flagged as reviewed by the same channel.
   The program does not measure task size. Type and difficulty labels on subtasks are also the
   lead's judgement; the program only checks that the type has a rule.
 - Routing does not learn from past results.
+- Difficulty and model class are the lead's judgement. The program checks that the labels are
+  valid, not that they are right; a hard part mislabelled as light work goes to the weaker model,
+  and only a failure or the lead's own check would catch it.
 - Model choices rest on public benchmarks and vendor documents read on 2026-11-20, not on
   measurements of this project's own tasks.
 - Only the `claude` channel reports which model actually answered. A different model than the one
