@@ -4,11 +4,13 @@
 
 - **目标：** 把 2026-11-19 面试用的两张图（递归委派＋证据检查；共享项目记忆）做成有程序约束的命令行编排器。方案来源：`C:/Users/n.sun/Documents/ChatGPT/githubrepo/interview-prep-2026-11-19/MULTI_MODEL_ENGINEERING_PLAN_ZH.md` v1.3；任务分配部分参考 https://tuva.ai/rao 展示的做法。
 - **阶段：** v1.0.0 已定版（2026-11-20）。P0、P1 完成；P2 部分完成；模型与 effort 已按公开证据选定；真实任务上的调试和 P3 对照评测留到 v1 之后。
-- **位置：** `G:/projects/research-orchestrator`，本地 Git，分支 main，无 remote，未 push。
+- **位置：** `G:/projects/research-orchestrator`，分支 main；远端 https://github.com/NingyuSUN/research-orchestrator （private，2026-11-20 起）。
 
 ## v1.0.0 定版（2026-11-20 14:30 JST）
 
-用户决定：先这样，具体的调试以后再说，把现在的状态固定为 v1。标签 `v1.0.0`，本地 Git，无 remote，未 push。定版时 121 项单元测试通过，工作区干净。
+用户决定：先这样，具体的调试以后再说，把现在的状态固定为 v1。标签 `v1.0.0`。
+
+**GitHub（2026-11-20 13:57 JST 核验）：** 按用户要求新建 private 仓库 https://github.com/NingyuSUN/research-orchestrator 并推送。核验依据：`gh repo view` 返回 visibility PRIVATE；远端 main 和标签 v1.0.0 都指向 43b875f，与本地一致；远端 main 共 90 个文件，`state/`、`configs/local.toml` 和各 `raw/` 目录不在其中。上传前扫描入库文件，未发现密钥或令牌。之后的提交是否已推送，以 `git status -sb` 和远端为准。定版时 121 项单元测试通过，工作区干净。
 
 ### v1 里有什么
 
