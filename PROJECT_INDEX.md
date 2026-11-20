@@ -1,10 +1,52 @@
 # research-orchestrator 项目索引
 
-## 当前状态（2026-11-20 14:10 JST 核验）
+## 当前状态（2026-11-20 14:30 JST 核验；已定版 v1.0.0，见下一节）
 
 - **目标：** 把 2026-11-19 面试用的两张图（递归委派＋证据检查；共享项目记忆）做成有程序约束的命令行编排器。方案来源：`C:/Users/n.sun/Documents/ChatGPT/githubrepo/interview-prep-2026-11-19/MULTI_MODEL_ENGINEERING_PLAN_ZH.md` v1.3；任务分配部分参考 https://tuva.ai/rao 展示的做法。
-- **阶段：** P0、P1 完成；P2 部分完成；任务分配第二版完成并有一次真实运行；模型与 effort 已按公开证据选定；P3（在自己任务上的对照评测）未开始。
+- **阶段：** v1.0.0 已定版（2026-11-20）。P0、P1 完成；P2 部分完成；模型与 effort 已按公开证据选定；真实任务上的调试和 P3 对照评测留到 v1 之后。
 - **位置：** `G:/projects/research-orchestrator`，本地 Git，分支 main，无 remote，未 push。
+
+## v1.0.0 定版（2026-11-20 14:30 JST）
+
+用户决定：先这样，具体的调试以后再说，把现在的状态固定为 v1。标签 `v1.0.0`，本地 Git，无 remote，未 push。定版时 121 项单元测试通过，工作区干净。
+
+### v1 里有什么
+
+| 部分 | 内容 |
+|---|---|
+| 任务分配 | lead 决定是否拆分；子任务带类型、难度（speed／basic／hard）、模型档（main／light）和依赖；无依赖的并行，有依赖的等上游；lead 可追加一轮 |
+| 路由 | 类型定渠道，难度定 effort，模型档定模型，三者互不相干；最低 medium；规则来源写进每次路由记录 |
+| 模型 | claude：Fable 5.2／Opus 5.5；codex：GPT-6.2 Astra／GPT-6.2 Sol；gemini（经 Antigravity `agy`）：Carbon／Neon。依据在 `reference/model-selection/RECOMMENDATION.md` |
+| 交叉验证 | 三个 CLI 各自独立、并行复核；有人要求修改即退回（带上一版只做修改）；三家中两家接受且无人反对才通过 |
+| 档位 | standard（默认）：拆分后直接分配；deep：lead 用 xhigh，拆分方案先过三家，不通过时等人放行 |
+| 程序约束 | 深度、子任务数、调用预算（含复核预留）、超时、截止时间、取消 |
+| 恢复 | 状态存 SQLite；中断后已完成的不重跑；可写调用中断后等人工核对；失败任务可经确认后重试 |
+| 现有组件 | 共享记忆 Network、EvidPort、Validator 通过各自命令行接入，不改它们 |
+| 记录 | 每次调用的提示、命令行、原始输出；实际回答的模型与请求不一致时标出；报告含各轮各家的复核意见 |
+
+### 实测过的（真实模型）
+
+- 单任务加复核、三家并行复核、一次带拆分的运行（3 个子任务）、失败任务经确认后续跑、一次 hard 难度的完整运行（被判不通过，交叉验证抓到实质问题）。
+- 六个候选模型对四个普通遗传学问题全部作答，无拒答，Claude 未被换成 Opus 5。
+- 三个组件的只读调用。
+
+### 留待以后调试（v1 不包含）
+
+1. **速度。** Gemini Carbon 复核一次约 10 分钟，是最慢的一席；复核席位换 Neon 需先验证准确率，未做。返工带上一版后能省多少时间未测。没有每次调用的起止时间，算不出并行和排队。
+2. **没有真实跑过的功能。** deep 档的方案复核；lead 对难度和模型档的实际标注（含 `gemini-4-neon-medium` 这个 id）；子任务间的依赖、追加一轮成功的情形；带 EvidPort 证据包的文献任务；可写模式。
+3. **hard 测试里查出、尚未处理的两处不一致。** lead 被标为 speed 时会以 medium 运行，而推荐文档写 lead 不用 medium；文档说 light 子任务“被退回后由主模型重做”，但 light 不复核，实际只有调用失败时才重做。
+4. **需要使用者决定的事项。** hard 测试第二版结果里列的 7 项（准确率门槛取多少、文献和分析类是否也禁止 medium、是否给 Gemini 开放命令权限等），见 `state/runs/r20261120T024711-aff5/RESULT_v2_not_accepted.md`（该目录不入库）。
+5. **未实现。** claim 自动生成 Validator 记录；按历史表现调整路由；持续性故障时换渠道；每种角色单独的超时。
+6. **环境。** Windows 版 `codex.exe` 缺执行组件，codex 渠道走 WSL（0.170.0）；新版每次调用打印 arg0 临时目录警告；`agy` 和 `codex` 不回报实际运行的模型。
+7. **评测。** 模型选择基于公开评测和厂商文档，没有在自己的任务上做过对照（方案里的 P3）。没有证据表明多模型比单模型更准或更快。
+
+### 入口
+
+- 使用说明：[README.md](README.md)；模型依据：[reference/model-selection/RECOMMENDATION.md](reference/model-selection/RECOMMENDATION.md)
+- 配置：`configs/recommended.toml`（入库）加 `configs/local.toml`（本机路径，不入库）
+- 运行记录：`state/runs/<run_id>/`（不入库）
+
+下面是按时间倒序的各轮记录，保留原样。
 
 ## 2026-11-20 第十轮：hard 难度真实测试及其暴露问题的修复（14:10 JST 核验）
 

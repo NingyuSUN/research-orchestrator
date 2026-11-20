@@ -12,7 +12,8 @@ It connects three components that already exist and stay independent:
 | [EvidPort](https://github.com/NingyuSUN/evidport) | Which paper, extraction version, page and passage? | Passages are offered to workers; every cited quotation is checked |
 | [BioAI Evidence Validator](https://github.com/NingyuSUN/bioai-evidence-validator) | Does a full record pass the selected rules? | Record files named by a task are validated and the report is bound to the task |
 
-Status: version 0.1, private, local only. See [PROJECT_INDEX.md](PROJECT_INDEX.md) for what has
+Status: version 1.0.0 (tag `v1.0.0`, 2026-11-20), private, local only. The design is frozen at
+this point; tuning on real tasks is deferred and listed in the project index. See [PROJECT_INDEX.md](PROJECT_INDEX.md) for what has
 been verified and what has not.
 
 ## How a task is handed out
