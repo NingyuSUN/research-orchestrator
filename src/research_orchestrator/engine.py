@@ -397,10 +397,19 @@ class Engine:
                              max_children=int(self.limits["max_children"]),
                              task_types=self.router.task_types(), memory=memory, evidence=evidence,
                              playbook=self._playbook(task["task_type"]), dependencies=needs,
-                             children=children, budget=self._subtask_budget(task, pending_call=1))
+                             children=children, budget=self._subtask_budget(task, pending_call=1),
+                             previous=self._previous_output(task))
         job = self._launch(task, role, route, prompt, self.work_schema, task["spec"]["access"])
         self.store.update_task(task["task_id"], status="running", exec_attempts=task["exec_attempts"] + 1)
         return job
+
+    @staticmethod
+    def _previous_output(task: dict[str, Any]) -> dict[str, Any] | None:
+        """What this task last produced, when it is being done again because of findings. A stored
+        result together with findings means a result or a plan was sent back; a call that merely
+        failed leaves no result, and an accepted plan is cleared once its subtasks exist."""
+        result = task["result"]
+        return result if isinstance(result, dict) and task["feedback"] else None   # findings are cleared once answered
 
     def _launch(self, task: dict[str, Any], role: str, route: dict[str, Any], prompt: str,
                 schema: dict[str, Any], access: str) -> tuple[str, str, Callable[[], Result]]:
@@ -521,6 +530,10 @@ class Engine:
             self.store.event(task["run_id"], "model_fallback", task_id, attempt_id,
                              answered_by=result.actual.get("model"),
                              other_models=result.actual.get("other_models"))
+        if role not in _REVIEW_ROLES and status == "succeeded" and task["feedback"]:
+            # This call was shown the findings and answered them. Later calls should not be told to
+            # fix them again; anything still wrong comes back as new findings from the next review.
+            self.store.update_task(task_id, feedback=[])
         if role in _REVIEW_ROLES:
             self._finish_review(task, attempt_id, role, status, result, record["error"])
         elif status != "succeeded":
@@ -577,6 +590,13 @@ class Engine:
         self.store.update_task(task["task_id"], status="failed", substate="", status_reason=reason,
                                acceptance=acceptance)
         self.store.event(task["run_id"], "task_failed", task["task_id"], reason=reason)
+        result = task["result"]
+        if isinstance(result, dict) and result.get("action") == "complete":
+            # The work exists even though it did not pass; keep it with what was said about it.
+            (self._task_dir(task) / "result.json").write_text(
+                json.dumps({"task_id": task["task_id"], "acceptance": acceptance, "status": "failed",
+                            "note": reason, "result": result, "checks": self._round_checks(task)},
+                           ensure_ascii=False, indent=1), encoding="utf-8")
 
     def _set_cancelled(self, task: dict[str, Any], reason: str) -> None:
         self.store.update_task(task["task_id"], status="cancelled", substate="", status_reason=reason)
@@ -701,7 +721,8 @@ class Engine:
                                  "depends_on": needs, "calls": budget, **route})
                     todo.remove(item)
                     break
-        self.store.update_task(task["task_id"], status="waiting_children", substate="",
+        # The plan now lives in the subtasks; clearing it keeps it from being taken for a result.
+        self.store.update_task(task["task_id"], status="waiting_children", substate="", result=None,
                                delegation_rounds=task["delegation_rounds"] + 1, status_reason=data["summary"])
         self.store.event(task["run_id"], "delegated", task["task_id"], round=task["delegation_rounds"] + 1,
                          why=data["summary"], plan=plan)

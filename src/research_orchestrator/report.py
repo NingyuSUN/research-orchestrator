@@ -24,6 +24,12 @@ def summarize(store: Store, run_id: str) -> dict[str, Any]:
         "cost_usd_reported": round(sum(known), 4) if known else None,
         "calls_without_cost": len(costs) - len(known),
         "result": root["result"],
+        # every review of the root task, all rounds, so a result can be read next to what was said about it
+        "reviews": [{"kind": c["kind"], "verdict": c["status"], "round": c["detail"].get("round"),
+                     "channel": c["detail"].get("channel"), "independent": c["detail"].get("independent"),
+                     "summary": c["detail"].get("summary") or c["detail"].get("reason") or "",
+                     "findings": c["detail"].get("findings") or []}
+                    for c in store.checks(root["task_id"]) if c["kind"] in ("review", "plan_review")],
         "tasks": [{
             "task_id": t["task_id"], "parent_id": t["parent_id"], "depth": t["depth"], "task_type": t["task_type"],
             "label": t["spec"].get("label", ""), "difficulty": t["spec"].get("difficulty", "basic"),
@@ -94,12 +100,24 @@ def write_report(store: Store, run_id: str, summary: dict[str, Any]) -> Path:
              "`accepted` means an independent reviewer accepted it and every cited quotation was admitted "
              "by EvidPort; it is not scientific validation.", "",
              "## Task tree", "", "```text", tree(summary), "```", "",
-             "## Root result", "", result.get("result") or "(no result)", ""]
+             "## Root result" + ("" if summary["acceptance"] == "accepted" else
+                                 f" (NOT ACCEPTED: {summary['acceptance']})"), "",
+             result.get("result") or "(no result)", ""]
     if result.get("claims"):
         parts += ["## Claims", ""] + [f"- {c['text']}  \n  `{c['citation']}`  \n  > {c['quote']}"
                                       for c in result["claims"]] + [""]
     if result.get("unresolved"):
         parts += ["## Unresolved", ""] + [f"- {item}" for item in result["unresolved"]] + [""]
+    if summary.get("reviews"):
+        parts += ["## Reviews", "", "Each reviewer judged on its own, without seeing the others. With more "
+                  "than one round, the result above is the last version; earlier rounds judged earlier "
+                  "versions.", ""]
+        for item in summary["reviews"]:
+            what = "plan" if item["kind"] == "plan_review" else "result"
+            who = f"{item['channel']}" + ("" if item["independent"] is not False else " (also did the work)")
+            parts.append(f"- **Round {item['round']}, {what}, {who}: {item['verdict']}.** {item['summary']}")
+            parts += [f"    - ({f.get('severity')}) {f.get('issue')}" for f in item["findings"]]
+        parts.append("")
     path = run_dir / "REPORT.md"
     path.write_text("\n".join(parts), encoding="utf-8")
     return path

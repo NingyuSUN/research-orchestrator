@@ -72,7 +72,8 @@ def task_section(task: dict[str, Any], max_depth: int) -> str:
 def work_prompt(task: dict[str, Any], *, max_depth: int, delegation: tuple[bool, str], max_children: int,
                 task_types: dict[str, str], memory: Any, evidence: Any, playbook: str,
                 dependencies: list[dict[str, Any]], children: list[dict[str, Any]] | None,
-                budget: tuple[int, list[str], int] = (0, [], 1)) -> str:
+                budget: tuple[int, list[str], int] = (0, [], 1),
+                previous: dict[str, Any] | None = None) -> str:
     allowed, why = delegation
     spare, reviewed, reviewers = budget
     cost = (f"Call budget for subtasks: {spare} in total. A subtask costs 1 call"
@@ -95,6 +96,16 @@ def work_prompt(task: dict[str, Any], *, max_depth: int, delegation: tuple[bool,
     if children is not None:
         parts.append(_block("RESULTS FROM YOUR SUBTASKS (combine them; report failed or unaccepted ones as "
                             "unresolved, do not paper over them):", children))
+    if previous and previous.get("action") == "delegate":
+        parts.append(_block("YOUR PREVIOUS PLAN (it was sent back with the findings below. Revise it: change "
+                            "what the findings name and keep the parts nobody objected to):",
+                            {"reason": previous.get("summary", ""), "subtasks": previous.get("subtasks", [])}))
+    elif previous:
+        parts.append(_block("YOUR PREVIOUS RESULT (it was sent back with the findings below. Revise it: fix "
+                            "what the findings name and keep what nobody objected to. Do not start over "
+                            "unless a finding requires it, and return the complete revised result, not a "
+                            "list of changes):",
+                            {k: previous.get(k) for k in ("summary", "result", "claims", "unresolved")}))
     if task["feedback"]:
         parts.append(_block("FINDINGS ON YOUR PREVIOUS ATTEMPT (fix these):", task["feedback"]))
     types = "; ".join(f"{name} = {text}" if text else name for name, text in task_types.items())

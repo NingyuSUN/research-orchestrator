@@ -6,6 +6,7 @@ that script: a local one, or a WSL login shell when `agy` is installed inside WS
 """
 from __future__ import annotations
 
+import dataclasses
 import json
 import subprocess
 from pathlib import Path
@@ -18,6 +19,12 @@ from .codex_cli import to_wsl_path
 # $0 = the agy binary, $1 = prompt file, $2 = working directory, the rest = agy flags.
 SCRIPT = 'cd "$2" && exec "$0" -p="$(cat "$1")" "${@:3}"'
 MAX_PROMPT_BYTES = 120_000      # one argument on Linux may not exceed 128 KiB
+# In headless mode agy cannot ask for permission. A shell command is denied, and the run then
+# ends with an empty answer while still reporting success. Say so up front.
+NO_SHELL_NOTE = ("SESSION LIMITS: you can read and search files, but you cannot run shell commands, "
+                 "scripts or code in this session. An attempt is denied and ends the session without "
+                 "an answer. Do any counting or arithmetic yourself from what you read, and say when a "
+                 "figure could not be recomputed.\n\n")
 
 
 def parse_result(stdout: str) -> dict[str, Any] | None:
@@ -88,6 +95,8 @@ class AntigravityCliAdapter(CliAdapter):
         if len(request.prompt.encode("utf-8")) > MAX_PROMPT_BYTES:
             return Result(ok=False, kind="exit", error=(
                 f"prompt is larger than {MAX_PROMPT_BYTES} bytes, which agy cannot take as one argument"))
+        if request.access != "workspace-write":
+            request = dataclasses.replace(request, prompt=NO_SHELL_NOTE + request.prompt)
         schema_path = out_dir / "schema.json"
         schema_path.write_text(json.dumps(request.schema), encoding="utf-8")
         argv = self.argv(request, out_dir / "prompt.txt", schema_path)       # execute() writes prompt.txt
@@ -99,12 +108,20 @@ class AntigravityCliAdapter(CliAdapter):
                   "effort_param": request.effort_param, "session_id": reply.get("conversation_id"),
                   "mode": "accept-edits" if request.access == "workspace-write" else "plan",
                   "via_wsl": bool(self.settings.get("wsl")), "turns": reply.get("num_turns")}
+        denied = [f"{d.get('action')}: {d.get('display_name')}" for d in reply.get("denied_actions") or []
+                  if isinstance(d, dict)]
+        if denied:
+            actual["denied_actions"] = denied
         base = dict(text=text, exit_code=code, duration_s=seconds, usage=reply.get("usage"), cost_usd=None,
                     actual=actual)
         if kind:
             return Result(ok=False, error=f"agy {kind}: {text or stderr.strip()[-800:] or kind}", kind=kind, **base)
         if not reply:
             return Result(ok=False, error="agy printed no JSON result", kind="parse", **base)
+        if denied and not text.strip() and not isinstance(reply.get("structured_output"), dict):
+            return Result(ok=False, kind="exit", error=(
+                f"agy gave no answer: a tool call was denied ({'; '.join(denied)}); headless mode "
+                f"cannot ask for permission"), **base)
         if reply.get("status") != "SUCCESS":
             return Result(ok=False, error=f"agy status {reply.get('status')}: {text[:400]}", kind="exit", **base)
         data = reply.get("structured_output")

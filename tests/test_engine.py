@@ -1,6 +1,7 @@
 """Engine behaviour with scripted adapters. No model is called and nothing leaves the temp folder."""
 from __future__ import annotations
 
+import json
 import re
 import tempfile
 import unittest
@@ -539,9 +540,42 @@ class Verification(Case):
         self.assertIn("the number is wrong", work.requests[1].prompt)
 
     def test_a_second_request_for_revision_ends_in_rejection(self) -> None:
-        engine, _, _ = self.build(lambda r: review("revise", "still wrong") if is_review(r) else done())
+        engine, _, _ = self.build(lambda r: review("revise", "still wrong") if is_review(r)
+                                  else done("the draft text"))
         summary = self.start(engine)
         self.assertEqual((summary["status"], summary["acceptance"]), ("failed", "rejected"))
+        # the rejected work is kept, marked as not accepted, next to what the reviewer said
+        saved = json.loads((Path(summary["run_dir"]) / "tasks" / "t1" / "result.json").read_text(encoding="utf-8"))
+        self.assertEqual((saved["status"], saved["acceptance"], saved["result"]["result"]),
+                         ("failed", "rejected", "the draft text"))
+        report = (Path(summary["run_dir"]) / "REPORT.md").read_text(encoding="utf-8")
+        self.assertIn("## Root result (NOT ACCEPTED: rejected)", report)
+        self.assertIn("Round 2, result, claude: revise.", report)
+        self.assertIn("(blocking) still wrong", report)
+
+    def test_work_sent_back_is_revised_from_the_previous_version(self) -> None:
+        """Seen in a real run: the second version was written from scratch and took as long as the first."""
+        verdicts = iter([review("revise", "the denominator is missing"), review()])
+        engine, work, _ = self.build(lambda r: next(verdicts) if is_review(r) else done("VERSION-ONE-TEXT"))
+        self.start(engine)
+        first, second = work.requests
+        self.assertNotIn("YOUR PREVIOUS RESULT", first.prompt)
+        self.assertIn("YOUR PREVIOUS RESULT", second.prompt)
+        self.assertIn("VERSION-ONE-TEXT", second.prompt)
+        self.assertLess(second.prompt.index("YOUR PREVIOUS RESULT"),
+                        second.prompt.index("the denominator is missing"))
+
+    def test_a_call_that_merely_failed_is_not_shown_a_previous_version(self) -> None:
+        replies = iter([RuntimeError("network"), done()])
+
+        def responder(request: Request) -> Any:
+            reply = next(replies)
+            if isinstance(reply, Exception):
+                raise reply
+            return reply
+        engine, work, _ = self.build(responder)
+        self.start(engine, review="never")
+        self.assertNotIn("YOUR PREVIOUS", work.requests[1].prompt)
 
     def test_an_escalation_waits_for_a_person(self) -> None:
         engine, _, _ = self.build(lambda r: review("escalate", "needs an expert") if is_review(r) else done())

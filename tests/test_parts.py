@@ -260,6 +260,29 @@ class Antigravity(unittest.TestCase):
         self.assertEqual(argv[argv.index("--model") + 1], "gemini-4-carbon-high")
         self.assertEqual(argv[argv.index("--effort") + 1], "high")
 
+    def test_a_denied_command_is_reported_as_what_it_is(self) -> None:
+        """Seen in a real run: agy tried to run a command, was denied, and returned an empty answer
+        with status SUCCESS."""
+        import json
+        from unittest import mock
+        from research_orchestrator.adapters.antigravity_cli import AntigravityCliAdapter
+        printed = json.dumps({"conversation_id": "c", "status": "SUCCESS", "response": "", "num_turns": 1,
+                              "denied_actions": [{"action": "command", "display_name": "Bash"}]})
+        seen = {}
+
+        def fake(self, argv, request, send_prompt=True):
+            seen["prompt"] = request.prompt
+            return 0, printed, "", 1.0, ""
+        with mock.patch.object(AntigravityCliAdapter, "execute", fake):
+            result = self.adapter().run(self.request())
+        self.assertFalse(result.ok)
+        self.assertIn("a tool call was denied (command: Bash)", result.error)
+        self.assertEqual(result.actual["denied_actions"], ["command: Bash"])
+        self.assertTrue(seen["prompt"].startswith("SESSION LIMITS: you can read and search files, but you cannot run"))
+        with mock.patch.object(AntigravityCliAdapter, "execute", fake):          # a task that may write
+            self.adapter().run(self.request("workspace-write"))
+        self.assertFalse(seen["prompt"].startswith("SESSION LIMITS"))
+
     def test_a_model_id_that_carries_low_effort_is_refused(self) -> None:
         with self.assertRaises(ConfigError):
             load_config(None, {"channels": {"gemini": {"model": "gemini-4-neon-low"}}})

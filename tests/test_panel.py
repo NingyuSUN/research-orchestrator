@@ -220,8 +220,14 @@ class PlanReview(Panel):
         summary = self.start(engine)
         self.assertEqual((summary["status"], summary["acceptance"]), ("completed", "accepted"))
         self.assertEqual(self.goals(), ["root", "fit", "plot"])            # "everything" was never created
-        replan = [r for r in self.adapters["codex"].requests if goal_of(r) == "root" and not is_review(r)][1]
+        root_calls = [r for r in self.adapters["codex"].requests if goal_of(r) == "root" and not is_review(r)]
+        replan = root_calls[1]
         self.assertIn("[gemini] s1 mixes fitting and plotting", replan.prompt)
+        self.assertIn("YOUR PREVIOUS PLAN", replan.prompt)                 # it revises the plan it made
+        self.assertIn('"goal": "everything"', replan.prompt)
+        combine = root_calls[2]                                            # the accepted plan is not a "previous" one
+        self.assertIn("RESULTS FROM YOUR SUBTASKS", combine.prompt)
+        self.assertNotIn("YOUR PREVIOUS", combine.prompt)
 
     def test_a_plan_rejected_twice_waits_for_a_person_who_can_approve_it(self) -> None:
         objection = review("revise", "still wrong")
