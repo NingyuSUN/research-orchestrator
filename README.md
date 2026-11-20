@@ -64,9 +64,11 @@ These are limits in code, not requests in a prompt.
 - **Cross-validation.** With `routing.review.panel = "all"` (the setting in
   `configs/recommended.toml`) every channel reviews the same result on its own, in parallel, and
   none sees another's verdict. One request for revision sends the work back with all findings;
-  one escalation hands it to a person; it is accepted only when all reviewers accept. A reviewer
-  that fails, runs out of budget or is not usable leaves the result at `review_required`. The
-  channel that produced the work reviews it too and is marked as not independent. Agreement among
+  one escalation hands it to a person. Otherwise it is accepted when `quorum` reviewers accept
+  (`recommended.toml` sets 2 of 3; 0 means all), so one reviewer that fails, times out or is not
+  usable does not block a result the other two accept, while an objection always does. The
+  channel that produced the work reviews it too and is marked as not independent; at least one
+  acceptance must come from another channel. Agreement among
   models is a check, not proof. The built-in default, `panel = "single"`, uses one reviewer from a
   different channel. Cost that no channel reported is
   shown as unavailable, never as zero.

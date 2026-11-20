@@ -98,6 +98,27 @@ class Panel(unittest.TestCase):
     def test_a_quorum_of_two_tolerates_one_failed_reviewer(self) -> None:
         summary = self.start(self.build({"gemini": RuntimeError("timed out")}, quorum=2))
         self.assertEqual(summary["acceptance"], "accepted")
+        # the note says who accepted, that one of them also did the work, and who dropped out
+        self.assertIn("2 of 3 reviewers accepted (claude, codex [did the work])", summary["note"])
+        self.assertIn("gemini: the review call did not complete", summary["note"])
+
+    def test_a_quorum_of_two_still_sends_work_back_when_the_third_reviewer_objects(self) -> None:
+        engine = self.build({"gemini": review("revise", "wrong unit")}, limits={"max_rework": 0}, quorum=2)
+        summary = self.start(engine)
+        self.assertEqual((summary["status"], summary["acceptance"]), ("failed", "rejected"))
+
+    def test_a_quorum_of_two_still_waits_for_a_person_when_one_reviewer_escalates(self) -> None:
+        summary = self.start(self.build({"claude": review("escalate", "needs a geneticist")}, quorum=2))
+        self.assertEqual(summary["acceptance"], "review_required")
+
+    def test_two_failed_reviewers_are_too_many_for_a_quorum_of_two(self) -> None:
+        engine = self.build({"gemini": RuntimeError("down"), "claude": RuntimeError("down")}, quorum=2)
+        self.assertEqual(self.start(engine)["acceptance"], "review_required")
+
+    def test_the_recommended_settings_use_a_quorum_of_two(self) -> None:
+        from research_orchestrator.config import repo_root
+        config = load_config(repo_root() / "configs" / "recommended.toml", {"state_dir": "C:/tmp/ro-state"})
+        self.assertEqual((config["routing"]["review"]["panel"], config["routing"]["review"]["quorum"]), ("all", 2))
 
     def test_the_channel_that_did_the_work_cannot_supply_the_only_acceptance(self) -> None:
         engine = self.build({"claude": RuntimeError("down"), "gemini": RuntimeError("down")}, quorum=1)

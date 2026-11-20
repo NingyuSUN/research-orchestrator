@@ -89,10 +89,13 @@ note = "fallback"
 # the work reviews it too, in a fresh session, and is marked as not independent.
 #   one "revise"   -> the work goes back with every reviewer's findings
 #   one "escalate" -> a person decides
-#   accepted only when all three accept (quorum = 0 means every reviewer in the list);
-#   a reviewer that fails or is not usable therefore leaves the result at review_required
+#   accepted when at least two accept and nobody asked for a revision or escalated. So when all
+#   three answer they must all accept; quorum = 2 only lets a result through when one reviewer
+#   failed, timed out, ran out of budget or was not usable (owner's decision, 2026-11-20).
+#   At least one of the acceptances must come from a channel that did not do the work.
+#   quorum = 0 would require every reviewer in the list.
 [routing.review]
 channels = ["claude", "codex", "gemini"]
 effort = "high"
 panel = "all"
-quorum = 0
+quorum = 2

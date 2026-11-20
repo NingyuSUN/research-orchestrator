@@ -699,7 +699,8 @@ class Engine:
         reviews = [c for c in self._round_checks(task) if c["kind"] == "review"]
         by = {status: [c for c in reviews if c["status"] == status]
               for status in ("accept", "revise", "escalate", "operational_error")}
-        names = lambda group: ", ".join(c["channel"] for c in group)
+        names = lambda group: ", ".join(c["channel"] + ("" if c.get("independent", True) else " [did the work]")
+                                        for c in group)
         total = len(routes) + len(missing)
         self.store.event(task["run_id"], "review_concluded", task["task_id"],
                          verdicts={c["channel"]: c["status"] for c in reviews}, unusable=missing)
