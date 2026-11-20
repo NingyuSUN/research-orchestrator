@@ -6,6 +6,16 @@
 - **阶段：** v1.0.0 已定版（2026-11-20）。P0、P1 完成；P2 部分完成；模型与 effort 已按公开证据选定；真实任务上的调试和 P3 对照评测留到 v1 之后。
 - **位置：** `G:/projects/research-orchestrator`，分支 main；远端 https://github.com/NingyuSUN/research-orchestrator （private，2026-11-20 起）。
 
+## v1 之后的使用记录
+
+### 2026-11-20 用 v1 流程为共享记忆 Network 出完善方案（15:40 JST 核验）
+
+- **任务：** `examples/memory_network_plan_task.json`，deep 档、hard 难度，只读，工作目录是记忆 Network 的程序仓库（`C:/Users/n.sun/Documents/Codex/projects/project-knowledge-network`）。目标是对照用户的示意图评估现状并给出分阶段完善方案，含编排器双向接入和 vm17。
+- **运行：** `r20261120T050325-3862` 因任务书里一条错误事实被取消（1 次调用）：我用非登录 shell 查 vm17，误判为没有代理 CLI；实际 seedna2 下有 claude 2.1.329、codex 0.171.0、agy 1.5.13，且有会话在运行，但记忆 Network 在 vm17 上完全不存在。改正后重跑 `r20261120T050914-f0b0`：failed／rejected，8／40 次调用，约 43 分钟。lead 没有拆分；两轮复核里 gpt-6.2-astra 和 gemini-4-carbon 都要求修改，claude-fable-5-2（非独立）都接受。Gemini 这次正常完成复核（448 和 644 秒）。
+- **产出：** 六阶段方案第二版，未通过验收，保存在 `state/runs/r20261120T050914-f0b0/PLAN_v2_not_accepted.md` 和同目录 `REPORT.md`（含两轮各家意见）。两家独立复核者的 blocking 意见集中在阶段 3 至 5（vm17 采集补录、编排器回写的事务边界、两机复制的范围与合并规则）；对阶段 1（只读的决策简报命令）没有 blocking 的设计异议，只要求补一条经理简报和子代理任务的端到端验收。
+- **观察：** 返工带上一版之后耗时没有下降（702 秒对 763 秒）。两次 hard 难度的设计类任务都以 rejected 结束：独立复核者对长篇设计文档总能提出 blocking 意见，而返工只允许一次。这是 v1 留待调试的事项，未处理。
+- **未做：** 没有改记忆 Network 的任何文件，没有在 vm17 上安装任何东西。方案里列了 12 项需要用户决定的事。
+
 ## v1.0.0 定版（2026-11-20 14:30 JST）
 
 用户决定：先这样，具体的调试以后再说，把现在的状态固定为 v1。标签 `v1.0.0`。
