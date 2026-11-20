@@ -60,11 +60,12 @@ def task_section(task: dict[str, Any], max_depth: int) -> str:
 def work_prompt(task: dict[str, Any], *, max_depth: int, delegation: tuple[bool, str], max_children: int,
                 task_types: dict[str, str], memory: Any, evidence: Any, playbook: str,
                 dependencies: list[dict[str, Any]], children: list[dict[str, Any]] | None,
-                budget: tuple[int, list[str]] = (0, [])) -> str:
+                budget: tuple[int, list[str], int] = (0, [], 1)) -> str:
     allowed, why = delegation
-    spare, reviewed = budget
+    spare, reviewed, reviewers = budget
     cost = (f"Call budget for subtasks: {spare} in total. A subtask costs 1 call"
-            + (f", or 2 when its type is one of {', '.join(reviewed)} (those are reviewed)" if reviewed else "")
+            + (f", or {1 + reviewers} when its type is one of {', '.join(reviewed)} (those are reviewed"
+               + (f" by {reviewers} models" if reviewers > 1 else "") + ")" if reviewed else "")
             + ". A split that needs more is refused.")
     parts = [HEADER, "", task_section(task, max_depth)]
     if playbook:

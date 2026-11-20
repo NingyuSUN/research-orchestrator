@@ -59,8 +59,16 @@ These are limits in code, not requests in a prompt.
 - **Failure is visible.** A failed or unaccepted subtask reaches its parent marked as such.
   A reply that breaks the reply format is retried and then fails.
 - **Execution and acceptance are separate.** A task can finish (`succeeded`) and still be
-  `not_reviewed`, `review_required` or `rejected`. `accepted` needs an independent reviewer's
-  acceptance and every cited quotation admitted by EvidPort. Cost that no channel reported is
+  `not_reviewed`, `review_required` or `rejected`. `accepted` needs the reviewers' acceptance
+  and every cited quotation admitted by EvidPort.
+- **Cross-validation.** With `routing.review.panel = "all"` (the setting in
+  `configs/recommended.toml`) every channel reviews the same result on its own, in parallel, and
+  none sees another's verdict. One request for revision sends the work back with all findings;
+  one escalation hands it to a person; it is accepted only when all reviewers accept. A reviewer
+  that fails, runs out of budget or is not usable leaves the result at `review_required`. The
+  channel that produced the work reviews it too and is marked as not independent. Agreement among
+  models is a check, not proof. The built-in default, `panel = "single"`, uses one reviewer from a
+  different channel. Cost that no channel reported is
   shown as unavailable, never as zero.
 - **Recovery.** State is in SQLite. After a stop, finished tasks are reused. An interrupted
   read-only call is run again; an interrupted write-capable call is held for a manual check.

@@ -77,5 +77,36 @@ class Router:
     def task_types(self) -> dict[str, str]:
         return {rule["task_type"]: rule.get("describe", "") for rule in self.config["routing"]["rules"]}
 
+    def review_panel(self, executor_channel: str) -> tuple[list[dict[str, Any]], dict[str, str]]:
+        """The reviewers for one result, and the configured reviewers that cannot be used (with why).
+
+        In "all" mode every usable channel in the list reviews the same result on its own, including
+        the channel that produced it; that one is marked as not independent."""
+        rule = self.config["routing"]["review"]
+        if rule.get("panel", "single") != "all":
+            return [self.route_review(executor_channel)], {}
+        routes: list[dict[str, Any]] = []
+        missing: dict[str, str] = {}
+        for name in rule["channels"]:
+            reason = self.available.get(name, "not configured")
+            if not reason:
+                try:
+                    level, actual = self._effort(rule.get("effort", self.config["effort"]["minimum"]), 0, name)
+                except RoutingError as error:
+                    reason = str(error)
+            if reason:
+                missing[name] = reason
+                continue
+            independent = name != executor_channel
+            routes.append({"channel": name, "model": self.config["channels"][name].get("model") or "cli-default",
+                           "effort": level, "effort_param": actual, "candidates": list(rule["channels"]),
+                           "skipped": {}, "independent": independent,
+                           "reason": "cross-validation: every usable channel reviews the result independently"
+                                     + ("" if independent else "; this channel also produced the work")})
+        if not routes:
+            raise RoutingError(f"no usable channel for cross-validation: {missing}")
+        routes.sort(key=lambda route: not route["independent"])
+        return routes, missing
+
     def route_review(self, executor_channel: str) -> dict[str, Any]:
         return self._pick(self.config["routing"]["review"], 0, executor_channel, "independent review")

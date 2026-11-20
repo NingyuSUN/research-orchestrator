@@ -64,6 +64,10 @@ class Engine:
         self.available = {name: adapter.availability() for name, adapter in adapters.items()}
         self.router = Router(config, self.available)
         self.work_schema = work_schema(list(self.router.task_types()))
+        try:        # calls one review takes: 1, or one per reviewer when cross-validating
+            self.review_cost = len(self.router.review_panel("")[0])
+        except RoutingError:
+            self.review_cost = 1
         self._procs: dict[str, subprocess.Popen] = {}
         self._procs_lock = threading.Lock()
 
@@ -112,13 +116,17 @@ class Engine:
                             self._set_cancelled(task, stop)
                 else:
                     self._advance(run_id)
-                    for task in self._startable(run_id):
-                        if len(inflight) >= int(self.limits["max_parallel"]):
+                    while len(inflight) < int(self.limits["max_parallel"]):
+                        ready = self._startable(run_id)
+                        if not ready:
                             break
-                        job = self._start(task)
+                        # Each pass either begins a call or settles the task, so the list shrinks.
+                        job = self._start(ready[0])
                         if job:
                             attempt_id, role, call = job
-                            inflight[pool.submit(call)] = (task["task_id"], attempt_id, role)
+                            inflight[pool.submit(call)] = (ready[0]["task_id"], attempt_id, role)
+                        else:
+                            self._advance(run_id)
                 if not inflight:
                     if stop or not self._startable(run_id):
                         break
@@ -269,16 +277,17 @@ class Engine:
             return False, "this task has used its delegation rounds"
         if task["depth"] >= int(self.limits["max_depth"]):
             return False, f"depth limit {self.limits['max_depth']} reached"
-        reserve = 1 + (1 if self._needs_review(task) else 0)   # its own synthesis and review
+        reserve = 1 + (self.review_cost if self._needs_review(task) else 0)   # its own synthesis and review
         if self.store.available(task["task_id"]) - pending_call - reserve < 1:
             return False, "not enough call budget left"
         return True, ""
 
-    def _subtask_budget(self, task: dict[str, Any], pending_call: int) -> tuple[int, list[str]]:
-        """Calls this task could hand to subtasks, and the task types that cost a second call for review."""
-        reserve = 1 + (1 if self._needs_review(task) else 0)
+    def _subtask_budget(self, task: dict[str, Any], pending_call: int) -> tuple[int, list[str], int]:
+        """Calls this task could hand to subtasks, the task types that are reviewed, and how many
+        calls one review takes."""
+        reserve = 1 + (self.review_cost if self._needs_review(task) else 0)
         spare = self.store.available(task["task_id"]) - pending_call - reserve
-        return max(spare, 0), list(self.config["review"]["task_types"])
+        return max(spare, 0), list(self.config["review"]["task_types"]), self.review_cost
 
     def _task_dir(self, task: dict[str, Any]) -> Path:
         run_dir = Path(self.store.run(task["run_id"])["run_dir"])
@@ -315,52 +324,38 @@ class Engine:
 
     def _start(self, task: dict[str, Any]) -> tuple[str, str, Callable[[], Result]] | None:
         """Begin one model call for a task, or settle the task if it cannot be started."""
-        review = task["status"] == "awaiting_validation"
-        role = "reviewer" if review else ("synthesizer" if task["substate"] == "synthesize" else "worker")
+        if task["status"] == "awaiting_validation":
+            return self._start_review(task)
+        role = "synthesizer" if task["substate"] == "synthesize" else "worker"
         if self.store.available(task["task_id"]) < 1:
-            if review:
-                self._finalize(task, "unavailable", "no call budget left for the review")
-            else:
-                self._fail(task, "call budget exhausted")
+            self._fail(task, "call budget exhausted")
             return None
         try:
-            if review:
-                executor = self._executor_channel(task)
-                route = self.router.route_review(executor)
-            else:
-                route = self.router.route_task(task["task_type"], escalation=task["rework_rounds"],
-                                               hard=task["spec"]["difficulty"] == "hard")
+            route = self.router.route_task(task["task_type"], escalation=task["rework_rounds"],
+                                           hard=task["spec"]["difficulty"] == "hard")
         except RoutingError as error:
-            if review:
-                self._finalize(task, "unavailable", f"no reviewer channel: {error}")
-            else:
-                self._fail(task, f"routing failed: {error}")
+            self._fail(task, f"routing failed: {error}")
             return None
-        max_depth = int(self.limits["max_depth"])
-        if review:
-            prompt = review_prompt(task, max_depth=max_depth, result=task["result"] or {},
-                                   checks=self._round_checks(task), executor=executor)
-            schema = REVIEW_SCHEMA
-        else:
-            memory, evidence = self._context(task)
-            children = self._reports(self.store.children(task["task_id"])) if role == "synthesizer" else None
-            needs = self._reports([self.store.task(dep) for dep in task["spec"]["depends_on"]])
-            prompt = work_prompt(task, max_depth=max_depth, delegation=self._delegation(task, pending_call=1),
-                                 max_children=int(self.limits["max_children"]),
-                                 task_types=self.router.task_types(), memory=memory, evidence=evidence,
-                                 playbook=self._playbook(task["task_type"]), dependencies=needs,
-                                 children=children, budget=self._subtask_budget(task, pending_call=1))
-            schema = self.work_schema
+        memory, evidence = self._context(task)
+        children = self._reports(self.store.children(task["task_id"])) if role == "synthesizer" else None
+        needs = self._reports([self.store.task(dep) for dep in task["spec"]["depends_on"]])
+        prompt = work_prompt(task, max_depth=int(self.limits["max_depth"]),
+                             delegation=self._delegation(task, pending_call=1),
+                             max_children=int(self.limits["max_children"]),
+                             task_types=self.router.task_types(), memory=memory, evidence=evidence,
+                             playbook=self._playbook(task["task_type"]), dependencies=needs,
+                             children=children, budget=self._subtask_budget(task, pending_call=1))
+        job = self._launch(task, role, route, prompt, self.work_schema, task["spec"]["access"])
+        self.store.update_task(task["task_id"], status="running", exec_attempts=task["exec_attempts"] + 1)
+        return job
+
+    def _launch(self, task: dict[str, Any], role: str, route: dict[str, Any], prompt: str,
+                schema: dict[str, Any], access: str) -> tuple[str, str, Callable[[], Result]]:
         out_dir = self._task_dir(task) / f"a{len(self.store.attempts(task_id=task['task_id'])) + 1}_{role}"
         attempt_id = self.store.insert_attempt(task, role, route, str(out_dir))
-        if review:
-            self.store.update_task(task["task_id"], substate="review_running")
-        else:
-            self.store.update_task(task["task_id"], status="running", exec_attempts=task["exec_attempts"] + 1)
         self.store.event(task["run_id"], "attempt_started", task["task_id"], attempt_id, role=role, route=route)
         request = Request(prompt=prompt, schema=schema, model=route["model"], effort=route["effort"],
-                          effort_param=route["effort_param"],
-                          access="read-only" if review else task["spec"]["access"],
+                          effort_param=route["effort_param"], access=access,
                           workdir=task["spec"]["workdir"], out_dir=str(out_dir),
                           timeout_s=int(self.limits["call_timeout_s"]),
                           on_process=lambda process: self._register(attempt_id, process))
@@ -372,6 +367,45 @@ class Engine:
             except Exception as error:  # an adapter bug must not take the whole run down
                 return Result(ok=False, error=f"adapter raised {error!r}", kind="exit")
         return attempt_id, role, call
+
+    # ----------------------------------------------------------------- review
+    def _review_state(self, task: dict[str, Any]) -> tuple[list[dict[str, Any]], set[str],
+                                                           list[dict[str, Any]], dict[str, str]]:
+        """For the result now under review: reviewers still to start, channels with a review in
+        flight, the whole panel, and configured reviewers that cannot be used."""
+        round_no = task["exec_attempts"]
+        routes, missing = self.router.review_panel(self._executor_channel(task))
+        running = {a["channel"] for a in self.store.attempts(task_id=task["task_id"], status="running")
+                   if a["role"] == "reviewer" and (a["route"] or {}).get("round") == round_no}
+        answered = {c["detail"].get("channel") for c in self.store.checks(task["task_id"])
+                    if c["kind"] == "review" and c["detail"].get("round") == round_no}
+        todo = [route for route in routes if route["channel"] not in running | answered]
+        return todo, running, routes, missing
+
+    def _start_review(self, task: dict[str, Any]) -> tuple[str, str, Callable[[], Result]] | None:
+        """Begin the next review of a finished result. With a panel, each reviewer gets the same
+        material and none of them sees another's verdict."""
+        try:
+            todo, _, _, _ = self._review_state(task)
+        except RoutingError as error:
+            self._finalize(task, "unavailable", f"no reviewer channel: {error}")
+            return None
+        if len(todo) <= 1:
+            self.store.update_task(task["task_id"], substate="review_running")
+        if not todo:
+            self._conclude_review(task)
+            return None
+        route = {**todo[0], "round": task["exec_attempts"]}
+        if self.store.available(task["task_id"]) < 1:
+            self.store.add_check(task["run_id"], task["task_id"], "review", "operational_error", {
+                "channel": route["channel"], "independent": route["independent"], "round": route["round"],
+                "reason": "no call budget left for this review"})
+            self._conclude_review(task)
+            return None
+        prompt = review_prompt(task, max_depth=int(self.limits["max_depth"]), result=task["result"] or {},
+                               checks=[c for c in self._round_checks(task) if c["kind"] != "review"],
+                               executor=self._executor_channel(task))
+        return self._launch(task, "reviewer", route, prompt, REVIEW_SCHEMA, "read-only")
 
     def _register(self, attempt_id: str, process: subprocess.Popen) -> None:
         with self._procs_lock:
@@ -416,7 +450,7 @@ class Engine:
                              answered_by=result.actual.get("model"),
                              other_models=result.actual.get("other_models"))
         if role == "reviewer":
-            self._finish_review(task, status, result, record["error"])
+            self._finish_review(task, attempt_id, status, result, record["error"])
         elif status != "succeeded":
             feedback = ([{"issue": "Your reply did not match the required JSON: " + record["error"]}]
                         if status in ("invalid_output", "parse") else [])
@@ -521,13 +555,13 @@ class Engine:
                     "memory": {"project": parent["memory"]["project"], "queries": sub["memory_queries"],
                                "index_path": parent["memory"]["index_path"]},   # one shared project memory
                     "evidence": {"queries": sub["evidence_queries"]}}))
-            reserve = 1 + (1 if self._needs_review(task) else 0)
+            reserve = 1 + (self.review_cost if self._needs_review(task) else 0)
             pool = self.store.available(task["task_id"]) - reserve
             base, extra = divmod(pool, len(specs))
             budgets = [base + (1 if i < extra else 0) for i in range(len(specs))]
             child = {"depth": task["depth"] + 1}
-            need = [1 + (1 if self._needs_review({**child, "spec": s, "task_type": s["task_type"]}) else 0)
-                    for s in specs]
+            need = [1 + (self.review_cost if self._needs_review(
+                {**child, "spec": s, "task_type": s["task_type"]}) else 0) for s in specs]
             if any(have < want for have, want in zip(budgets, need)):
                 allowed, why = False, (f"call budget too small for {len(specs)} subtasks "
                                        f"({pool} calls to share, {sum(need)} needed)")
@@ -632,21 +666,64 @@ class Engine:
         else:
             self._fail(task, f"{reason}; no rework left", acceptance="rejected")
 
-    def _finish_review(self, task: dict[str, Any], status: str, result: Result, error: str) -> None:
+    def _finish_review(self, task: dict[str, Any], attempt_id: str, status: str, result: Result,
+                       error: str) -> None:
+        attempt = next(a for a in self.store.attempts(task_id=task["task_id"]) if a["attempt_id"] == attempt_id)
+        detail = {"channel": attempt["channel"], "independent": (attempt["route"] or {}).get("independent", True),
+                  "round": task["exec_attempts"]}
         if status != "succeeded":
             self.store.add_check(task["run_id"], task["task_id"], "review", "operational_error",
-                                 {"reason": error, "round": task["exec_attempts"]})
-            self._finalize(task, "unavailable", f"the review call did not complete: {error}")
-            return
-        verdict = result.data
-        self.store.add_check(task["run_id"], task["task_id"], "review", verdict["verdict"],
-                             {"summary": verdict["summary"], "findings": verdict["findings"],
-                              "round": task["exec_attempts"]})
-        if verdict["verdict"] == "revise":
-            findings = [{"issue": f["issue"]} for f in verdict["findings"]] or [{"issue": verdict["summary"]}]
-            self._rework_or_fail(task, findings, "the reviewer asked for a revision")
+                                 {**detail, "reason": f"the review call did not complete: {error}"})
         else:
-            self._finalize(task, verdict["verdict"], verdict["summary"])
+            verdict = result.data
+            self.store.add_check(task["run_id"], task["task_id"], "review", verdict["verdict"],
+                                 {**detail, "summary": verdict["summary"], "findings": verdict["findings"]})
+        self._conclude_review(task)
+
+    def _conclude_review(self, task: dict[str, Any]) -> None:
+        """Once every reviewer has answered or dropped out, combine the verdicts.
+
+        One request for revision sends the work back with every reviewer's findings. One escalation
+        hands it to a person. It counts as accepted only when enough reviewers accept; agreement
+        among the models is a check, not proof that the result is right."""
+        task = self.store.task(task["task_id"])
+        try:
+            todo, running, routes, missing = self._review_state(task)
+        except RoutingError as error:
+            self._finalize(task, "unavailable", f"no reviewer channel: {error}")
+            return
+        if todo or running:
+            return
+        rule = self.config["routing"]["review"]
+        panel = rule.get("panel", "single") == "all"
+        reviews = [c for c in self._round_checks(task) if c["kind"] == "review"]
+        by = {status: [c for c in reviews if c["status"] == status]
+              for status in ("accept", "revise", "escalate", "operational_error")}
+        names = lambda group: ", ".join(c["channel"] for c in group)
+        total = len(routes) + len(missing)
+        self.store.event(task["run_id"], "review_concluded", task["task_id"],
+                         verdicts={c["channel"]: c["status"] for c in reviews}, unusable=missing)
+        if by["revise"]:
+            findings = [{"issue": (f"[{c['channel']}] " if panel else "") + f["issue"]}
+                        for c in by["revise"] for f in (c.get("findings") or [{"issue": c.get("summary", "")}])]
+            findings += [{"issue": f"[{c['channel']}, escalated] {c.get('summary', '')}"} for c in by["escalate"]]
+            who = f"{len(by['revise'])} of {total} reviewers ({names(by['revise'])})" if panel else "the reviewer"
+            self._rework_or_fail(task, findings, f"{who} asked for a revision")
+            return
+        problems = [f"{c['channel']}: {c.get('reason', 'failed')}" for c in by["operational_error"]]
+        problems += [f"{name}: not usable ({why})" for name, why in missing.items()]
+        if by["escalate"]:
+            note = "; ".join(f"{c['channel']} escalated: {c.get('summary', '')}" for c in by["escalate"])
+            self._finalize(task, "escalate", note if panel else by["escalate"][0].get("summary", ""))
+            return
+        quorum = int(rule.get("quorum", 0)) or (total if panel else 1)
+        enough = len(by["accept"]) >= quorum and (not panel or any(c.get("independent") for c in by["accept"]))
+        if not panel:
+            note = by["accept"][0].get("summary", "") if enough else "; ".join(problems)
+        else:
+            note = f"{len(by['accept'])} of {total} reviewers accepted" + (
+                f" ({names(by['accept'])})" if by["accept"] else "") + ("; " + "; ".join(problems) if problems else "")
+        self._finalize(task, "accept" if enough else "unavailable", note)
 
     def _finalize(self, task: dict[str, Any], verdict: str | None, note: str) -> None:
         """Execution is over. Record separately how far the result was accepted."""

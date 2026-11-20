@@ -1,10 +1,19 @@
 # research-orchestrator 项目索引
 
-## 当前状态（2026-11-20 10:30 JST 核验）
+## 当前状态（2026-11-20 10:45 JST 核验）
 
 - **目标：** 把 2026-11-19 面试用的两张图（递归委派＋证据检查；共享项目记忆）做成有程序约束的命令行编排器。方案来源：`C:/Users/n.sun/Documents/ChatGPT/githubrepo/interview-prep-2026-11-19/MULTI_MODEL_ENGINEERING_PLAN_ZH.md` v1.3；任务分配部分参考 https://tuva.ai/rao 展示的做法。
 - **阶段：** P0、P1 完成；P2 部分完成；任务分配第二版完成并有一次真实运行；模型与 effort 已按公开证据选定；P3（在自己任务上的对照评测）未开始。
 - **位置：** `G:/projects/research-orchestrator`，本地 Git，分支 main，无 remote，未 push。
+
+## 2026-11-20 第五轮：交叉验证改为三个 CLI 一起（10:45 JST 核验）
+
+用户说明：cross validation 一直是三个 CLI 一起做。本节取代此前“复核由另一家模型做”“复核首选 claude，claude 的工作由 codex 复核”的说法。
+
+- **做法：** `routing.review.panel = "all"`（已写入 `configs/recommended.toml`）。被复核的结果由 claude、codex、gemini 各自独立复核，并行启动，互相看不到结论。一家要求修改即退回返工（带全部意见）；一家要求人工裁决即标为待复核；三家都接受才算 accepted；复核者失败、预算不够或不可用时停在待复核。执行者所在的渠道也参加，标为非独立，只有它接受不算数。`quorum` 可调（0 表示全部）。
+- **预算：** 被复核的任务从 2 次调用变成 4 次（1 次执行加 3 次复核），拆分时为每个被复核的子任务和父任务自己都预留 3 次复核。`recommended.toml` 把 `max_calls` 提到 40、`max_parallel` 提到 3。
+- **VERIFIED：** 80 项单元测试通过（新增 11 项：全部接受、互不可见、一家要求修改、一家升级、一家失败、法定数、非独立、不可用、预算不足、拆分预留、重启后只补跑缺的那一家）。真实运行 `r20261120T013832-3a8a`：Fable 5.2 执行，GPT-6.2 Astra、Gemini 4 Carbon、Fable 5.2 三家在同一秒启动复核，3／3 接受，结果 accepted，共 4 次调用，Carbon 的复核用了 130 秒。
+- **NOT VERIFIED：** 真实运行里没有出现意见分歧、返工或某一家失败的情况，这些只有单元测试。三家一致不证明结论正确。内置默认仍是单复核者（`panel = "single"`），不带 `recommended.toml` 的配置不会启用三家复核。
 
 ## 2026-11-20 第四轮：按准确率选模型和 effort（10:30 JST 核验）
 

@@ -94,8 +94,10 @@ class Config(unittest.TestCase):
         # Carbon has nothing above high; Claude is capped at xhigh
         self.assertEqual(router.route_task("literature", escalation=3)["effort_param"], "high")
         self.assertEqual(router.route_task("manage", escalation=3)["effort_param"], "xhigh")
-        self.assertEqual(router.route_review("claude")["channel"], "codex")
-        self.assertEqual(router.route_review("codex")["channel"], "claude")
+        panel, missing = router.review_panel("codex")       # all three review; codex did the work
+        self.assertEqual(([r["channel"] for r in panel], [r["independent"] for r in panel], missing),
+                         (["claude", "gemini", "codex"], [True, True, False], {}))
+        self.assertEqual({r["effort_param"] for r in panel}, {"high"})
 
     def test_drive_paths_are_recognised(self) -> None:
         for path in ("D:\\My Drive\\resume", "d:/x", "/mnt/d/My Drive", "/d/My Drive"):

@@ -5,6 +5,8 @@
 
 [limits]
 call_timeout_s = 3600          # high and max effort calls can run for many minutes
+max_calls = 40                 # a reviewed task costs 1 call for the work and 3 for cross-validation
+max_parallel = 3               # the three reviews of one result run side by side
 
 [effort]
 minimum = "medium"             # the owner's floor; nothing below is ever sent
@@ -82,8 +84,15 @@ effort = "high"
 describe = "anything that fits none of the above"
 note = "fallback"
 
-# The reviewer is the first usable channel in this list that did not do the work.
+# Cross-validation: all three CLIs review every result that is reviewed, each on its own and
+# without seeing the others' verdicts (the owner's standing practice). The channel that produced
+# the work reviews it too, in a fresh session, and is marked as not independent.
+#   one "revise"   -> the work goes back with every reviewer's findings
+#   one "escalate" -> a person decides
+#   accepted only when all three accept (quorum = 0 means every reviewer in the list);
+#   a reviewer that fails or is not usable therefore leaves the result at review_required
 [routing.review]
 channels = ["claude", "codex", "gemini"]
 effort = "high"
-note = "Claude leads the only independent review benchmark (Qodo, Opus 5.5 56.8 F1; Fable 5.2 not measured); work done by Claude is reviewed by GPT-6.2 Astra"
+panel = "all"
+quorum = 0

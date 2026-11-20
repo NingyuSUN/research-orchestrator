@@ -90,7 +90,10 @@ DEFAULTS: dict[str, Any] = {
              "describe": "anything that fits none of the above",
              "note": "fallback"},
         ],
-        "review": {"channels": ["claude", "gemini", "codex"], "effort": "high"},
+        # panel = "single": the first usable channel that did not do the work reviews it.
+        # panel = "all": cross-validation, every channel in the list reviews independently.
+        # quorum = how many must accept (0 = every reviewer in the panel).
+        "review": {"channels": ["claude", "gemini", "codex"], "effort": "high", "panel": "single", "quorum": 0},
     },
     "memory": {
         "enabled": False,
@@ -208,6 +211,11 @@ def validate_config(config: dict[str, Any]) -> None:
             for arg in (channel.get(key) or [])[1 if key == "command" else 0:]:
                 if "effort" in str(arg).lower():
                     raise ConfigError(f"channels.{name}.{key} may not set effort ({arg!r}); use effort_map")
+    review = config["routing"]["review"]
+    if review.get("panel", "single") not in ("single", "all"):
+        raise ConfigError("routing.review.panel must be 'single' or 'all'")
+    if int(review.get("quorum", 0)) < 0:
+        raise ConfigError("routing.review.quorum may not be negative")
     if not any(rule.get("task_type") == "general" for rule in config["routing"]["rules"]):
         raise ConfigError("routing.rules needs a 'general' fallback rule")
     limits = config["limits"]

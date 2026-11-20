@@ -12,7 +12,7 @@
 | 代码 | claude / `claude-fable-5-2` | high | xhigh |
 | 图 | codex / `gpt-6.2-astra` | high | max |
 | 写作、其他 | claude / `claude-fable-5-2` | high | xhigh |
-| 复核 | 不是执行者的第一个可用渠道：claude → codex → gemini | high | 不升档 |
+| 复核（交叉验证） | 三家一起：claude、codex、gemini 各自独立复核同一份结果 | high | 不升档 |
 
 所有类型从 high 起步；最低仍是 medium（不会发送 low）。某个渠道不可用时按 `recommended.toml` 里的顺序换下一个，并记录原因。
 
@@ -87,9 +87,18 @@ effort：OpenAI 自己的分档结果里，Astra 在两项科学评测上 xhigh 
 
 LiveBench 的结论相反，所以这一项不算定论。
 
-### 复核
+### 复核：三家交叉验证
 
-唯一的独立复核评测是 Qodo 代码审查（125 个 PR、703 个真实缺陷）：Opus 5.5 56.8、Sonnet 5.5 54.9、GPT-6 Astra 46.6（`qodo_p22396.html`）。Fable 5.2、GPT-6.2、Gemini 4 都没测。Anthropic 自报的缺陷查找 F1 是 Fable 0.909、Opus 0.850（厂商数据）。所以复核首选 claude；claude 自己做的工作由 codex 复核。
+按使用者一贯的做法，交叉验证由三个 CLI 一起做（2026-11-20 确认），不再只派一个复核者。三家并行、互相看不到对方的结论：
+
+- 任何一家要求修改：带着所有复核意见退回返工，返工后三家重新复核。
+- 任何一家要求人工裁决：结果标为待复核。
+- 三家都接受才算 accepted。有复核者失败、预算不够或不可用时，结果停在待复核，不会被当成通过。
+- 执行者所在的那一家也参加复核（新会话，不带原上下文），但标为“非独立”；只有它一家接受不算数。
+
+三家一致只是一道检查，不是结论正确的证明。
+
+关于单个模型的复核能力，证据很少：唯一的独立评测是 Qodo 代码审查（125 个 PR、703 个真实缺陷），Opus 5.5 56.8、Sonnet 5.5 54.9、GPT-6 Astra 46.6（`qodo_p22396.html`），Fable 5.2、GPT-6.2、Gemini 4 都没测。Anthropic 自报的缺陷查找 F1 是 Fable 0.909、Opus 0.850（厂商数据）。
 
 ### effort 的依据
 
