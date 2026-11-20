@@ -37,9 +37,11 @@ gives no detail on models, effort or limits; those parts are this project's own.
    run and is reported as failed. Circular or unknown dependencies are refused.
 5. **Results come back up.** The lead combines them and may open one follow-up round for a named
    gap. Then an independent reviewer judges the combined result.
-6. **The split itself is reviewed.** With `routing.review.plan = "root"` (set in
-   `configs/recommended.toml`) the plan proposed by the root task goes to the reviewers before any
-   subtask is created. They judge coverage, how the work is cut, the order, the type and
+6. **In the deep tier the split itself is reviewed.** Runs come in tiers. `standard`, the
+   default, hands the parts out as the lead proposed them. `deep` (`ro run --tier deep`, or
+   `"tier": "deep"` in the task file) is for long tasks where the architecture decides everything:
+   the lead works at its highest effort and its plan goes to the reviewers before any subtask is
+   created. They judge coverage, how the work is cut, the order, the type and
    difficulty labels, and whether each part can be done from its goal alone. An objection sends
    the plan back to the lead once, with the findings. After that, or on an escalation, the run
    stops with nothing spent below the lead: `ro resume <run_id> --approve-plan` runs the plan as
@@ -111,6 +113,7 @@ A task is a JSON file:
   "review": "auto",
   "delegate": "auto",
   "difficulty": "routine",
+  "tier": "standard",
   "memory": {"project": "canine", "queries": ["panel budget"], "index_path": null},
   "evidence": {"queries": ["sample size"], "required": true},
   "validator": {"records": ["path/to/record.json"]}

@@ -159,6 +159,7 @@ def normalize_spec(spec: dict[str, Any]) -> dict[str, Any]:
         "difficulty": difficulty,
         "delegate": delegate,
         "label": str(spec.get("label") or ""),
+        "tier": str(spec.get("tier") or ""),            # "" = the configured default tier
         "depends_on": [str(x) for x in spec.get("depends_on") or []],   # task ids, set by the engine
         "memory": {"project": memory.get("project"),
                    "queries": [str(x) for x in memory.get("queries") or []],

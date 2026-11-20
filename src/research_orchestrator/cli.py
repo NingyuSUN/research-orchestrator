@@ -46,6 +46,7 @@ def cmd_capabilities(args: argparse.Namespace) -> int:
                   for name in ("memory", "evidence", "validator")}
     components["evidence"]["store"] = config["evidence"]["store"]
     print(json.dumps({"channels": rows, "components": components, "limits": config["limits"],
+                      "default_tier": config["default_tier"], "tiers": config["tiers"],
                       "effort": config["effort"], "state_dir": config["state_dir"]}, indent=1))
     return 0
 
@@ -66,7 +67,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         spec = {"goal": args.goal}
     else:
         raise EngineError("give --task FILE or --goal TEXT")
-    for key in ("task_type", "workdir", "review", "delegate", "difficulty"):
+    for key in ("task_type", "workdir", "review", "delegate", "difficulty", "tier"):
         if getattr(args, key):
             spec[key] = getattr(args, key)
     store = _store(config)
@@ -139,6 +140,9 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--delegate", choices=["auto", "never", "require"],
                      help="auto: the lead decides; require: a long task that must be split; never: one worker")
     run.add_argument("--difficulty", choices=["routine", "hard"], help="hard raises the effort one step")
+    run.add_argument("--tier", help="How much scrutiny the run gets, e.g. standard (default) or deep: "
+                                    "in deep the lead works at its highest effort and its split is "
+                                    "cross-validated before any subtask runs. See `ro capabilities`.")
     run.add_argument("--plan-only", action="store_true", dest="plan_only",
                      help="Stop after the lead has split the task; inspect it, then `ro resume`")
     run.add_argument("--max-calls", type=int, dest="max_calls")

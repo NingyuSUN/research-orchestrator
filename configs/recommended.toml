@@ -3,6 +3,8 @@
 # points to a saved source file). Machine paths do not belong here; put them in local.toml and
 # start that file with:  include = ["recommended.toml"]
 
+default_tier = "standard"      # ordinary tasks; see the tiers at the end of this file
+
 [limits]
 call_timeout_s = 3600          # high and max effort calls can run for many minutes
 max_calls = 40                 # a reviewed task costs 1 call for the work and 3 for cross-validation
@@ -33,13 +35,13 @@ model_effort_suffix = true     # sends gemini-4-carbon-<effort>; Carbon's top le
 effort_map = { medium = "medium", high = "high" }
 
 # --- who does what ----------------------------------------------------------------------------
-# The lead starts at xhigh, every other type at high. "hard" and each revision add one step, up to
-# the channel's ceiling.
+# Every type starts at high. "hard" and each revision add one step, up to the channel's ceiling.
+# The deep tier (below) starts the lead at xhigh.
 
 [[routing.rules]]
 task_type = "manage"
 channels = ["claude", "codex", "gemini"]
-effort = "xhigh"               # the split decides everything after it; xhigh is this channel's ceiling
+effort = "high"
 describe = "split a large task, coordinate the parts and combine their results"
 note = "Fable 5.2 leads the independent long-task results (LiveBench long_agentic 82.9, Remote Labor Index 41.3%, Epoch research design 72%)"
 
@@ -100,8 +102,21 @@ channels = ["claude", "codex", "gemini"]
 effort = "high"
 panel = "all"
 quorum = 2
-# The architecture of a long task gets the same scrutiny as its result: the split proposed by the
-# root task is cross-validated by all three before any subtask is created. An objection sends it
-# back to the lead once; after that, or on an escalation, the run stops for a person, who can
-# approve the plan (`ro resume <run> --approve-plan`) or have it planned again (`--retry-blocked`).
+
+# --- tiers: how much scrutiny a run gets --------------------------------------------------------
+# Chosen per task: `"tier": "deep"` in the task file or `ro run --tier deep`. Subtasks inherit it.
+# The default tier is set at the top of this file.
+
+# Ordinary tasks. The lead (high effort) splits and the parts are handed out directly, as before.
+# Results are still cross-validated by the three CLIs.
+[tiers.standard]
+plan = "none"
+
+# Long tasks where the architecture decides everything. The lead works at xhigh, this channel's
+# ceiling, and its split is cross-validated by all three before any subtask is created. An
+# objection sends the plan back to the lead once; after that, or on an escalation, the run stops
+# for a person, who can approve the plan (`ro resume <run> --approve-plan`) or have it planned
+# again (`--retry-blocked`). Costs three more calls and a few minutes at the start.
+[tiers.deep]
 plan = "root"
+effort = { manage = "xhigh" }

@@ -271,6 +271,31 @@ class PlanReview(Panel):
         summary = engine.run(self.run_id, plan_only=True)
         self.assertEqual((summary["status"], summary["calls_used"], self.goals()), ("planned", 4, ["root", "a"]))
 
+    def test_an_ordinary_task_is_handed_out_directly(self) -> None:
+        """The standard tier: no review of the split, the lead at its usual effort."""
+        engine = self.build(work=self.lead(delegate(sub("a", "s1"))), limits={"max_calls": 30})
+        summary = self.start(engine, task_type="manage")
+        self.assertEqual((summary["status"], summary["tier"]), ("completed", "standard"))
+        self.assertNotIn("plan_proposed", self.kinds())
+        self.assertEqual(sum(is_plan_review(r) for c in self.adapters.values() for r in c.requests), 0)
+        self.assertEqual(self.adapters["codex"].requests[0].effort, "high")
+
+    def test_the_deep_tier_reviews_the_split_and_raises_the_lead(self) -> None:
+        engine = self.build(work=self.lead(delegate(sub("a", "s1"))), limits={"max_calls": 30})
+        summary = self.start(engine, task_type="manage", tier="deep")
+        self.assertEqual((summary["status"], summary["tier"]), ("completed", "deep"))
+        self.assertLess(self.kinds().index("plan_review_concluded"), self.kinds().index("delegated"))
+        self.assertEqual(self.adapters["codex"].requests[0].effort, "xhigh")
+        child = next(t for t in self.store.tasks(self.run_id) if t["goal"] == "a")
+        self.assertEqual(child["spec"]["tier"], "deep")                    # subtasks inherit the tier
+        self.assertIn("[deep tier]", __import__("research_orchestrator.report", fromlist=["tree"]).tree(summary))
+
+    def test_an_unknown_tier_is_refused(self) -> None:
+        from research_orchestrator.engine import EngineError
+        engine = self.build()
+        with self.assertRaises(EngineError):
+            engine.create_run({"goal": "x", "workdir": self.tmp.name, "tier": "extreme"})
+
     def test_only_the_root_plan_is_reviewed_in_root_mode(self) -> None:
         def work(request: Request) -> Any:
             if "RESULTS FROM YOUR SUBTASKS" in request.prompt:

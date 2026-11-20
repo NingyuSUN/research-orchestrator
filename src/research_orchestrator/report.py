@@ -17,6 +17,7 @@ def summarize(store: Store, run_id: str) -> dict[str, Any]:
     known = [c for c in costs if c is not None]
     return {
         "run_id": run_id, "status": run["status"], "acceptance": root["acceptance"],
+        "tier": root["spec"].get("tier", ""),
         "note": root["status_reason"], "run_dir": run["run_dir"],
         "calls_used": len(attempts), "max_calls": root["budget_calls"],
         # Cost is only what the channels reported; missing values are counted, never treated as zero.
@@ -42,7 +43,8 @@ def summarize(store: Store, run_id: str) -> dict[str, Any]:
 
 
 def tree(summary: dict[str, Any]) -> str:
-    lines = [f"run {summary['run_id']}: {summary['status']}, acceptance {summary['acceptance']}, "
+    lines = [f"run {summary['run_id']}" + (f" [{summary['tier']} tier]" if summary.get("tier") else "")
+             + f": {summary['status']}, acceptance {summary['acceptance']}, "
              f"{summary['calls_used']}/{summary['max_calls']} calls"]
     attempts: dict[str, list[dict[str, Any]]] = {}
     for attempt in summary["attempts"]:

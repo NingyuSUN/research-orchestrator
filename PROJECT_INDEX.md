@@ -1,10 +1,19 @@
 # research-orchestrator 项目索引
 
-## 当前状态（2026-11-20 11:10 JST 核验）
+## 当前状态（2026-11-20 11:30 JST 核验）
 
 - **目标：** 把 2026-11-19 面试用的两张图（递归委派＋证据检查；共享项目记忆）做成有程序约束的命令行编排器。方案来源：`C:/Users/n.sun/Documents/ChatGPT/githubrepo/interview-prep-2026-11-19/MULTI_MODEL_ENGINEERING_PLAN_ZH.md` v1.3；任务分配部分参考 https://tuva.ai/rao 展示的做法。
 - **阶段：** P0、P1 完成；P2 部分完成；任务分配第二版完成并有一次真实运行；模型与 effort 已按公开证据选定；P3（在自己任务上的对照评测）未开始。
 - **位置：** `G:/projects/research-orchestrator`，本地 Git，分支 main，无 remote，未 push。
+
+## 2026-11-20 第七轮：改为分档，一般任务恢复直接分配（11:30 JST 核验）
+
+用户说明：方案复核不用写成通用规则，一般任务按之前的直接分配，做成分档的。本节取代第六轮里“根任务的方案一律先过三家、lead 一律 xhigh”的说法；第六轮的机制保留，只是改为按档位启用。
+
+- **做法：** 配置新增 `tiers` 和 `default_tier`。`standard`（默认）：lead 为 high，拆分后直接分配执行。`deep`：lead 为 xhigh，根任务的拆分方案先由三家交叉验证。选档用 `ro run --tier deep` 或任务文件里的 `"tier": "deep"`；子任务沿用父任务的档位。一个档位可以设置 `plan`（none／root／all）和按任务类型的起始 `effort`；可以自己加档位。两档的最终结果都由三家交叉验证。
+- **VERIFIED：** 111 项单元测试通过（新增：普通档不审方案且 lead 为 high、深度档审方案且 lead 为 xhigh、子任务继承档位、未知档位被拒绝、档位配置校验）。`ro capabilities` 显示默认档 standard；`ro route manage` 显示普通档下 lead 为 `claude-fable-5-2` high。
+- **过程中的问题：** `default_tier` 一开始写在了 `[routing.review]` 表之后，按 TOML 规则会被当成该表的键而不是顶层设置，已移到文件开头并加了测试。
+- **NOT VERIFIED：** 没有做真实模型运行。深度档的方案复核仍未在真实方案上跑过。档位由人选，程序不会自己判断一个任务该用哪一档。
 
 ## 2026-11-20 第六轮：架构（拆分方案）先过三家，lead 提到 xhigh（11:10 JST 核验）
 

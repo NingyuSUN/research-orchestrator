@@ -41,7 +41,10 @@ def goal_of(request: Request) -> str:
 
 
 def is_review(request: Request) -> bool:
-    return "independent reviewer" in request.prompt
+    """A review of a result or of a plan. (The lead's playbook also mentions reviewers, so match the
+    sentence that opens a review prompt, not the bare words.)"""
+    return ("You are the independent reviewer" in request.prompt
+            or "You are an independent reviewer of a work plan" in request.prompt)
 
 
 class FakeEvidence:

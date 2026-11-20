@@ -80,6 +80,9 @@ class Engine:
         if not spec.get("task_type"):
             spec = {**spec, "task_type": "manage"}    # the root is the lead unless told otherwise
         spec = normalize_spec(spec)
+        spec["tier"] = spec["tier"] or self.config["default_tier"]
+        if spec["tier"] not in self.config["tiers"]:
+            raise EngineError(f"unknown tier {spec['tier']!r}; configured tiers: {sorted(self.config['tiers'])}")
         spec["workdir"] = str(Path(spec["workdir"] or os.getcwd()).resolve())
         if on_cloud_drive(spec["workdir"]):
             raise EngineError("the working directory may not be on the Google Drive volume (D:)")
@@ -292,8 +295,16 @@ class Engine:
 
     def _plan_cost(self, task: dict[str, Any]) -> int:
         """Calls a review of this task's split takes: 0 when splits are not reviewed here."""
-        mode = self.config["routing"]["review"].get("plan", "none")
+        mode = self._tier(task["spec"]).get("plan", self.config["routing"]["review"].get("plan", "none"))
         return self.review_cost if mode == "all" or (mode == "root" and task["depth"] == 0) else 0
+
+    def _tier(self, spec: dict[str, Any]) -> dict[str, Any]:
+        """Settings of the tier a task runs in (runs created before tiers existed use the default)."""
+        tiers = self.config.get("tiers") or {}
+        return tiers.get(spec.get("tier") or self.config.get("default_tier", ""), {})
+
+    def _tier_effort(self, spec: dict[str, Any]) -> str | None:
+        return (self._tier(spec).get("effort") or {}).get(spec["task_type"])
 
     def _delegation(self, task: dict[str, Any], pending_call: int, plan_paid: bool = False) -> tuple[bool, str]:
         """May this task hand out subtasks? `pending_call` is 1 while its own call is not yet counted;
@@ -360,7 +371,8 @@ class Engine:
             return None
         try:
             route = self.router.route_task(task["task_type"], escalation=task["rework_rounds"],
-                                           hard=task["spec"]["difficulty"] == "hard")
+                                           hard=task["spec"]["difficulty"] == "hard",
+                                           effort=self._tier_effort(task["spec"]))
         except RoutingError as error:
             self._fail(task, f"routing failed: {error}")
             return None
@@ -596,7 +608,7 @@ class Engine:
         parent = task["spec"]
         specs = [normalize_spec({
             "goal": sub["goal"], "task_type": sub["task_type"], "acceptance": sub["acceptance"],
-            "difficulty": sub["difficulty"], "label": sub["id"].strip(),
+            "difficulty": sub["difficulty"], "label": sub["id"].strip(), "tier": parent.get("tier", ""),
             "access": parent["access"], "workdir": parent["workdir"], "review": "auto",
             "memory": {"project": parent["memory"]["project"], "queries": sub["memory_queries"],
                        "index_path": parent["memory"]["index_path"]},   # one shared project memory
@@ -638,7 +650,8 @@ class Engine:
         budgets = budgets or [None] * len(data["subtasks"])
         parts = []
         for sub, budget in zip(data["subtasks"], budgets):
-            route = self._preview_route({"task_type": sub["task_type"], "difficulty": sub["difficulty"]})
+            route = self._preview_route({"task_type": sub["task_type"], "difficulty": sub["difficulty"],
+                                         "tier": task["spec"].get("tier", "")})
             parts.append({"id": sub["id"], "goal": sub["goal"], "task_type": sub["task_type"],
                           "difficulty": sub["difficulty"], "depends_on": sub["depends_on"],
                           "acceptance": sub["acceptance"], "evidence_queries": sub["evidence_queries"],
@@ -674,7 +687,8 @@ class Engine:
 
     def _preview_route(self, spec: dict[str, Any]) -> dict[str, Any]:
         try:
-            route = self.router.route_task(spec["task_type"], hard=spec["difficulty"] == "hard")
+            route = self.router.route_task(spec["task_type"], hard=spec["difficulty"] == "hard",
+                                           effort=self._tier_effort(spec))
             return {"channel": route["channel"], "effort": route["effort"]}
         except RoutingError as error:
             return {"channel": None, "effort": None, "routing_error": str(error)}

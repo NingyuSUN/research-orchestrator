@@ -17,6 +17,14 @@ class ConfigError(ValueError):
 DEFAULTS: dict[str, Any] = {
     "state_dir": "state",
     "skills_dir": "skills",       # one <task_type>.md playbook per task type, sent with the task
+    # Tiers: how much scrutiny a run gets. A task names one (`"tier": "deep"`, `ro run --tier deep`);
+    # subtasks inherit it. A tier may set `plan` (overrides routing.review.plan) and `effort`
+    # (a starting effort per task type, overriding the routing rule).
+    "default_tier": "standard",
+    "tiers": {
+        "standard": {},                                   # the lead's split runs as proposed
+        "deep": {"plan": "root", "effort": {"manage": "xhigh"}},   # the split is reviewed first
+    },
     "limits": {
         "max_depth": 2,          # root is depth 0; at most two parent->child edges
         "max_children": 4,
@@ -215,6 +223,15 @@ def validate_config(config: dict[str, Any]) -> None:
             for arg in (channel.get(key) or [])[1 if key == "command" else 0:]:
                 if "effort" in str(arg).lower():
                     raise ConfigError(f"channels.{name}.{key} may not set effort ({arg!r}); use effort_map")
+    tiers = config.get("tiers") or {}
+    if config.get("default_tier") not in tiers:
+        raise ConfigError(f"default_tier {config.get('default_tier')!r} is not one of the tiers {sorted(tiers)}")
+    for name, tier in tiers.items():
+        if tier.get("plan", "none") not in ("none", "root", "all"):
+            raise ConfigError(f"tiers.{name}.plan must be 'none', 'root' or 'all'")
+        for task_type, level in (tier.get("effort") or {}).items():
+            if level not in EFFORT_ORDER or EFFORT_ORDER.index(level) < floor:
+                raise ConfigError(f"tiers.{name}.effort.{task_type} = {level!r} is below the minimum")
     review = config["routing"]["review"]
     if review.get("panel", "single") not in ("single", "all"):
         raise ConfigError("routing.review.panel must be 'single' or 'all'")

@@ -66,12 +66,17 @@ class Router:
                 "effort_param": actual, "candidates": candidates, "skipped": skipped,
                 "independent": independent, "reason": reason}
 
-    def route_task(self, task_type: str, escalation: int = 0, hard: bool = False) -> dict[str, Any]:
+    def route_task(self, task_type: str, escalation: int = 0, hard: bool = False,
+                   effort: str | None = None) -> dict[str, Any]:
         """`escalation` counts revisions already asked for; `hard` is the difficulty mark set by
-        the lead. Each raises the effort one step above the starting level of the rule."""
+        the lead. Each raises the effort one step above the starting level, which is the rule's
+        unless the run's tier names another (`effort`)."""
         rule = self._rule(task_type)
         note = "" if rule["task_type"] == task_type else f" (no rule for {task_type!r}, used 'general')"
         purpose = f"task type {task_type!r}{note}" + (", marked hard" if hard else "")
+        if effort and effort != rule.get("effort"):
+            rule = {**rule, "effort": effort}
+            purpose += f", starting effort {effort} set by the tier"
         return self._pick(rule, escalation + (1 if hard else 0), None, purpose)
 
     def task_types(self) -> dict[str, str]:

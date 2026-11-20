@@ -88,9 +88,12 @@ class Config(unittest.TestCase):
         self.assertEqual({t: r["channel"] for t, r in routes.items()},
                          {"manage": "claude", "literature": "gemini", "analysis": "codex", "code": "claude",
                           "figure": "codex", "writing": "claude", "general": "claude"})
-        self.assertEqual({t: r["effort"] for t, r in routes.items() if r["effort"] != "high"},
-                         {"manage": "xhigh"})                    # the lead starts at its ceiling
-        self.assertEqual(config["routing"]["review"]["plan"], "root")
+        self.assertEqual({r["effort"] for r in routes.values()}, {"high"})
+        # ordinary tasks are handed out directly; only the deep tier reviews the split and raises the lead
+        self.assertEqual((config["default_tier"], config["tiers"]["standard"]["plan"]), ("standard", "none"))
+        self.assertEqual(config["tiers"]["deep"], {"plan": "root", "effort": {"manage": "xhigh"}})
+        self.assertNotIn("default_tier", config["routing"]["review"])
+        self.assertEqual(router.route_task("manage", effort="xhigh")["effort_param"], "xhigh")
         # hard analysis: one step up is "xhigh", which this channel sends as max
         self.assertEqual(router.route_task("analysis", hard=True)["effort_param"], "max")
         # Carbon has nothing above high; Claude is capped at xhigh
@@ -100,6 +103,14 @@ class Config(unittest.TestCase):
         self.assertEqual(([r["channel"] for r in panel], [r["independent"] for r in panel], missing),
                          (["claude", "gemini", "codex"], [True, True, False], {}))
         self.assertEqual({r["effort_param"] for r in panel}, {"high"})
+
+    def test_tier_settings_are_checked(self) -> None:
+        with self.assertRaises(ConfigError):
+            load_config(None, {"default_tier": "nonexistent"})
+        with self.assertRaises(ConfigError):
+            load_config(None, {"tiers": {"deep": {"effort": {"manage": "low"}}}})
+        with self.assertRaises(ConfigError):
+            load_config(None, {"tiers": {"deep": {"plan": "sometimes"}}})
 
     def test_drive_paths_are_recognised(self) -> None:
         for path in ("D:\\My Drive\\resume", "d:/x", "/mnt/d/My Drive", "/d/My Drive"):
