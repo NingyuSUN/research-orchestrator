@@ -25,14 +25,15 @@ class Panel(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
 
     def build(self, verdicts: dict[str, Any] | None = None, work: Callable[[Request], Any] | None = None,
-              limits: dict | None = None, quorum: int = 0, gemini: type = MockAdapter) -> Engine:
+              limits: dict | None = None, quorum: int = 0, gemini: type = MockAdapter,
+              plan: str = "none") -> Engine:
         """codex does the work; claude, gemini and codex each review it. `verdicts` gives, per channel,
         a reply, a list of replies used in turn, or an exception to raise."""
         verdicts = dict(verdicts or {})
         config = load_config(None, {
             "state_dir": str(Path(self.tmp.name) / "state"), "limits": {"max_parallel": 3, **(limits or {})},
             "routing": {"review": {"channels": ["claude", "gemini", "codex"], "effort": "high",
-                                   "panel": "all", "quorum": quorum}}})
+                                   "panel": "all", "quorum": quorum, "plan": plan}}})
         self.store = Store(Path(config["state_dir"]) / "db.sqlite")
         self.addCleanup(self.store.close)
 
@@ -172,6 +173,115 @@ class Panel(unittest.TestCase):
         summary = engine.resume(self.run_id)
         self.assertEqual((summary["status"], summary["acceptance"]), ("completed", "accepted"))
         self.assertEqual([len(self.reviews(c)) for c in ("claude", "gemini", "codex")], [0, 1, 0])
+
+
+def is_plan_review(request: Request) -> bool:
+    return "WORK PLAN UNDER REVIEW" in request.prompt
+
+
+class PlanReview(Panel):
+    """The split proposed by the lead is cross-validated before any subtask exists."""
+
+    def lead(self, *plans: Any) -> Callable[[Request], Any]:
+        """A lead that proposes `plans` in turn, and combines once its subtasks are done."""
+        queue = list(plans)
+
+        def work(request: Request) -> Any:
+            if "RESULTS FROM YOUR SUBTASKS" in request.prompt:
+                return done("combined")
+            return queue.pop(0) if goal_of(request) == "root" else done("did " + goal_of(request))
+        return work
+
+    def goals(self) -> list[str]:
+        return [t["goal"] for t in self.store.tasks(self.run_id)]
+
+    def kinds(self) -> list[str]:
+        return [e["kind"] for e in self.store.events(self.run_id)]
+
+    def test_no_subtask_exists_until_the_reviewers_pass_the_plan(self) -> None:
+        engine = self.build(work=self.lead(delegate(sub("fit", "s1"), sub("plot", "s2", depends_on=["s1"]))),
+                            plan="root", limits={"max_calls": 30})
+        summary = self.start(engine)
+        self.assertEqual((summary["status"], summary["acceptance"]), ("completed", "accepted"))
+        kinds = self.kinds()
+        self.assertLess(kinds.index("plan_proposed"), kinds.index("plan_review_concluded"))
+        self.assertLess(kinds.index("plan_review_concluded"), kinds.index("delegated"))
+        # lead, 3 plan reviews, 2 subtasks, combining, 3 result reviews
+        self.assertEqual(summary["calls_used"], 10)
+        plan_prompt = next(r for c in self.adapters.values() for r in c.requests if is_plan_review(r))
+        for expected in ('"id": "s2"', '"depends_on": [\n    "s1"', '"would_run_on": "codex"', "Coverage:"):
+            self.assertIn(expected, plan_prompt.prompt)
+
+    def test_an_objection_sends_the_plan_back_to_the_lead_before_anything_runs(self) -> None:
+        engine = self.build({"gemini": [review("revise", "s1 mixes fitting and plotting"), review(), review()]},
+                            work=self.lead(delegate(sub("everything", "s1")),
+                                           delegate(sub("fit", "s1"), sub("plot", "s2", depends_on=["s1"]))),
+                            plan="root", limits={"max_calls": 30})
+        summary = self.start(engine)
+        self.assertEqual((summary["status"], summary["acceptance"]), ("completed", "accepted"))
+        self.assertEqual(self.goals(), ["root", "fit", "plot"])            # "everything" was never created
+        replan = [r for r in self.adapters["codex"].requests if goal_of(r) == "root" and not is_review(r)][1]
+        self.assertIn("[gemini] s1 mixes fitting and plotting", replan.prompt)
+
+    def test_a_plan_rejected_twice_waits_for_a_person_who_can_approve_it(self) -> None:
+        objection = review("revise", "still wrong")
+        engine = self.build({"claude": [objection, objection, review()]},
+                            work=self.lead(delegate(sub("a", "s1")), delegate(sub("b", "s1"))),
+                            plan="root", limits={"max_calls": 30})
+        summary = self.start(engine)
+        self.assertEqual(summary["status"], "blocked")
+        self.assertEqual(self.goals(), ["root"])
+        self.assertTrue(summary["note"].startswith("plan: 1 of 3 reviewers (claude) asked for a different split"))
+        self.assertIn("--approve-plan", summary["note"])
+        self.assertEqual(engine.resume(self.run_id)["status"], "blocked")       # not without a decision
+        summary = engine.resume(self.run_id, approve_plan=True)
+        self.assertEqual((summary["status"], self.goals()), ("completed", ["root", "b"]))
+        self.assertIn("plan_approved_by_person", self.kinds())
+
+    def test_an_escalated_plan_can_be_sent_back_for_another_try(self) -> None:
+        engine = self.build({"codex": [review("escalate", "which cohort is in scope?"), review(), review()]},
+                            work=self.lead(delegate(sub("a", "s1")), delegate(sub("b", "s1"))),
+                            plan="root", limits={"max_calls": 30})
+        summary = self.start(engine)
+        self.assertEqual((summary["status"], self.goals()), ("blocked", ["root"]))
+        self.assertTrue(summary["note"].startswith("plan: codex escalated"))
+        summary = engine.resume(self.run_id, retry_blocked=True)
+        self.assertEqual((summary["status"], self.goals()), ("completed", ["root", "b"]))
+
+    def test_two_reviewers_passing_a_plan_is_enough_when_the_third_drops_out(self) -> None:
+        engine = self.build({"gemini": [RuntimeError("timed out"), review()]},
+                            work=self.lead(delegate(sub("a", "s1"))), plan="root", quorum=2,
+                            limits={"max_calls": 30})
+        summary = self.start(engine)
+        self.assertEqual((summary["status"], self.goals()), ("completed", ["root", "a"]))
+        self.assertIn("plan_accepted", self.kinds())
+
+    def test_the_calls_for_the_plan_review_are_kept_back_from_the_subtasks(self) -> None:
+        engine = self.build(work=self.lead(delegate(sub("a", "s1"), sub("b", "s2"))), plan="root",
+                            limits={"max_calls": 20})
+        self.start(engine)
+        tasks = {t["goal"]: t for t in self.store.tasks(self.run_id)}
+        # 20 - 1 (lead) - 3 (plan reviews) - 1 (combining) - 3 (result reviews) = 12 for the subtasks
+        self.assertEqual(tasks["a"]["budget_calls"] + tasks["b"]["budget_calls"], 12)
+        self.assertIn("Call budget for subtasks: 12 in total", self.adapters["codex"].requests[0].prompt)
+
+    def test_plan_only_stops_after_the_plan_has_passed_review(self) -> None:
+        engine = self.build(work=self.lead(delegate(sub("a", "s1"))), plan="root", limits={"max_calls": 30})
+        self.run_id = engine.create_run({"goal": "root", "task_type": "general", "workdir": self.tmp.name})
+        summary = engine.run(self.run_id, plan_only=True)
+        self.assertEqual((summary["status"], summary["calls_used"], self.goals()), ("planned", 4, ["root", "a"]))
+
+    def test_only_the_root_plan_is_reviewed_in_root_mode(self) -> None:
+        def work(request: Request) -> Any:
+            if "RESULTS FROM YOUR SUBTASKS" in request.prompt:
+                return done("combined")
+            return {"root": delegate(sub("mid", "s1")), "mid": delegate(sub("leaf", "s1"))}.get(
+                goal_of(request), done())
+        engine = self.build(work=work, plan="root", limits={"max_calls": 40})
+        summary = self.start(engine)
+        self.assertEqual((summary["status"], self.goals()), ("completed", ["root", "mid", "leaf"]))
+        plan_reviews = sum(is_plan_review(r) for c in self.adapters.values() for r in c.requests)
+        self.assertEqual(plan_reviews, 3)                                   # the root's plan only
 
 
 if __name__ == "__main__":

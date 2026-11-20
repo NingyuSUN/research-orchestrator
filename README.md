@@ -37,7 +37,14 @@ gives no detail on models, effort or limits; those parts are this project's own.
    run and is reported as failed. Circular or unknown dependencies are refused.
 5. **Results come back up.** The lead combines them and may open one follow-up round for a named
    gap. Then an independent reviewer judges the combined result.
-6. **You can look before it runs.** `ro run --plan-only` stops after the split.
+6. **The split itself is reviewed.** With `routing.review.plan = "root"` (set in
+   `configs/recommended.toml`) the plan proposed by the root task goes to the reviewers before any
+   subtask is created. They judge coverage, how the work is cut, the order, the type and
+   difficulty labels, and whether each part can be done from its goal alone. An objection sends
+   the plan back to the lead once, with the findings. After that, or on an escalation, the run
+   stops with nothing spent below the lead: `ro resume <run_id> --approve-plan` runs the plan as
+   proposed, `--retry-blocked` has the lead plan again.
+7. **You can look before it runs.** `ro run --plan-only` stops after the split has passed review.
    `python tools/show_plan.py` prints each part with its channel, effort and call budget;
    `ro resume <run_id>` carries on.
 

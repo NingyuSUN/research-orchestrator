@@ -24,6 +24,7 @@ DEFAULTS: dict[str, Any] = {
         "max_attempts": 2,       # executions of one task before it fails
         "max_rework": 1,         # extra rounds after evidence/review findings
         "max_delegation_rounds": 2,   # a lead may add one follow-up round after seeing results
+        "max_plan_rework": 1,         # times a split may be sent back by its reviewers before a person decides
         "max_parallel": 2,
         "call_timeout_s": 900,
         "deadline_s": 0,         # 0 = no wall-clock limit for the run
@@ -93,7 +94,10 @@ DEFAULTS: dict[str, Any] = {
         # panel = "single": the first usable channel that did not do the work reviews it.
         # panel = "all": cross-validation, every channel in the list reviews independently.
         # quorum = how many must accept (0 = every reviewer in the panel).
-        "review": {"channels": ["claude", "gemini", "codex"], "effort": "high", "panel": "single", "quorum": 0},
+        # plan = "root": the split proposed by the root task is reviewed before any subtask is
+        # created; "all": every split; "none": splits are executed as proposed.
+        "review": {"channels": ["claude", "gemini", "codex"], "effort": "high", "panel": "single", "quorum": 0,
+                   "plan": "none"},
     },
     "memory": {
         "enabled": False,
@@ -214,6 +218,8 @@ def validate_config(config: dict[str, Any]) -> None:
     review = config["routing"]["review"]
     if review.get("panel", "single") not in ("single", "all"):
         raise ConfigError("routing.review.panel must be 'single' or 'all'")
+    if review.get("plan", "none") not in ("none", "root", "all"):
+        raise ConfigError("routing.review.plan must be 'none', 'root' or 'all'")
     if int(review.get("quorum", 0)) < 0:
         raise ConfigError("routing.review.quorum may not be negative")
     if not any(rule.get("task_type") == "general" for rule in config["routing"]["rules"]):

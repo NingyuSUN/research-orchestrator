@@ -113,3 +113,33 @@ def review_prompt(task: dict[str, Any], *, max_depth: int, result: dict[str, Any
              _block("EVIDENCE CHECKS already run by the pipeline (EvidPort / Validator):", checks),
              REVIEW_FIELDS]
     return "\n".join(parts)
+
+
+PLAN_CRITERIA = """Judge the plan, not the topic. Check each point and name the subtask id when something is wrong:
+- Coverage: do the parts together deliver the whole goal and every acceptance criterion? What is missing?
+- Cut: is each part one kind of work with one deliverable? Is a part doing two jobs, or are two parts
+  the same job? Would the task be better done without splitting?
+- Order: are the dependencies right? Is a part waiting for something it does not need, or missing a
+  dependency on a result it must use?
+- Labels: are type and difficulty right for what the part actually asks? They decide which model
+  and how much effort it gets.
+- Self-contained: could the worker do each part from its goal alone, with the listed inputs and
+  search terms? Is a path, a definition or a criterion left out?
+- Evidence: where a part must cite papers, are the evidence search terms adequate?
+"accept" means you would run this plan as it is. "revise" needs findings the lead can act on.
+"escalate" is for a choice only the owner of the task can make."""
+
+
+def plan_review_prompt(task: dict[str, Any], *, max_depth: int, plan: dict[str, Any],
+                       parts: list[dict[str, Any]], executor: str) -> str:
+    """Review of a proposed split before anything in it runs."""
+    parts_text = _block("WORK PLAN UNDER REVIEW (the lead's reason, then each part with the model and "
+                        "effort it would get and the calls it may spend):",
+                        {"lead_reason": plan.get("summary", ""), "parts": parts})
+    return "\n".join([
+        HEADER, "",
+        "You are an independent reviewer of a work plan. A lead model has proposed to split the task below "
+        "into parts. Nothing has run yet. If the split is wrong, everything after it is wasted, so this is "
+        f"the point to object. The plan was produced by channel '{executor}'. You may read the files under "
+        "the working directory to check that the plan fits them.\n",
+        task_section(task, max_depth), parts_text, PLAN_CRITERIA, "", REVIEW_FIELDS])

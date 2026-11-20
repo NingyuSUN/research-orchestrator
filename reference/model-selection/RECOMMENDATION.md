@@ -6,7 +6,7 @@
 
 | 角色 | 渠道 / 模型 | 起始 effort | 加难或返工后 |
 |---|---|---|---|
-| lead（拆分、协调、汇总） | claude / `claude-fable-5-2` | high | xhigh（封顶） |
+| lead（拆分、协调、汇总） | claude / `claude-fable-5-2` | xhigh（这个渠道的最高档） | xhigh |
 | 文献阅读与引用 | gemini / `gemini-4-carbon` | high | high（Carbon 最高档） |
 | 数据分析、统计 | codex / `gpt-6.2-astra` | high | max |
 | 代码 | claude / `claude-fable-5-2` | high | xhigh |
@@ -14,7 +14,9 @@
 | 写作、其他 | claude / `claude-fable-5-2` | high | xhigh |
 | 复核（交叉验证） | 三家一起：claude、codex、gemini 各自独立复核同一份结果 | high | 不升档 |
 
-所有类型从 high 起步；最低仍是 medium（不会发送 low）。某个渠道不可用时按 `recommended.toml` 里的顺序换下一个，并记录原因。
+lead 从 xhigh 起步，其余类型从 high 起步；最低仍是 medium（不会发送 low）。
+
+架构（根任务的拆分方案）和最终结果受同样的把关：方案出来后先由三家交叉验证，通过才建子任务。使用者 2026-11-20 的说明是“对于长任务来说，架构是最重要的”。某个渠道不可用时按 `recommended.toml` 里的顺序换下一个，并记录原因。
 
 ## 依据
 
@@ -86,6 +88,17 @@ effort：OpenAI 自己的分档结果里，Astra 在两项科学评测上 xhigh 
 | LiveBench 2.0 coding | 79.2 | 87.1 | 91.9 | 91.0 | 独立，`livebench2_20261106_table.csv` |
 
 LiveBench 的结论相反，所以这一项不算定论。
+
+### 架构：方案先过三家
+
+lead 给出拆分方案后，程序先做自己的检查（数量、依赖、预算），然后三家各自独立审方案：覆盖是否完整、切分是否合理、依赖顺序、类型和难度标注、每块能否只凭自己的目标完成、文献检索词是否够用。
+
+- 有人要求修改：带着意见退回 lead 重拆一次，重拆后三家重新审。
+- 第二次仍不通过，或有人要求人工裁决，或可用的复核者不够：运行停下，子任务一个都不建。由人决定：`ro resume <run> --approve-plan` 按原方案执行，或 `--retry-blocked` 让 lead 再拆。
+- 通过条件和结果复核相同（三家中两家，且没有人反对或升级）。
+- 只审根任务的方案；子任务自己再拆分时不审（可改成 `plan = "all"`）。
+
+代价是每个被拆分的长任务多 3 次调用，开头多等几分钟。lead 提到 xhigh 的依据仍是前面那几项评测，没有专门针对“xhigh 比 high 拆得更好”的数据；Anthropic 的说法是 high 以上收益不稳定，所以这一项是按“架构最重要、不省 token”的要求定的，不是评测支持的结论。
 
 ### 复核：三家交叉验证
 

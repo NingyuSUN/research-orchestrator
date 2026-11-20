@@ -106,7 +106,8 @@ def cmd_list(args: argparse.Namespace) -> int:
 
 def cmd_resume(args: argparse.Namespace) -> int:
     engine, _ = _stored_engine(args, args.run_id)
-    summary = engine.resume(args.run_id, retry_blocked=args.retry_blocked, retry_failed=args.retry_failed)
+    summary = engine.resume(args.run_id, retry_blocked=args.retry_blocked, retry_failed=args.retry_failed,
+                            approve_plan=args.approve_plan)
     _print_summary(summary, args.json)
     return 0 if summary["status"] == "completed" else 1
 
@@ -156,6 +157,9 @@ def build_parser() -> argparse.ArgumentParser:
         if name == "resume":
             sub.add_argument("--retry-blocked", action="store_true",
                              help="Also retry tasks held for a manual check; use after you have checked them")
+            sub.add_argument("--approve-plan", action="store_true", dest="approve_plan",
+                             help="Run a split that its reviewers did not pass, as proposed; use after you "
+                                  "have read the plan and their findings")
             sub.add_argument("--retry-failed", action="store_true",
                              help="Also retry failed tasks, keeping finished subtasks; use after you have "
                                   "looked at why they failed")

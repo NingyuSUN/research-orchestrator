@@ -88,7 +88,9 @@ class Config(unittest.TestCase):
         self.assertEqual({t: r["channel"] for t, r in routes.items()},
                          {"manage": "claude", "literature": "gemini", "analysis": "codex", "code": "claude",
                           "figure": "codex", "writing": "claude", "general": "claude"})
-        self.assertEqual({r["effort"] for r in routes.values()}, {"high"})
+        self.assertEqual({t: r["effort"] for t, r in routes.items() if r["effort"] != "high"},
+                         {"manage": "xhigh"})                    # the lead starts at its ceiling
+        self.assertEqual(config["routing"]["review"]["plan"], "root")
         # hard analysis: one step up is "xhigh", which this channel sends as max
         self.assertEqual(router.route_task("analysis", hard=True)["effort_param"], "max")
         # Carbon has nothing above high; Claude is capped at xhigh

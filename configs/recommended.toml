@@ -33,12 +33,13 @@ model_effort_suffix = true     # sends gemini-4-carbon-<effort>; Carbon's top le
 effort_map = { medium = "medium", high = "high" }
 
 # --- who does what ----------------------------------------------------------------------------
-# Every type starts at high. "hard" and each revision add one step, up to the channel's ceiling.
+# The lead starts at xhigh, every other type at high. "hard" and each revision add one step, up to
+# the channel's ceiling.
 
 [[routing.rules]]
 task_type = "manage"
 channels = ["claude", "codex", "gemini"]
-effort = "high"
+effort = "xhigh"               # the split decides everything after it; xhigh is this channel's ceiling
 describe = "split a large task, coordinate the parts and combine their results"
 note = "Fable 5.2 leads the independent long-task results (LiveBench long_agentic 82.9, Remote Labor Index 41.3%, Epoch research design 72%)"
 
@@ -99,3 +100,8 @@ channels = ["claude", "codex", "gemini"]
 effort = "high"
 panel = "all"
 quorum = 2
+# The architecture of a long task gets the same scrutiny as its result: the split proposed by the
+# root task is cross-validated by all three before any subtask is created. An objection sends it
+# back to the lead once; after that, or on an escalation, the run stops for a person, who can
+# approve the plan (`ro resume <run> --approve-plan`) or have it planned again (`--retry-blocked`).
+plan = "root"

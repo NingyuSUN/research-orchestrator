@@ -17,6 +17,19 @@ def main() -> None:
     run_id = sys.argv[1] if len(sys.argv) > 1 else store.runs()[0]["run_id"]
     goals = {task["task_id"]: task["goal"] for task in store.tasks(run_id)}
     print(f"run {run_id}")
+    for task in store.tasks(run_id):          # a plan held for a person, with what the reviewers said
+        if task["substate"] == "plan_held":
+            print(f"\nPLAN HELD at {task['task_id'].rsplit('.', 1)[-1]}: {task['status_reason']}")
+            for part in (task["result"] or {}).get("subtasks", []):
+                after = f" after {', '.join(part['depends_on'])}" if part["depends_on"] else ""
+                print(f"  {part['id']:<5} {part['task_type']}/{part['difficulty']}{after}: {part['goal'][:240]}")
+            for check in store.checks(task["task_id"]):
+                if check["kind"] == "plan_review" and check["detail"].get("round") == task["exec_attempts"]:
+                    detail = check["detail"]
+                    print(f"  [{detail.get('channel')}] {check['status']}: "
+                          f"{detail.get('summary') or detail.get('reason') or ''}")
+                    for finding in detail.get("findings") or []:
+                        print(f"      - ({finding['severity']}) {finding['issue']}")
     for event in store.events(run_id):
         data, kind = event["data"], event["kind"]
         if kind == "delegated":
@@ -26,8 +39,13 @@ def main() -> None:
                 print(f"  {part['id']:<5} {part['type']}/{part['difficulty']}{after} -> {part['channel']} at "
                       f"{part['effort']}, {part['calls']} call(s)")
                 print(f"        {goals[part['task_id']][:260]}")
-        elif kind in ("delegation_rejected", "direct_answer_refused", "retry", "rework", "task_failed"):
-            print(f"\n{kind} at {event['task_id'].rsplit('.', 1)[-1]}: {data.get('reason', '')}")
+        elif kind == "plan_review_concluded":
+            print(f"\nplan review at {event['task_id'].rsplit('.', 1)[-1]}: {data.get('verdicts')}"
+                  + (f", not usable: {data['unusable']}" if data.get("unusable") else ""))
+        elif kind in ("delegation_rejected", "direct_answer_refused", "retry", "rework", "task_failed",
+                      "plan_proposed", "plan_rework", "plan_held", "plan_accepted", "plan_approved_by_person"):
+            print(f"\n{kind} at {event['task_id'].rsplit('.', 1)[-1]}: "
+                  f"{data.get('reason') or data.get('note') or ''}")
 
 
 if __name__ == "__main__":

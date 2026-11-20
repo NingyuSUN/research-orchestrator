@@ -1,10 +1,20 @@
 # research-orchestrator 项目索引
 
-## 当前状态（2026-11-20 10:45 JST 核验）
+## 当前状态（2026-11-20 11:10 JST 核验）
 
 - **目标：** 把 2026-11-19 面试用的两张图（递归委派＋证据检查；共享项目记忆）做成有程序约束的命令行编排器。方案来源：`C:/Users/n.sun/Documents/ChatGPT/githubrepo/interview-prep-2026-11-19/MULTI_MODEL_ENGINEERING_PLAN_ZH.md` v1.3；任务分配部分参考 https://tuva.ai/rao 展示的做法。
 - **阶段：** P0、P1 完成；P2 部分完成；任务分配第二版完成并有一次真实运行；模型与 effort 已按公开证据选定；P3（在自己任务上的对照评测）未开始。
 - **位置：** `G:/projects/research-orchestrator`，本地 Git，分支 main，无 remote，未 push。
+
+## 2026-11-20 第六轮：架构（拆分方案）先过三家，lead 提到 xhigh（11:10 JST 核验）
+
+用户说明：对于长任务来说，架构是最重要的。此前拆分方案由 Fable 5.2 以 high 单独给出、不经复核直接执行，是整条流程把关最弱的一步。
+
+- **做法：** `routing.review.plan = "root"`（`configs/recommended.toml`）。根任务提出拆分后，程序先做自身检查，再由三家各自独立审方案（覆盖、切分、依赖顺序、类型与难度标注、是否自足、检索词），通过后才建子任务。有人要求修改时退回 lead 重拆一次（`max_plan_rework = 1`）；再次不通过、有人要求人工裁决或复核者不够时，任务停在 blocked（`plan_held`），子任务一个都不建，由人用 `ro resume <run> --approve-plan` 放行或 `--retry-blocked` 让 lead 再拆。`tools/show_plan.py` 会列出被搁置的方案和每家的意见。通过条件与结果复核相同（三家中两家）。
+- **lead 的 effort：** `manage` 规则起步由 high 改为 xhigh（Claude 渠道封顶档）。这一项是按“架构最重要、不省 token”定的；没有评测显示 xhigh 的拆分比 high 好，Anthropic 自己说 high 以上收益不稳定。
+- **预算：** 被拆分的根任务多 3 次调用（方案复核），拆分时从子任务额度里预留。
+- **VERIFIED：** 107 项单元测试通过（新增 8 项：通过后才建子任务、被退回后重拆、两次不通过后搁置并可人工放行、升级后可重拆、一家缺席时两家通过、预算预留、`--plan-only` 在方案通过后停下、root 模式只审根任务方案）。测试抓到并修掉一个缺陷：人工选择重拆后新方案沿用旧轮次编号，旧的复核结论被当成新方案的结论。
+- **NOT VERIFIED：** 这一轮没有做真实模型运行（用户说不用测试）。方案复核的提示词、三家对真实方案的判断质量、xhigh 下 lead 的耗时都没有实测。
 
 ## 2026-11-20 第五轮：交叉验证改为三个 CLI 一起（10:45 JST 核验）
 

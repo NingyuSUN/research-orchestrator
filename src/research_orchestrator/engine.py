@@ -20,11 +20,15 @@ from .adapters import Adapter, Request, Result
 from .components import Evidence, Memory, Validator
 from .config import on_cloud_drive, repo_root
 from .protocol import REVIEW_SCHEMA, TERMINAL, check_schema, normalize_spec, work_schema
-from .prompts import review_prompt, work_prompt
+from .prompts import plan_review_prompt, review_prompt, work_prompt
 from .routing import Router, RoutingError
 from .store import Store, now
 
 _SEVERITY = {"none": -1, "admitted": 0, "review_required": 1, "operational_error": 2, "rejected": 3}
+# What is under review -> (check kind, attempt role, substate prefix)
+_PHASES = {"result": ("review", "reviewer", "review"), "plan": ("plan_review", "plan_reviewer", "plan_review")}
+_REVIEW_KINDS = ("review", "plan_review")
+_REVIEW_ROLES = ("reviewer", "plan_reviewer")
 
 
 class EngineError(RuntimeError):
@@ -144,7 +148,8 @@ class Engine:
         self.store.update_run(run_id, cancel_requested=1)
         self.store.event(run_id, "cancel_requested")
 
-    def resume(self, run_id: str, retry_blocked: bool = False, retry_failed: bool = False) -> dict[str, Any]:
+    def resume(self, run_id: str, retry_blocked: bool = False, retry_failed: bool = False,
+               approve_plan: bool = False) -> dict[str, Any]:
         run = self.store.run(run_id)
         if run is None:
             raise EngineError(f"unknown run {run_id}")
@@ -161,9 +166,10 @@ class Engine:
             task = self.store.task(attempt["task_id"])
             if task["status"] in TERMINAL:
                 continue
-            if attempt["role"] == "reviewer":
+            if attempt["role"] in _REVIEW_ROLES:
                 # A review call is always read-only, whatever access the task itself has.
-                self.store.update_task(task["task_id"], status="awaiting_validation", substate="review_ready")
+                prefix = "plan_review" if attempt["role"] == "plan_reviewer" else "review"
+                self.store.update_task(task["task_id"], status="awaiting_validation", substate=f"{prefix}_ready")
             elif task["spec"]["access"] != "read-only":
                 # The interrupted call could have changed files. Do not rerun blindly.
                 self.store.update_task(task["task_id"], status="blocked", status_reason=(
@@ -187,13 +193,28 @@ class Engine:
                 else:
                     self.store.update_task(task["task_id"], status="ready",
                                            exec_attempts=max(0, task["exec_attempts"] - 1))
-            elif task["status"] == "awaiting_validation" and task["substate"] == "review_running":
-                self.store.update_task(task["task_id"], substate="review_ready")
+            elif task["status"] == "awaiting_validation" and task["substate"].endswith("review_running"):
+                self.store.update_task(task["task_id"], substate=task["substate"].replace("_running", "_ready"))
+        if approve_plan:
+            # A person has read a plan the reviewers did not pass and decided to run it as proposed.
+            for task in self.store.tasks(run_id):
+                if task["status"] == "blocked" and task["substate"] == "plan_held":
+                    specs, budgets, why = self._split(task, task["result"], plan_paid=True)
+                    if why:
+                        raise EngineError(f"the held plan of {task['task_id']} cannot be run: {why}")
+                    self.store.event(run_id, "plan_approved_by_person", task["task_id"])
+                    self._materialize(task, task["result"], specs, budgets)
         if retry_blocked:
             for task in self.store.tasks(run_id):
                 if task["status"] == "blocked":
-                    self.store.update_task(task["task_id"], status="ready", status_reason="",
-                                           exec_attempts=max(0, task["exec_attempts"] - 1))
+                    substate, attempts = task["substate"], max(0, task["exec_attempts"] - 1)
+                    if substate == "plan_held":       # the lead plans again, with the reviewers' findings
+                        substate = "synthesize" if self.store.children(task["task_id"]) else ""
+                        # Its last call finished normally. Keep the count, so the new plan is a new
+                        # round and the verdicts on the old plan are not taken for verdicts on it.
+                        attempts = task["exec_attempts"]
+                    self.store.update_task(task["task_id"], status="ready", status_reason="", substate=substate,
+                                           exec_attempts=attempts)
                     self.store.event(run_id, "blocked_retry_approved", task["task_id"])
         if retry_failed:
             self._requeue_failed(run_id)
@@ -234,7 +255,7 @@ class Engine:
     def _startable(self, run_id: str) -> list[dict[str, Any]]:
         return [task for task in self.store.tasks(run_id)
                 if task["status"] == "ready"
-                or (task["status"] == "awaiting_validation" and task["substate"] == "review_ready")]
+                or (task["status"] == "awaiting_validation" and task["substate"].endswith("review_ready"))]
 
     def _advance(self, run_id: str) -> None:
         """State changes that need no model call; repeated until nothing moves."""
@@ -269,8 +290,14 @@ class Engine:
             return policy == "always"
         return task["depth"] == 0 or task["task_type"] in self.config["review"]["task_types"]
 
-    def _delegation(self, task: dict[str, Any], pending_call: int) -> tuple[bool, str]:
-        """May this task hand out subtasks? `pending_call` is 1 while its own call is not yet counted."""
+    def _plan_cost(self, task: dict[str, Any]) -> int:
+        """Calls a review of this task's split takes: 0 when splits are not reviewed here."""
+        mode = self.config["routing"]["review"].get("plan", "none")
+        return self.review_cost if mode == "all" or (mode == "root" and task["depth"] == 0) else 0
+
+    def _delegation(self, task: dict[str, Any], pending_call: int, plan_paid: bool = False) -> tuple[bool, str]:
+        """May this task hand out subtasks? `pending_call` is 1 while its own call is not yet counted;
+        `plan_paid` is true once the review of its split has been spent."""
         if task["spec"]["delegate"] == "never":
             return False, "this task is marked not to be split"
         if task["delegation_rounds"] >= int(self.limits["max_delegation_rounds"]):
@@ -278,6 +305,7 @@ class Engine:
         if task["depth"] >= int(self.limits["max_depth"]):
             return False, f"depth limit {self.limits['max_depth']} reached"
         reserve = 1 + (self.review_cost if self._needs_review(task) else 0)   # its own synthesis and review
+        reserve += 0 if plan_paid else self._plan_cost(task)                   # and the review of the split
         if self.store.available(task["task_id"]) - pending_call - reserve < 1:
             return False, "not enough call budget left"
         return True, ""
@@ -285,7 +313,7 @@ class Engine:
     def _subtask_budget(self, task: dict[str, Any], pending_call: int) -> tuple[int, list[str], int]:
         """Calls this task could hand to subtasks, the task types that are reviewed, and how many
         calls one review takes."""
-        reserve = 1 + (self.review_cost if self._needs_review(task) else 0)
+        reserve = 1 + (self.review_cost if self._needs_review(task) else 0) + self._plan_cost(task)
         spare = self.store.available(task["task_id"]) - pending_call - reserve
         return max(spare, 0), list(self.config["review"]["task_types"]), self.review_cost
 
@@ -369,43 +397,62 @@ class Engine:
         return attempt_id, role, call
 
     # ----------------------------------------------------------------- review
+    @staticmethod
+    def _phase(task: dict[str, Any]) -> str:
+        return "plan" if task["substate"].startswith("plan_review") else "result"
+
     def _review_state(self, task: dict[str, Any]) -> tuple[list[dict[str, Any]], set[str],
                                                            list[dict[str, Any]], dict[str, str]]:
-        """For the result now under review: reviewers still to start, channels with a review in
-        flight, the whole panel, and configured reviewers that cannot be used."""
+        """For what is now under review (a result or a plan): reviewers still to start, channels
+        with a review in flight, the whole panel, and configured reviewers that cannot be used."""
+        kind, role, _ = _PHASES[self._phase(task)]
         round_no = task["exec_attempts"]
         routes, missing = self.router.review_panel(self._executor_channel(task))
         running = {a["channel"] for a in self.store.attempts(task_id=task["task_id"], status="running")
-                   if a["role"] == "reviewer" and (a["route"] or {}).get("round") == round_no}
+                   if a["role"] == role and (a["route"] or {}).get("round") == round_no}
         answered = {c["detail"].get("channel") for c in self.store.checks(task["task_id"])
-                    if c["kind"] == "review" and c["detail"].get("round") == round_no}
+                    if c["kind"] == kind and c["detail"].get("round") == round_no}
         todo = [route for route in routes if route["channel"] not in running | answered]
         return todo, running, routes, missing
 
     def _start_review(self, task: dict[str, Any]) -> tuple[str, str, Callable[[], Result]] | None:
-        """Begin the next review of a finished result. With a panel, each reviewer gets the same
-        material and none of them sees another's verdict."""
+        """Begin the next review. With a panel, each reviewer gets the same material and none of
+        them sees another's verdict."""
+        phase = self._phase(task)
+        kind, role, prefix = _PHASES[phase]
         try:
             todo, _, _, _ = self._review_state(task)
         except RoutingError as error:
-            self._finalize(task, "unavailable", f"no reviewer channel: {error}")
+            self._no_review(task, f"no reviewer channel: {error}")
             return None
         if len(todo) <= 1:
-            self.store.update_task(task["task_id"], substate="review_running")
+            self.store.update_task(task["task_id"], substate=f"{prefix}_running")
         if not todo:
             self._conclude_review(task)
             return None
         route = {**todo[0], "round": task["exec_attempts"]}
         if self.store.available(task["task_id"]) < 1:
-            self.store.add_check(task["run_id"], task["task_id"], "review", "operational_error", {
+            self.store.add_check(task["run_id"], task["task_id"], kind, "operational_error", {
                 "channel": route["channel"], "independent": route["independent"], "round": route["round"],
                 "reason": "no call budget left for this review"})
             self._conclude_review(task)
             return None
-        prompt = review_prompt(task, max_depth=int(self.limits["max_depth"]), result=task["result"] or {},
-                               checks=[c for c in self._round_checks(task) if c["kind"] != "review"],
-                               executor=self._executor_channel(task))
-        return self._launch(task, "reviewer", route, prompt, REVIEW_SCHEMA, "read-only")
+        max_depth, executor = int(self.limits["max_depth"]), self._executor_channel(task)
+        if phase == "plan":
+            prompt = plan_review_prompt(task, max_depth=max_depth, plan=task["result"],
+                                        parts=self._plan_parts(task, task["result"]), executor=executor)
+        else:
+            prompt = review_prompt(task, max_depth=max_depth, result=task["result"] or {},
+                                   checks=[c for c in self._round_checks(task) if c["kind"] not in _REVIEW_KINDS],
+                                   executor=executor)
+        return self._launch(task, role, route, prompt, REVIEW_SCHEMA, "read-only")
+
+    def _no_review(self, task: dict[str, Any], why: str) -> None:
+        """No reviewer could be reached at all."""
+        if self._phase(task) == "plan":
+            self._hold_plan(task, why, [])
+        else:
+            self._finalize(task, "unavailable", why)
 
     def _register(self, attempt_id: str, process: subprocess.Popen) -> None:
         with self._procs_lock:
@@ -420,7 +467,7 @@ class Engine:
 
     def _executor_channel(self, task: dict[str, Any]) -> str:
         done = [a for a in self.store.attempts(task_id=task["task_id"])
-                if a["role"] != "reviewer" and a["status"] == "succeeded"]
+                if a["role"] not in _REVIEW_ROLES and a["status"] == "succeeded"]
         return done[-1]["channel"] if done else ""
 
     # ----------------------------------------------------------------- finish
@@ -434,7 +481,7 @@ class Engine:
             self.store.update_attempt(attempt_id, status="cancelled", **record)
             self._set_cancelled(task, stop)
             return
-        schema = REVIEW_SCHEMA if role == "reviewer" else self.work_schema
+        schema = REVIEW_SCHEMA if role in _REVIEW_ROLES else self.work_schema
         problems = [] if not result.ok else check_schema(result.data, schema)
         if not result.ok:
             status = result.kind if result.kind in ("timeout", "missing", "parse") else "failed"
@@ -449,8 +496,8 @@ class Engine:
             self.store.event(task["run_id"], "model_fallback", task_id, attempt_id,
                              answered_by=result.actual.get("model"),
                              other_models=result.actual.get("other_models"))
-        if role == "reviewer":
-            self._finish_review(task, attempt_id, status, result, record["error"])
+        if role in _REVIEW_ROLES:
+            self._finish_review(task, attempt_id, role, status, result, record["error"])
         elif status != "succeeded":
             feedback = ([{"issue": "Your reply did not match the required JSON: " + record["error"]}]
                         if status in ("invalid_output", "parse") else [])
@@ -492,9 +539,9 @@ class Engine:
         allowed = int(self.limits["max_attempts"]) + task["rework_rounds"] + task["delegation_rounds"]
         # Nor should a reply the program refused on a rule (a split it cannot grant, a direct
         # answer to a must-split task). Two such refusals are tolerated; the call budget still binds.
-        refusals = sum(1 for e in self.store.events(task["run_id"]) if e["task_id"] == task["task_id"]
-                       and e["kind"] in ("delegation_rejected", "direct_answer_refused"))
-        allowed += min(refusals, 2)
+        events = [e["kind"] for e in self.store.events(task["run_id"]) if e["task_id"] == task["task_id"]]
+        refusals = sum(kind in ("delegation_rejected", "direct_answer_refused") for kind in events)
+        allowed += min(refusals, 2) + events.count("plan_rework")    # planning again is not a failed call
         if task["exec_attempts"] < allowed and self.store.available(task["task_id"]) >= 1:
             self.store.update_task(task["task_id"], status="ready", feedback=task["feedback"] + feedback)
             self.store.event(task["run_id"], "retry", task["task_id"], reason=reason)
@@ -537,41 +584,72 @@ class Engine:
                 needs.difference_update(free)
         return ""
 
-    def _delegate(self, task: dict[str, Any], data: dict[str, Any]) -> None:
+    def _split(self, task: dict[str, Any], data: dict[str, Any],
+               plan_paid: bool) -> tuple[list[dict[str, Any]], list[int], str]:
+        """Subtask specs and call budgets for a proposed split, or the reason it cannot be used."""
         subtasks = data["subtasks"]
-        allowed, why = self._delegation(task, pending_call=0)
+        allowed, why = self._delegation(task, pending_call=0, plan_paid=plan_paid)
         if allowed:
             why = self._plan_problem(task, subtasks)
-            allowed = not why
-        specs: list[dict[str, Any]] = []
-        budgets: list[int] = []
-        if allowed:
-            parent = task["spec"]
-            for sub in subtasks:
-                specs.append(normalize_spec({
-                    "goal": sub["goal"], "task_type": sub["task_type"], "acceptance": sub["acceptance"],
-                    "difficulty": sub["difficulty"], "label": sub["id"].strip(),
-                    "access": parent["access"], "workdir": parent["workdir"], "review": "auto",
-                    "memory": {"project": parent["memory"]["project"], "queries": sub["memory_queries"],
-                               "index_path": parent["memory"]["index_path"]},   # one shared project memory
-                    "evidence": {"queries": sub["evidence_queries"]}}))
-            reserve = 1 + (self.review_cost if self._needs_review(task) else 0)
-            pool = self.store.available(task["task_id"]) - reserve
-            base, extra = divmod(pool, len(specs))
-            budgets = [base + (1 if i < extra else 0) for i in range(len(specs))]
-            child = {"depth": task["depth"] + 1}
-            need = [1 + (self.review_cost if self._needs_review(
-                {**child, "spec": s, "task_type": s["task_type"]}) else 0) for s in specs]
-            if any(have < want for have, want in zip(budgets, need)):
-                allowed, why = False, (f"call budget too small for {len(specs)} subtasks "
-                                       f"({pool} calls to share, {sum(need)} needed)")
-        if not allowed:
+        if why:
+            return [], [], why
+        parent = task["spec"]
+        specs = [normalize_spec({
+            "goal": sub["goal"], "task_type": sub["task_type"], "acceptance": sub["acceptance"],
+            "difficulty": sub["difficulty"], "label": sub["id"].strip(),
+            "access": parent["access"], "workdir": parent["workdir"], "review": "auto",
+            "memory": {"project": parent["memory"]["project"], "queries": sub["memory_queries"],
+                       "index_path": parent["memory"]["index_path"]},   # one shared project memory
+            "evidence": {"queries": sub["evidence_queries"]}}) for sub in subtasks]
+        reserve = 1 + (self.review_cost if self._needs_review(task) else 0)
+        reserve += 0 if plan_paid else self._plan_cost(task)
+        pool = self.store.available(task["task_id"]) - reserve
+        base, extra = divmod(pool, len(specs))
+        budgets = [base + (1 if i < extra else 0) for i in range(len(specs))]
+        child = {"depth": task["depth"] + 1}
+        need = [1 + (self.review_cost if self._needs_review(
+            {**child, "spec": s, "task_type": s["task_type"]}) else 0) for s in specs]
+        if any(have < want for have, want in zip(budgets, need)):
+            return [], [], (f"call budget too small for {len(specs)} subtasks "
+                            f"({pool} calls to share, {sum(need)} needed)")
+        return specs, budgets, ""
+
+    def _delegate(self, task: dict[str, Any], data: dict[str, Any]) -> None:
+        """A lead proposed a split. The program checks it; where plans are reviewed, the reviewers
+        see it next, and subtasks are created only after they pass it."""
+        specs, budgets, why = self._split(task, data, plan_paid=False)
+        if why:
             self.store.event(task["run_id"], "delegation_rejected", task["task_id"], reason=why,
-                             requested=len(subtasks))
+                             requested=len(data["subtasks"]))
             self._retry_or_fail(task, f"delegation rejected: {why}", [
                 {"issue": f"Your delegation was rejected: {why}. Complete the task yourself and list what "
                           f"you cannot do under unresolved."}])
             return
+        if self._plan_cost(task):
+            self.store.update_task(task["task_id"], result=data, status="awaiting_validation",
+                                   substate="plan_review_ready", status_reason=data["summary"])
+            self.store.event(task["run_id"], "plan_proposed", task["task_id"], parts=len(specs))
+            return
+        self._materialize(task, data, specs, budgets)
+
+    def _plan_parts(self, task: dict[str, Any], data: dict[str, Any]) -> list[dict[str, Any]]:
+        """The proposed parts as a reviewer sees them, with the routing each would get."""
+        specs, budgets, _ = self._split(task, data, plan_paid=True)
+        budgets = budgets or [None] * len(data["subtasks"])
+        parts = []
+        for sub, budget in zip(data["subtasks"], budgets):
+            route = self._preview_route({"task_type": sub["task_type"], "difficulty": sub["difficulty"]})
+            parts.append({"id": sub["id"], "goal": sub["goal"], "task_type": sub["task_type"],
+                          "difficulty": sub["difficulty"], "depends_on": sub["depends_on"],
+                          "acceptance": sub["acceptance"], "evidence_queries": sub["evidence_queries"],
+                          "memory_queries": sub["memory_queries"], "would_run_on": route.get("channel"),
+                          "effort": route.get("effort"), "calls": budget})
+        return parts
+
+    def _materialize(self, task: dict[str, Any], data: dict[str, Any], specs: list[dict[str, Any]],
+                     budgets: list[int]) -> None:
+        """Create the subtasks of a split that may run."""
+        subtasks = data["subtasks"]
         ids = {c["spec"]["label"]: c["task_id"] for c in self.store.children(task["task_id"])}
         todo = list(zip(subtasks, specs, budgets))
         plan = []
@@ -589,7 +667,7 @@ class Engine:
                                  "difficulty": spec["difficulty"], "depends_on": needs, "calls": budget, **route})
                     todo.remove(item)
                     break
-        self.store.update_task(task["task_id"], status="waiting_children",
+        self.store.update_task(task["task_id"], status="waiting_children", substate="",
                                delegation_rounds=task["delegation_rounds"] + 1, status_reason=data["summary"])
         self.store.event(task["run_id"], "delegated", task["task_id"], round=task["delegation_rounds"] + 1,
                          why=data["summary"], plan=plan)
@@ -607,7 +685,7 @@ class Engine:
                 for c in self.store.checks(task["task_id"]) if c["detail"].get("round") == task["exec_attempts"]]
 
     def _evidence_status(self, task: dict[str, Any]) -> str:
-        statuses = [c["status"] for c in self._round_checks(task) if c["kind"] != "review"]
+        statuses = [c["status"] for c in self._round_checks(task) if c["kind"] not in _REVIEW_KINDS]
         return max(statuses, key=_SEVERITY.__getitem__) if statuses else "none"
 
     def _verify(self, task: dict[str, Any]) -> None:
@@ -666,65 +744,108 @@ class Engine:
         else:
             self._fail(task, f"{reason}; no rework left", acceptance="rejected")
 
-    def _finish_review(self, task: dict[str, Any], attempt_id: str, status: str, result: Result,
+    def _finish_review(self, task: dict[str, Any], attempt_id: str, role: str, status: str, result: Result,
                        error: str) -> None:
+        kind = "plan_review" if role == "plan_reviewer" else "review"
         attempt = next(a for a in self.store.attempts(task_id=task["task_id"]) if a["attempt_id"] == attempt_id)
         detail = {"channel": attempt["channel"], "independent": (attempt["route"] or {}).get("independent", True),
                   "round": task["exec_attempts"]}
         if status != "succeeded":
-            self.store.add_check(task["run_id"], task["task_id"], "review", "operational_error",
+            self.store.add_check(task["run_id"], task["task_id"], kind, "operational_error",
                                  {**detail, "reason": f"the review call did not complete: {error}"})
         else:
             verdict = result.data
-            self.store.add_check(task["run_id"], task["task_id"], "review", verdict["verdict"],
+            self.store.add_check(task["run_id"], task["task_id"], kind, verdict["verdict"],
                                  {**detail, "summary": verdict["summary"], "findings": verdict["findings"]})
         self._conclude_review(task)
 
     def _conclude_review(self, task: dict[str, Any]) -> None:
         """Once every reviewer has answered or dropped out, combine the verdicts.
 
-        One request for revision sends the work back with every reviewer's findings. One escalation
-        hands it to a person. It counts as accepted only when enough reviewers accept; agreement
+        One request for revision sends the work (or the plan) back with every reviewer's findings.
+        One escalation hands it to a person. It passes only when enough reviewers accept; agreement
         among the models is a check, not proof that the result is right."""
         task = self.store.task(task["task_id"])
+        phase = self._phase(task)
+        kind = _PHASES[phase][0]
         try:
             todo, running, routes, missing = self._review_state(task)
         except RoutingError as error:
-            self._finalize(task, "unavailable", f"no reviewer channel: {error}")
+            self._no_review(task, f"no reviewer channel: {error}")
             return
         if todo or running:
             return
         rule = self.config["routing"]["review"]
         panel = rule.get("panel", "single") == "all"
-        reviews = [c for c in self._round_checks(task) if c["kind"] == "review"]
+        reviews = [c for c in self._round_checks(task) if c["kind"] == kind]
         by = {status: [c for c in reviews if c["status"] == status]
               for status in ("accept", "revise", "escalate", "operational_error")}
         names = lambda group: ", ".join(c["channel"] + ("" if c.get("independent", True) else " [did the work]")
                                         for c in group)
         total = len(routes) + len(missing)
-        self.store.event(task["run_id"], "review_concluded", task["task_id"],
+        self.store.event(task["run_id"], f"{kind}_concluded", task["task_id"],
                          verdicts={c["channel"]: c["status"] for c in reviews}, unusable=missing)
-        if by["revise"]:
-            findings = [{"issue": (f"[{c['channel']}] " if panel else "") + f["issue"]}
-                        for c in by["revise"] for f in (c.get("findings") or [{"issue": c.get("summary", "")}])]
-            findings += [{"issue": f"[{c['channel']}, escalated] {c.get('summary', '')}"} for c in by["escalate"]]
-            who = f"{len(by['revise'])} of {total} reviewers ({names(by['revise'])})" if panel else "the reviewer"
-            self._rework_or_fail(task, findings, f"{who} asked for a revision")
-            return
+        findings = [{"issue": (f"[{c['channel']}] " if panel else "") + f["issue"]}
+                    for c in by["revise"] for f in (c.get("findings") or [{"issue": c.get("summary", "")}])]
+        findings += [{"issue": f"[{c['channel']}, escalated] {c.get('summary', '')}"} for c in by["escalate"]]
         problems = [f"{c['channel']}: {c.get('reason', 'failed')}" for c in by["operational_error"]]
         problems += [f"{name}: not usable ({why})" for name, why in missing.items()]
-        if by["escalate"]:
-            note = "; ".join(f"{c['channel']} escalated: {c.get('summary', '')}" for c in by["escalate"])
-            self._finalize(task, "escalate", note if panel else by["escalate"][0].get("summary", ""))
-            return
         quorum = int(rule.get("quorum", 0)) or (total if panel else 1)
         enough = len(by["accept"]) >= quorum and (not panel or any(c.get("independent") for c in by["accept"]))
-        if not panel:
-            note = by["accept"][0].get("summary", "") if enough else "; ".join(problems)
+        count = f"{len(by['accept'])} of {total} reviewers accepted" + (
+            f" ({names(by['accept'])})" if by["accept"] else "") + ("; " + "; ".join(problems) if problems else "")
+        escalated = "; ".join(f"{c['channel']} escalated: {c.get('summary', '')}" for c in by["escalate"])
+        if phase == "plan":
+            if by["revise"]:
+                self._replan_or_hold(task, findings, f"{len(by['revise'])} of {total} reviewers "
+                                                     f"({names(by['revise'])}) asked for a different split")
+            elif by["escalate"]:
+                self._hold_plan(task, escalated, findings)
+            elif enough:
+                self._accept_plan(task, count)
+            else:
+                self._hold_plan(task, count, findings)
+            return
+        if by["revise"]:
+            who = f"{len(by['revise'])} of {total} reviewers ({names(by['revise'])})" if panel else "the reviewer"
+            self._rework_or_fail(task, findings, f"{who} asked for a revision")
+        elif by["escalate"]:
+            self._finalize(task, "escalate", escalated if panel else by["escalate"][0].get("summary", ""))
+        elif not panel:
+            self._finalize(task, "accept" if enough else "unavailable",
+                           by["accept"][0].get("summary", "") if enough else "; ".join(problems))
         else:
-            note = f"{len(by['accept'])} of {total} reviewers accepted" + (
-                f" ({names(by['accept'])})" if by["accept"] else "") + ("; " + "; ".join(problems) if problems else "")
-        self._finalize(task, "accept" if enough else "unavailable", note)
+            self._finalize(task, "accept" if enough else "unavailable", count)
+
+    # ------------------------------------------------------------------- plan
+    def _accept_plan(self, task: dict[str, Any], note: str) -> None:
+        specs, budgets, why = self._split(task, task["result"], plan_paid=True)
+        if why:      # cannot normally happen: the same check passed before the review
+            self._hold_plan(task, f"the reviewed plan no longer fits: {why}", [])
+            return
+        self.store.event(task["run_id"], "plan_accepted", task["task_id"], note=note)
+        self._materialize(task, task["result"], specs, budgets)
+
+    def _replan_or_hold(self, task: dict[str, Any], findings: list[dict[str, Any]], reason: str) -> None:
+        """Send a split back to the lead with the reviewers' findings, a limited number of times."""
+        done = sum(1 for e in self.store.events(task["run_id"])
+                   if e["task_id"] == task["task_id"] and e["kind"] == "plan_rework")
+        if done < int(self.limits["max_plan_rework"]) and self.store.available(task["task_id"]) >= 1:
+            substate = "synthesize" if self.store.children(task["task_id"]) else ""
+            self.store.update_task(task["task_id"], status="ready", substate=substate,
+                                   feedback=task["feedback"] + findings)
+            self.store.event(task["run_id"], "plan_rework", task["task_id"], reason=reason, findings=len(findings))
+        else:
+            self._hold_plan(task, f"{reason}, and the lead has already replanned", findings)
+
+    def _hold_plan(self, task: dict[str, Any], why: str, findings: list[dict[str, Any]]) -> None:
+        """The reviewers did not pass the split. Nothing below it runs until a person decides."""
+        self.store.update_task(task["task_id"], status="blocked", substate="plan_held",
+                               feedback=task["feedback"] + findings, status_reason=(
+            f"plan: {why}. No subtask has run. Read the plan and the findings (ro status, tools/show_plan.py), "
+            f"then `ro resume <run> --approve-plan` to run it as proposed, or `--retry-blocked` to have the "
+            f"lead plan again."))
+        self.store.event(task["run_id"], "plan_held", task["task_id"], reason=why)
 
     def _finalize(self, task: dict[str, Any], verdict: str | None, note: str) -> None:
         """Execution is over. Record separately how far the result was accepted."""
