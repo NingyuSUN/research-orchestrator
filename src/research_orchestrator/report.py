@@ -61,7 +61,9 @@ def tree(summary: dict[str, Any]) -> str:
             seconds = f"{attempt['seconds']:.0f}s" if attempt["seconds"] is not None else "-"
             lines.append(f"{pad}    {attempt['role']}: {attempt['channel']} / {attempt['model_requested']} / "
                          f"{attempt['effort_requested']} -> {attempt['status']} ({seconds})"
-                         + ("" if attempt["independent"] is not False else "  [same channel as the work]"))
+                         + ("" if attempt["independent"] is not False else "  [same channel as the work]")
+                         + (f"  [answered by {attempt['actual'].get('model')}, not the model asked for]"
+                            if (attempt["actual"] or {}).get("model_mismatch") else ""))
         if task["checks"]:
             counts: dict[str, int] = {}
             for check in task["checks"]:

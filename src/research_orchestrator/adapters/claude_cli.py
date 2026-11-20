@@ -51,7 +51,12 @@ class ClaudeCliAdapter(CliAdapter):
         result = parse_result(stdout) or {}
         text = result.get("result") if isinstance(result.get("result"), str) else ""
         models = sorted((result.get("modelUsage") or {}).keys())
+        asked = request.model if request.model and request.model != "cli-default" else ""
+        # Claude Code can answer with another model than the one asked for: a request flagged by a
+        # content classifier is re-run on a fallback model. The result names the models that ran.
+        strangers = [name for name in models if asked and asked.lower() not in name.lower()]
         actual = {"model": ", ".join(models) or request.model, "model_reported": bool(models),
+                  "model_mismatch": bool(strangers), "other_models": strangers,
                   "effort_param": request.effort_param, "session_id": result.get("session_id"),
                   "tools": WRITE_TOOLS if request.access == "workspace-write" else READ_ONLY_TOOLS}
         cost = result.get("total_cost_usd")

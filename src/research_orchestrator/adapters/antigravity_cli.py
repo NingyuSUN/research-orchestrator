@@ -67,9 +67,20 @@ class AntigravityCliAdapter(CliAdapter):
                 "--effort", request.effort_param,
                 "--mode", "accept-edits" if write else "plan", "--sandbox",
                 "--print-timeout", f"{max(request.timeout_s - 15, 30)}s"]
-        if request.model and request.model != "cli-default":
-            argv += ["--model", request.model]
+        model = self.model_id(request)
+        if model:
+            argv += ["--model", model]
         return argv + list(self.settings.get("extra_args") or [])
+
+    def model_id(self, request: Request) -> str:
+        """agy publishes one model id per effort level ("gemini-4-carbon-high"). With
+        model_effort_suffix the configured base name gets the level appended, so the id and
+        --effort always agree; an id that does not exist makes agy fail loudly."""
+        if not request.model or request.model == "cli-default":
+            return ""
+        if self.settings.get("model_effort_suffix"):
+            return f"{request.model}-{request.effort_param}"
+        return request.model
 
     def run(self, request: Request) -> Result:
         out_dir = Path(request.out_dir)
@@ -83,7 +94,8 @@ class AntigravityCliAdapter(CliAdapter):
         code, stdout, stderr, seconds, kind = self.execute(argv, request, send_prompt=False)
         reply = parse_result(stdout) or {}
         text = reply.get("response") if isinstance(reply.get("response"), str) else ""
-        actual = {"model": request.model, "model_reported": False,      # agy does not say which model ran
+        actual = {"model": self.model_id(request) or request.model,
+                  "model_reported": False,      # agy does not say which model ran
                   "effort_param": request.effort_param, "session_id": reply.get("conversation_id"),
                   "mode": "accept-edits" if request.access == "workspace-write" else "plan",
                   "via_wsl": bool(self.settings.get("wsl")), "turns": reply.get("num_turns")}

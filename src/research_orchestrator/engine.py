@@ -411,6 +411,10 @@ class Engine:
         self.store.update_attempt(attempt_id, status=status, **record)
         self.store.event(task["run_id"], "attempt_finished", task_id, attempt_id, status=status,
                          error=record["error"], seconds=record["duration_s"])
+        if (result.actual or {}).get("model_mismatch"):
+            self.store.event(task["run_id"], "model_fallback", task_id, attempt_id,
+                             answered_by=result.actual.get("model"),
+                             other_models=result.actual.get("other_models"))
         if role == "reviewer":
             self._finish_review(task, status, result, record["error"])
         elif status != "succeeded":

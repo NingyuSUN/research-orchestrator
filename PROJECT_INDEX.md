@@ -1,10 +1,23 @@
 # research-orchestrator 项目索引
 
-## 当前状态（2026-11-19 15:15 JST 核验）
+## 当前状态（2026-11-20 10:30 JST 核验）
 
 - **目标：** 把 2026-11-19 面试用的两张图（递归委派＋证据检查；共享项目记忆）做成有程序约束的命令行编排器。方案来源：`C:/Users/n.sun/Documents/ChatGPT/githubrepo/interview-prep-2026-11-19/MULTI_MODEL_ENGINEERING_PLAN_ZH.md` v1.3；任务分配部分参考 https://tuva.ai/rao 展示的做法。
-- **阶段：** P0、P1 完成；P2 部分完成；任务分配第二版完成并有一次真实运行；P3（对照评测）未开始。
+- **阶段：** P0、P1 完成；P2 部分完成；任务分配第二版完成并有一次真实运行；模型与 effort 已按公开证据选定；P3（在自己任务上的对照评测）未开始。
 - **位置：** `G:/projects/research-orchestrator`，本地 Git，分支 main，无 remote，未 push。
+
+## 2026-11-20 第四轮：按准确率选模型和 effort（10:30 JST 核验）
+
+用户要求：三个渠道用什么模型，去抓评测报告和厂商说明文稿来定，不省 token，要准确率。
+
+- **结论与依据：** [reference/model-selection/RECOMMENDATION.md](reference/model-selection/RECOMMENDATION.md)。lead、代码、写作、复核用 `claude-fable-5-2`；文献用 `gemini-4-carbon`；分析和图用 `gpt-6.2-astra`；全部从 high 起步。已写入 `configs/recommended.toml`，本机 `configs/local.toml` 通过 `include` 引用它。
+- **资料：** 四路调研共下载约 340 份原文到 `reference/model-selection/<来源>/raw/`（不入库），回执 `receipts.tsv`、逐条记录 `findings.tsv`（共 4,548 条）、未取到清单 `not_obtained.tsv` 入库。PDF 用 `reference/tools/paper_text.py` 转换，没有逐页读。
+- **复核：** Google 564/564、Anthropic 656/656、OpenAI 2,208/2,234 条引文在所标行找到；推荐文档引用的独立评测数字逐个回原文件确认。
+- **实测：** `tools/domain_probe.py` 用四个普通遗传学问题问六个候选模型，全部作答、无拒答、Claude 没有被换成 Opus 5。新配置下两次真实运行被接受：`r20261120T011540-783b`（Carbon high 执行 310 秒，Fable high 复核）、`r20261120T012113-472f`（Fable high 执行，GPT-6.2 Astra high 复核）。
+- **环境：** WSL 的 codex 由用户运行官方安装脚本升级到 0.170.0（GPT-6.2 需要 0.166.0 以上），0.160.0 保留；自动更新标记因指定版本安装而去掉。新版每次调用打印 `failed to clean up stale arg0 temp dirs` 警告，未处理，不影响运行。
+- **代码变化：** 配置支持 `include`；`effort_map` 改为整体替换（原先是合并，会给 Carbon 发出不存在的 xhigh 档）；claude 适配器记录实际回答的模型并标出与请求不一致的情况；gemini 适配器可按档位拼模型 id；策略最高档提到 max。69 项单元测试通过。
+- **NOT VERIFIED：** 没有评测直接测科学文献的准确引用；模型选择基于公开评测的平均表现，不是本项目任务上的实测；codex 和 agy 不回报实际模型；真实项目目录下是否触发生物学分类器未知（只测了四个问题）。这份推荐由 Fable 5.2 整理，而结论里 Fable 5.2 占了多个角色，反面证据已列在推荐文档里。
+- **取代：** 下文“路由表里 analysis／figure／writing 三条是默认值，没有依据”一句仍适用于内置默认表，但实际使用的是 `recommended.toml`。
 
 ## 2026-11-19 第三轮：Gemini 改走 Antigravity（15:25 JST 核验）
 

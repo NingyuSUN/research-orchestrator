@@ -35,7 +35,7 @@ class Routing(unittest.TestCase):
     def test_effort_rises_one_step_per_rework_and_stops_at_the_maximum(self) -> None:
         router = Router(self.config, {"codex": "", "claude": ""})
         self.assertEqual([router.route_task("general", n)["effort"] for n in range(4)],
-                         ["medium", "high", "xhigh", "xhigh"])
+                         ["medium", "high", "xhigh", "xhigh"])     # these channels map nothing above xhigh
 
     def test_no_usable_channel_is_an_error_not_a_silent_fallback(self) -> None:
         with self.assertRaises(RoutingError):
@@ -64,6 +64,38 @@ class Config(unittest.TestCase):
         with self.assertRaises(ConfigError):
             load_config(None, {"channels": {"claude": {"command": ["claude", "--effort", "low"]}}})
         load_config(None, {"channels": {"claude": {"effort_map": {"medium": "think"}}}})   # a channel's own word
+
+    def test_a_config_file_can_build_on_another(self) -> None:
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "base.toml").write_text(
+                '[limits]\nmax_calls = 30\nmax_depth = 1\n[channels.claude]\nmodel = "claude-fable-5-2"\n',
+                encoding="utf-8")
+            Path(folder, "site.toml").write_text(
+                'include = ["base.toml"]\n[limits]\nmax_depth = 3\n[channels.claude]\ncommand = ["claude.exe"]\n',
+                encoding="utf-8")
+            config = load_config(Path(folder, "site.toml"), {"state_dir": "C:/tmp/ro-state"})
+        self.assertEqual((config["limits"]["max_calls"], config["limits"]["max_depth"]), (30, 3))
+        self.assertEqual((config["channels"]["claude"]["model"], config["channels"]["claude"]["command"]),
+                         ("claude-fable-5-2", ["claude.exe"]))
+
+    def test_the_recommended_settings_load_and_keep_the_floor(self) -> None:
+        from research_orchestrator.config import repo_root
+        config = load_config(repo_root() / "configs" / "recommended.toml", {"state_dir": "C:/tmp/ro-state"})
+        router = Router(config, {"codex": "", "claude": "", "gemini": ""})
+        routes = {t: router.route_task(t) for t in router.task_types()}
+        self.assertEqual({t: r["channel"] for t, r in routes.items()},
+                         {"manage": "claude", "literature": "gemini", "analysis": "codex", "code": "claude",
+                          "figure": "codex", "writing": "claude", "general": "claude"})
+        self.assertEqual({r["effort"] for r in routes.values()}, {"high"})
+        # hard analysis: one step up is "xhigh", which this channel sends as max
+        self.assertEqual(router.route_task("analysis", hard=True)["effort_param"], "max")
+        # Carbon has nothing above high; Claude is capped at xhigh
+        self.assertEqual(router.route_task("literature", escalation=3)["effort_param"], "high")
+        self.assertEqual(router.route_task("manage", escalation=3)["effort_param"], "xhigh")
+        self.assertEqual(router.route_review("claude")["channel"], "codex")
+        self.assertEqual(router.route_review("codex")["channel"], "claude")
 
     def test_drive_paths_are_recognised(self) -> None:
         for path in ("D:\\My Drive\\resume", "d:/x", "/mnt/d/My Drive", "/d/My Drive"):
@@ -123,6 +155,21 @@ class AdapterCommands(unittest.TestCase):
         self.assertEqual((info["thread_id"], info["usage"]["input_tokens"], info["last_message"]),
                          ("T1", 10, '{"a":1}'))
 
+    def test_an_answer_from_another_claude_model_is_flagged(self) -> None:
+        """A request flagged by a content classifier is re-run on a fallback model."""
+        import json
+        from unittest import mock
+        adapter = ClaudeCliAdapter("claude", {"command": ["claude"]})
+        request = Request(prompt="p", schema=WORK_SCHEMA, model="claude-fable-5-2", effort="high",
+                          effort_param="high", access="read-only", workdir=".", out_dir=".", timeout_s=5)
+        for reported, expected in ((["claude-fable-5-2"], False), (["claude-opus-5"], True),
+                                   (["claude-fable-5-2", "claude-opus-5"], True)):
+            printed = json.dumps({"type": "result", "result": "{}", "structured_output": {"a": 1},
+                                  "modelUsage": {name: {} for name in reported}})
+            with mock.patch.object(ClaudeCliAdapter, "execute", return_value=(0, printed, "", 1.0, "")):
+                actual = adapter.run(request).actual
+            self.assertEqual(actual["model_mismatch"], expected, reported)
+
     def test_claude_result_is_read_from_an_object_or_an_event_list(self) -> None:
         self.assertEqual(parse_result('{"type":"result","result":"x"}')["result"], "x")
         self.assertEqual(parse_result('[{"type":"system"},{"type":"result","result":"y"}]')["result"], "y")
@@ -165,6 +212,14 @@ class Antigravity(unittest.TestCase):
         reply = parse_result(printed)
         self.assertEqual((reply["structured_output"], reply["usage"]["input_tokens"]), ({"a": 1}, 10))
         self.assertIsNone(parse_result("Error: -p took ..."))
+
+    def test_the_effort_level_can_be_part_of_the_model_id(self) -> None:
+        from pathlib import Path
+        from research_orchestrator.adapters.antigravity_cli import AntigravityCliAdapter
+        adapter = AntigravityCliAdapter("gemini", {"command": ["/bin/bash", "-lc"], "model_effort_suffix": True})
+        argv = adapter.argv(self.request(model="gemini-4-carbon"), Path("p.txt"), Path("s.json"))
+        self.assertEqual(argv[argv.index("--model") + 1], "gemini-4-carbon-high")
+        self.assertEqual(argv[argv.index("--effort") + 1], "high")
 
     def test_a_model_id_that_carries_low_effort_is_refused(self) -> None:
         with self.assertRaises(ConfigError):

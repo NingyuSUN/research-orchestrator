@@ -112,7 +112,11 @@ the exact command line and the raw output.
 | `gemini` | `agy -p --output-format json --json-schema` (Antigravity CLI) | plan mode and sandbox unless the task allows writing; the prompt is passed from a file; the model that ran is not reported |
 
 Routing is a rule table in the configuration: task type to an ordered list of channels and a
-starting effort.
+starting effort. The table below is the built-in default. `configs/recommended.toml` replaces it
+with accuracy-first choices (Claude Fable 5.2 to lead, write code and review; Gemini 4 Carbon for
+literature; GPT-6.2 Astra for analysis; everything starting at high effort). The evidence for each
+choice is in [reference/model-selection/RECOMMENDATION.md](reference/model-selection/RECOMMENDATION.md).
+A settings file can build on another with `include = ["recommended.toml"]`.
 
 | Task type | Channels, in order | Starting effort | Where the rule comes from |
 |---|---|---|---|
@@ -137,6 +141,11 @@ the attempt is flagged as reviewed by the same channel.
   The program does not measure task size. Type and difficulty labels on subtasks are also the
   lead's judgement; the program only checks that the type has a rule.
 - Routing does not learn from past results.
+- Model choices rest on public benchmarks and vendor documents read on 2026-11-20, not on
+  measurements of this project's own tasks.
+- Only the `claude` channel reports which model actually answered. A different model than the one
+  asked for (vendors re-route some biology requests) is flagged in the report and logged as a
+  `model_fallback` event; `codex` and `gemini` calls can only record the model that was requested.
 - Claims are checked for an exact, admitted quotation. That settles transcription, not whether
   the quotation supports the claim or the claim is true.
 - Building a Validator record from a free-text claim is not automated; a task names record

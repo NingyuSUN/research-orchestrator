@@ -28,7 +28,9 @@ DEFAULTS: dict[str, Any] = {
         "call_timeout_s": 900,
         "deadline_s": 0,         # 0 = no wall-clock limit for the run
     },
-    "effort": {"minimum": "medium", "maximum": "xhigh"},
+    # Policy levels. Each channel maps them to what it is actually sent (see effort_map); a level a
+    # channel lacks falls to the nearest lower one it has.
+    "effort": {"minimum": "medium", "maximum": "max"},
     "review": {
         # auto: review the root task and the task types listed here
         "task_types": ["manage", "literature", "analysis"],
@@ -55,7 +57,8 @@ DEFAULTS: dict[str, Any] = {
             "command": ["/bin/bash", "-lc"],
             "binary": "agy",
             "wsl": False,
-            "model": "",          # agy model ids carry an effort suffix; one below the minimum is refused
+            "model": "",          # a full agy id, or a base name when model_effort_suffix is true
+            "model_effort_suffix": False,   # true: send "<model>-<effort>", e.g. gemini-4-carbon-high
             "effort_map": {"medium": "medium", "high": "high", "xhigh": "xhigh"},
             "extra_args": [],
         },
@@ -115,7 +118,8 @@ DEFAULTS: dict[str, Any] = {
 
 def _merge(base: dict[str, Any], extra: dict[str, Any]) -> dict[str, Any]:
     for key, value in extra.items():
-        if isinstance(value, dict) and isinstance(base.get(key), dict):
+        # An effort map states everything a channel may be sent, so it replaces the earlier map.
+        if key != "effort_map" and isinstance(value, dict) and isinstance(base.get(key), dict):
             _merge(base[key], value)
         else:
             base[key] = value
@@ -141,13 +145,24 @@ def default_config_path() -> Path | None:
     return local if local.is_file() else None
 
 
+def _read(path: Path, depth: int) -> dict[str, Any]:
+    """One TOML file, with the files named in its `include` list merged in underneath it."""
+    if depth > 5:
+        raise ConfigError(f"include nesting is too deep at {path}")
+    with path.open("rb") as handle:
+        data = tomllib.load(handle)
+    merged: dict[str, Any] = {}
+    for name in data.pop("include", []):
+        _merge(merged, _read(path.resolve().parent / name, depth + 1))
+    return _merge(merged, data)
+
+
 def load_config(path: str | os.PathLike[str] | None = None,
                 overrides: dict[str, Any] | None = None) -> dict[str, Any]:
     """Defaults <- TOML file <- overrides. A relative state_dir is placed under the checkout."""
     config = copy.deepcopy(DEFAULTS)
     if path:
-        with Path(path).open("rb") as handle:
-            _merge(config, tomllib.load(handle))
+        _merge(config, _read(Path(path), depth=0))
     if overrides:
         _merge(config, overrides)
     state = Path(os.environ.get("RO_STATE_DIR") or config["state_dir"])

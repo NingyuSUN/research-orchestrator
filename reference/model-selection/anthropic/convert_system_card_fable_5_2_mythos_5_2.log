@@ -1,0 +1,1 @@
+{"utc": "2026-11-20T00:44:18.226402+00:00", "pdf": "system_card_fable_5_2_mythos_5_2.pdf", "bytes": 23887562, "n_pages": 264, "scanned_pages": [108], "table_rows": 0, "chars_total": 455592, "ocr_number_disagreements": 42, "grobid": null, "tools": {"pymupdf": "2.0", "ocr_primary": "ocrmypdf/tesseract tesseract 5.5.0", "ocr_second": "rapidocr-onnxruntime"}}
