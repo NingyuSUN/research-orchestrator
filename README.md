@@ -1,6 +1,6 @@
 <p align="center">
   <img src="docs/assets/hero-banner.svg" width="100%"
-       alt="research-orchestrator: bounded multi-model orchestration backed by 1,301 controlled evaluations. Pipeline: 1 Split, 2 Execute, 3 Stage-4 Notary, 4 Asymmetric Quorum. P3 benchmark: $0 Stage-4 notary with 0 of 24 false blocks; J = +0.958 for Flash 3.8 behind Stage 4; 62% fewer false blocks under a 2/3 quorum on the budget panel; 185 automated tests.">
+       alt="research-orchestrator, a multi-model orchestrator: a $0 notary plus a light reviewer hit J = +0.958. It enforces hard call budgets in code, checks evidence deterministically and decides via a 2/3 quorum. Pipeline: 1 Split, 2 Execute, 3 Stage-4 Notary, 4 Asymmetric Quorum. P3 benchmark: $0 Stage-4 notary with 0 of 24 false blocks; J = +0.958 for Flash 3.8 behind Stage 4; 62% fewer false blocks under a 2/3 quorum on the budget panel; 185 automated tests.">
 </p>
 
 <p align="center">
