@@ -1,0 +1,5 @@
+# Long write-capable builds: inherits local settings, with a longer limit per call.
+include = ["local.toml"]
+
+[limits]
+call_timeout_s = 7200

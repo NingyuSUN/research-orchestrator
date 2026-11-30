@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="rh-title rh-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+  <title id="rh-title">research-orchestrator: bounded multi-model orchestration</title>
+  <desc id="rh-desc">Banner. Left rail: research-orchestrator, bounded multi-model orchestration, 185 automated tests, Python 3.10 or newer, zero runtime dependencies, Codex, Claude and Gemini channels. Right: the headline Bounded multi-model orchestration backed by 1,301 controlled evaluations; a four-step pipeline, 1 Split, 2 Execute, 3 Stage-4 Notary, 4 Asymmetric Quorum; and four key figures from the P3 benchmark: zero dollars of model spend for the Stage-4 notary with 0 of 24 false blocks; Youden's J of plus 0.958 for Flash 3.8 behind Stage 4; 62 percent fewer false blocks under a two-of-three quorum on the budget panel; 185 automated tests.</desc>
+  <defs>
+    <clipPath id="rh-clip"><rect x="1" y="1" width="1198" height="358" rx="12"/></clipPath>
+    <linearGradient id="rh-rail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.55" stop-color="#03522D"/>
+      <stop offset="1" stop-color="#0E3E1B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Frame and left rail -->
+  <rect x="1" y="1" width="1198" height="358" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <g clip-path="url(#rh-clip)">
+    <rect x="0" y="0" width="300" height="360" fill="url(#rh-rail)"/>
+  </g>
+  <rect x="1" y="1" width="1198" height="358" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Rail: name, positioning, capability rows -->
+  <text x="32" y="42" font-size="11" font-weight="700" letter-spacing="1.4" fill="#A8F0B8">COMMAND-LINE TOOL</text>
+  <text x="32" y="80" font-size="28" font-weight="700" fill="#FFFFFF">research-</text>
+  <text x="32" y="112" font-size="28" font-weight="700" fill="#FFFFFF">orchestrator</text>
+  <text x="32" y="138" font-size="13" fill="#D7FDEA">Bounded Multi-Model Orchestration</text>
+  <line x1="32" y1="158" x2="268" y2="158" stroke="#29BA74" stroke-width="1"/>
+  <rect x="32" y="172" width="6" height="6" fill="#29BA74"/>
+  <text x="48" y="180.04" font-size="14" font-weight="600" fill="#FFFFFF">185 automated tests</text>
+  <line x1="32" y1="192" x2="268" y2="192" stroke="#29BA74" stroke-width="1"/>
+  <rect x="32" y="206" width="6" height="6" fill="#29BA74"/>
+  <text x="48" y="214.04" font-size="14" font-weight="600" fill="#FFFFFF">Python 3.10+</text>
+  <line x1="32" y1="226" x2="268" y2="226" stroke="#29BA74" stroke-width="1"/>
+  <rect x="32" y="240" width="6" height="6" fill="#29BA74"/>
+  <text x="48" y="248.04" font-size="14" font-weight="600" fill="#FFFFFF">Zero runtime dependencies</text>
+  <line x1="32" y1="260" x2="268" y2="260" stroke="#29BA74" stroke-width="1"/>
+  <rect x="32" y="274" width="6" height="6" fill="#29BA74"/>
+  <text x="48" y="282.04" font-size="14" font-weight="600" fill="#FFFFFF">Codex · Claude · Gemini</text>
+  <line x1="32" y1="294" x2="268" y2="294" stroke="#29BA74" stroke-width="1"/>
+  <text x="32" y="331" font-size="12" font-weight="600" letter-spacing="0.3" fill="#A8F0B8">ro run · ro gate · ro record</text>
+
+  <!-- Editorial canvas: kicker, action headline, subtitle -->
+  <text x="336" y="38" font-size="11" font-weight="700" letter-spacing="1.4" fill="#7A8086">RESEARCH ORCHESTRATOR / P3 MULTI-TIER BENCHMARK</text>
+  <text x="336" y="70" font-size="25" font-weight="700" fill="#03522D">Bounded multi-model orchestration</text>
+  <text x="336" y="100" font-size="25" font-weight="700" fill="#03522D">backed by 1,301 controlled evaluations.</text>
+  <text x="336" y="122" font-size="14" fill="#575757">A lead splits the work; nothing is accepted before deterministic evidence checks and independent review.</text>
+
+  <!-- Four-step pipeline -->
+  <rect x="336" y="138" width="828" height="48" rx="8" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="381" cy="162" r="14" fill="#03522D"/>
+  <text x="381" y="166.55" font-size="13" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
+  <text x="405" y="159" font-size="13.5" font-weight="700" fill="#212427">Split</text>
+  <text x="405" y="175" font-size="12.5" fill="#575757">plan + route</text>
+  <line x1="496" y1="162" x2="526" y2="162" stroke="#212427" stroke-width="1.5" stroke-linecap="round"/>
+  <polyline points="520,158.28 526,162 520,165.72" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="miter"/>
+  <circle cx="560" cy="162" r="14" fill="#03522D"/>
+  <text x="560" y="166.55" font-size="13" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
+  <text x="584" y="159" font-size="13.5" font-weight="700" fill="#212427">Execute</text>
+  <text x="584" y="175" font-size="12.5" fill="#575757">parallel authors</text>
+  <line x1="696" y1="162" x2="726" y2="162" stroke="#212427" stroke-width="1.5" stroke-linecap="round"/>
+  <polyline points="720,158.28 726,162 720,165.72" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="miter"/>
+  <circle cx="760" cy="162" r="14" fill="#29BA74"/>
+  <text x="760" y="166.55" font-size="13" font-weight="700" text-anchor="middle" fill="#0E3E1B">3</text>
+  <text x="784" y="159" font-size="13.5" font-weight="700" fill="#212427">Stage-4 Notary</text>
+  <text x="784" y="175" font-size="12.5" fill="#575757">deterministic, $0</text>
+  <line x1="905" y1="162" x2="935" y2="162" stroke="#212427" stroke-width="1.5" stroke-linecap="round"/>
+  <polyline points="929,158.28 935,162 929,165.72" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="miter"/>
+  <circle cx="969" cy="162" r="14" fill="#29BA74"/>
+  <text x="969" y="166.55" font-size="13" font-weight="700" text-anchor="middle" fill="#0E3E1B">4</text>
+  <text x="993" y="159" font-size="13.5" font-weight="700" fill="#212427">Asymmetric Quorum</text>
+  <text x="993" y="175" font-size="12.5" fill="#575757">light reviewers, 2/3</text>
+
+  <!-- KPI strip: P3 benchmark results, hero metric in the soft-mint spotlight -->
+  <rect x="510" y="196" width="252" height="114" rx="8" fill="#D7FDEA" stroke="#A8F0B8" stroke-width="1"/>
+  <text x="336" y="240" font-size="36" font-weight="700" fill="#197A56">$0</text>
+  <text x="336" y="262" font-size="13" font-weight="600" fill="#212427">Stage-4 notary cost</text>
+  <text x="336" y="279" font-size="12.5" fill="#575757">10/24 defects blocked</text>
+  <text x="336" y="295" font-size="12.5" fill="#575757">0 of 24 false blocks</text>
+  <text x="528" y="240" font-size="36" font-weight="700" fill="#03522D">J = +0.958</text>
+  <text x="528" y="262" font-size="13" font-weight="600" fill="#212427">Flash 3.8 + Stage 4</text>
+  <text x="528" y="279" font-size="12.5" fill="#575757">24/24 recall</text>
+  <text x="528" y="295" font-size="12.5" fill="#575757">1/24 false blocks</text>
+  <text x="782" y="240" font-size="36" font-weight="700" fill="#197A56">-62%</text>
+  <text x="782" y="262" font-size="13" font-weight="600" fill="#212427">false blocks, 2/3 quorum</text>
+  <text x="782" y="279" font-size="12.5" fill="#575757">budget panel: 13 to 5 of 24</text>
+  <text x="782" y="295" font-size="12.5" fill="#575757">recall held at 24/24</text>
+  <text x="1012" y="240" font-size="36" font-weight="700" fill="#197A56">185</text>
+  <text x="1012" y="262" font-size="13" font-weight="600" fill="#212427">automated tests</text>
+  <text x="1012" y="279" font-size="12.5" fill="#575757">on a clean checkout</text>
+  <text x="1012" y="295" font-size="12.5" fill="#575757">5 more need add-ons</text>
+
+  <!-- Source footnote -->
+  <text x="336" y="332" font-size="11.5" fill="#7A8086">Source: benchmarks/p3_multitier/REPORT.md. 48 blind items (24 defective, 24 clean), 10 models, fixed high effort.</text>
+</svg>

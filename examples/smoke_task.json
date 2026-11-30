@@ -1,0 +1,6 @@
+{
+  "goal": "State in one sentence what the file README.md in the working directory says this project is. Read the file; do not guess.",
+  "task_type": "general",
+  "acceptance": ["The sentence is consistent with README.md", "No claims beyond what the file says"],
+  "review": "always"
+}

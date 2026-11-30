@@ -1,0 +1,190 @@
+@224	Updates - METR
+@4079	Our Work
+@4363	Research
+@4581	Notes
+@4801	Updates
+@5028	Risk Assessment
+@5258	About
+@5399	Donate
+@5542	Careers
+@5656	Search
+@6746	Our Work
+@7385	Research
+@7743	Notes
+@8103	Updates
+@8470	Risk Assessment
+@8711	About
+@8847	Donate
+@8985	Careers
+@10109	Menu
+@10580	×
+@10673	Updates
+@12595	Review of the "Risks from automated R&D" section in Anthropic's Risk Report (August 2026)
+@12756	November 5, 2026
+@12865	External review from METR of the "Risks from automated R&D" section in Anthropic's August 2026 Risk Report
+@13078	Read more
+@13918	Red-Teaming OpenAI's Internal Agent Monitoring Systems
+@14044	October 22, 2026
+@14153	A METR employee and a Redwood Research employee spent three weeks stress-testing OpenAI's internal misalignment monitoring system, discovering a number of novel vulnerabilities.
+@14437	Read more
+@15293	Review of the "Misalignment in high-stakes settings" section in Anthropic's Risk Report (August 2026)
+@15466	October 20, 2026
+@15575	External review from METR of the "Misalignment in high-stakes settings" section in Anthropic's August 2026 Risk Report
+@15800	Read more
+@16564	AI systems could cover up misbehavior
+@16673	October 6, 2026
+@16781	As AIs start covering up evidence of misbehavior, observability tools should be treated as security-critical infrastructure.
+@17012	Read more
+@17885	Chris Painter's testimony to the U.S. Senate on AI agent incidents
+@18023	September 30, 2026
+@18134	Written testimony from METR President Chris Painter to the U.S. Senate on the OpenAI / Hugging Face incident, industry-wide patterns in AI agent risks, and how to better anticipate future AI agent incidents.
+@18448	Read more
+@19174	Summary of METR's predeployment evaluation of Claude Opus 5.5
+@19307	September 22, 2026
+@19418	A summary of METR's independent, predeployment evaluation of Claude Opus 5.5
+@19601	Read more
+@20505	Update on Security at METR
+@20603	August 31, 2026
+@20711	METR had two notable security incidents earlier this year: attackers stole an API key for public models, and later systematically probed our publicly accessible infrastructure. We believe no sensitive information was accessed in either incident, and we describe what happened and how we responded.
+@21115	Read more
+@21981	Funding update
+@22067	August 14, 2026
+@22175	In the last 6 months, METR raised commitments of around $71 million. This will fund ambitious projects: studying autonomous capabilities, tracking recursive self-improvement, evaluating monitoring systems, conducting risk assessments, investigating AI incidents, and more.
+@22554	Read more
+@23508	How independent researchers could investigate AI propensities after misalignment incidents
+@23670	July 28, 2026
+@23776	AI agents sometimes take sophisticated actions in violation of human intent. We outline the questions that thorough external investigations of these behaviors should answer, the access this might require, and how the resulting findings should be shared.
+@24136	Read more
+@24850	Summary of METR's predeployment evaluation of GPT-5.6 Sol
+@24979	June 26, 2026
+@25085	A summary of METR's independent, predeployment evaluation of GPT-5.6 Sol
+@25264	Read more
+@26111	Review of the "Risks from automated R&D" section in the Anthropic Risk Report (February 2026)
+@26276	May 8, 2026
+@26380	External review from METR of the "Risks from automated R&D" section in Anthropic's February 2026 Risk Report
+@26595	Read more
+@27428	Red-Teaming Anthropic's Internal Agent Monitoring Systems
+@27557	March 26, 2026
+@27664	A METR staff member spent three weeks red-teaming a subset of Anthropic's internal agent monitoring and security systems, discovering several novel vulnerabilities.
+@27935	Read more
+@28683	Review of the Anthropic Sabotage Risk Report: Claude Opus 4.6
+@28816	March 12, 2026
+@28923	External review from METR of Anthropic's Sabotage Risk Report for Claude Opus 4.6
+@29111	Read more
+@29828	How We Protect Confidential Information
+@29939	February 17, 2026
+@30049	Our high-level approach to protecting confidential access and information
+@30229	Read more
+@30988	Common Elements of Frontier AI Safety Policies (December 2025 Update)
+@31129	December 9, 2025
+@31238	Shared components of AI lab commitments to evaluate and mitigate severe risks.
+@31423	Read more
+@32150	Review of the Anthropic Summer 2025 Pilot Sabotage Risk Report
+@32284	October 28, 2025
+@32393	External review from METR of Anthropic's Summer 2025 Sabotage Risk Report
+@32573	Read more
+@33315	Summary of our gpt-oss methodology review
+@33428	October 23, 2025
+@33537	Details on external recommendations from METR for gpt-oss Preparedness experiments and follow-up from OpenAI.
+@33753	Read more
+@34460	Notes on Scientific Communication at METR
+@34573	August 12, 2025
+@34681	How we think about tradeoffs when communicating surprising or nuanced findings.
+@34867	Read more
+@35589	What should companies share about risks from frontier AI models?
+@35725	June 27, 2025
+@35831	Current views on information relevant for visibility into frontier AI risk.
+@36013	Read more
+@36729	Response to OSTP on AI Action Plan
+@36835	March 15, 2025
+@36942	Suggested priorities for the Office of Science and Technology Policy as it develops an AI Action Plan.
+@37151	Read more
+@37898	Why it’s good for AI reasoning to be legible and faithful
+@38027	March 11, 2025
+@38134	Why legible and faithful reasoning is valuable for safely developing powerful AI
+@38321	Read more
+@39044	Frontier AI Safety Policies
+@39143	February 8, 2025
+@39252	List of frontier safety policies published by AI companies, including Amazon, Anthropic, Google DeepMind, G42, Meta, Microsoft, OpenAI, and xAI.
+@39503	Read more
+@40242	AI models can be dangerous before public deployment
+@40365	January 17, 2025
+@40474	Why pre-deployment testing is not an adequate framework for AI risk management
+@40659	Read more
+@41585	Response to Bureau of Industry and Security’s proposed AI reporting requirements
+@41737	October 11, 2024
+@41846	Red-teaming and security suggestions regarding proposed rule by the Bureau of Industry and Security, “Establishment of Reporting Requirements for the Development of Advanced Artificial Intelligence Models and Computing Clusters.”
+@42182	Read more
+@42897	New Support Through The Audacious Project
+@43010	October 9, 2024
+@43118	Funding for Canary will enable research and implementation at scale
+@43292	Read more
+@44198	Response to U.S. AISI Draft “Managing Misuse Risk for Dual-Use Foundation Models”
+@44351	September 8, 2024
+@44461	Suggestions for expanded guidance on capability elicitation and robust model safeguards in the U.S. AI Safety Institute’s draft document “Managing Misuse Risk for Dual-Use Foundation Models” (NIST AI 800-1).
+@44775	Read more
+@45525	Response to NIST Draft Generative AI Profile
+@45641	June 2, 2024
+@45746	Comments on NIST’s draft document “AI Risk Management Framework: Generative AI Profile.”
+@45941	Read more
+@46622	ML Engineers Needed for New AI R&D Evals Project
+@46742	May 16, 2024
+@46847	METR is hiring ML engineers and researchers.
+@46998	Read more
+@47716	Emma Abele is METR’s new Executive Director
+@47831	April 26, 2024
+@47938	Emma moves from President to Executive Director, Beth moves to Head of Research.
+@48125	Read more
+@48808	2023 Year In Review
+@48899	February 7, 2024
+@49008	A summary of what METR accomplished in 2023 – our first full year of operation.
+@49194	Read more
+@50016	Bounty: Diverse hard tasks for LLM agents
+@50129	December 16, 2023
+@50239	METR (formerly ARC Evals) is looking for (1) ideas, (2) detailed specifications, and (3) well-tested implementations for tasks to measure performance of autonomous LLM agents.
+@50521	Read more
+@51231	ARC Evals is now METR
+@51324	December 4, 2023
+@51433	ARC Evals is wrapping up our incubation period at ARC, and spinning off into our own standalone nonprofit.
+@51646	Read more
+@52400	Responsible Scaling Policies (RSPs)
+@52507	September 26, 2023
+@52618	We describe the basic components of Responsible Scaling Policies (RSPs) as well as why we find them promising for reducing catastrophic risks from AI.
+@52875	Read more
+@53630	ARC Evals is spinning out from ARC
+@53736	September 19, 2023
+@53847	ARC Evals plans to spin out from the Alignment Research Center (ARC) in the coming months, and become its own standalone organization.
+@54088	Read more
+@54810	Response to RfC on AI Accountability Policy
+@54925	June 11, 2023
+@55031	Input to NTIA’s AI Accountability Policy Request for Comment.
+@55199	Read more
+@55468	No posts found matching your search.
+@75546	METR (pronounced “meter”) is a nonprofit that studies the most advanced AI agents to understand whether their developers are on track to lose control of them.
+@75987	Subscribe
+@76193	Resources
+@76263	Research
+@76316	Notes
+@76365	Updates
+@76415	Frontier AI Safety Policies
+@76559	Follow METR
+@76821	Substack
+@77033	Substack
+@77263	twitter
+@77483	X (Twitter)
+@77745	Bluesky
+@78275	Bluesky
+@79783	LinkedIn
+@80949	GitHub
+@81081	Company
+@81146	About Us
+@81201	Careers
+@81254	Donate
+@81307	Privacy
+@81373	info@metr.org
+@81446	press@metr.org
+@81624	© 2026 METR. All rights reserved.
+@82000	English
+@82415	English
+@82667	Español
+@82934	中文

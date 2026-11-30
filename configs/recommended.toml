@@ -1,0 +1,152 @@
+# Accuracy-first models, effort and routing, decided 2026-11-20.
+# Why each line is what it is: reference/model-selection/RECOMMENDATION.md (every number there
+# points to a saved source file). Machine paths do not belong here; put them in local.toml and
+# start that file with:  include = ["recommended.toml"]
+
+default_tier = "standard"      # ordinary tasks; see the tiers at the end of this file
+
+[limits]
+call_timeout_s = 3600          # high and max effort calls can run for many minutes
+max_calls = 40                 # standard: 1 work + 1 cross-vendor review; deep: 1 work + 3 panel reviews
+max_parallel = 3               # up to three subtasks or deep-tier reviews run side by side
+
+[effort]
+minimum = "medium"             # the supported floor; nothing below is ever sent
+maximum = "max"
+speed = "medium"                # work marked speed starts at the floor; basic at the rule's level; hard one step up
+escalate_on_rework = false     # targeted revisions stay at the task's difficulty effort instead of inflating to max
+
+# --- which model each channel runs -----------------------------------------------------------
+
+# Model and effort are chosen separately. Effort follows the difficulty label (speed / basic /
+# hard). The model follows the model class: `model` does "main" work; `light_model` does work the
+# lead marks "light" (plain, directly checkable steps) at whatever effort its difficulty calls
+# for, once: if that attempt fails or is sent back, `model` redoes it. Light subtasks are not
+# reviewed on their own; the lead checks them when combining.
+
+[channels.claude]
+model = "claude-fable-5-2"
+light_model = "claude-opus-5-5"
+# P3 multi-tier finding (2026-11-30, 1,301 evaluations): as a Stage-4-paired reviewer, Opus 5.5
+# achieved 24/24 (100%) defect recall at 20.8% false-block rate (J = +0.792, 20.4 s) vs Fable 5.2's
+# 29.2% FP (J = +0.708, 28.4 s). Reported USD for the 48 calls was $3.18 vs $11.46.
+review_model = "claude-opus-5-5"
+# No "max": Anthropic's own tables show max below xhigh for Fable 5.2 on some benchmarks and
+# describe max as prone to overthinking. A request for max is sent as xhigh.
+effort_map = { medium = "medium", high = "high", xhigh = "xhigh" }
+
+[channels.codex]
+model = "gpt-6.2-astra"        # needs codex CLI 0.166.0 or later
+light_model = "gpt-6.2-sol"    # about 10 points below Astra on biology benchmarks: mechanical work only
+# Within Codex, reviewer false blocks rose as model tier dropped (Astra 41.7% -> Sol 45.8% -> Terra
+# 50.0%), so Codex keeps Astra 6.2 as its reviewer.
+review_model = "gpt-6.2-astra"
+# xhigh is sent as max: on OpenAI's own per-effort results for GPT-6.2 Astra the two science
+# benchmarks score xhigh below high (Terminal-Bench-Science .749/.740/.771 and Vals Science
+# .681/.648/.684 for high/xhigh/max), while max is best or level on five of six benchmarks.
+effort_map = { medium = "medium", high = "high", xhigh = "max", max = "max" }
+
+[channels.gemini]
+model = "gemini-4-carbon"      # Antigravity offers Carbon only on Ultra and Enterprise plans
+light_model = "gemini-4-neon"  # sent as gemini-4-neon-<effort>; 3.5x faster than Carbon at equal J (+0.708)
+# P3 multi-tier finding (2026-11-30): paired with deterministic Stage-4 (which catches the 2/24
+# provenance defects Flash missed standalone), gemini-3.8-flash-high achieved 24/24 (100%) recall
+# at 1/24 (4.2%) false-block rate (J = +0.958, 97.9% balanced accuracy, 93.9 s vs Carbon's 307.4 s).
+review_model = "gemini-3.8-flash"
+model_effort_suffix = true     # sends <model>-<effort>; Carbon & Flash top level in agy is high
+effort_map = { medium = "medium", high = "high" }
+
+# --- who does what ----------------------------------------------------------------------------
+# Every type starts at high. "hard" and each revision add one step, up to the channel's ceiling.
+# The deep tier (below) starts the lead at xhigh.
+
+[[routing.rules]]
+task_type = "manage"
+channels = ["claude", "codex", "gemini"]
+effort = "xhigh"
+describe = "split a large task, coordinate the parts and combine their results"
+note = "Fable 5.2 at xhigh makes the decisions (owner, 2026-11-24). It leads the independent long-task results (LiveBench long_agentic 82.9, Remote Labor Index 41.3%, Epoch research design 72%). xhigh is this channel's ceiling; no benchmark shows xhigh planning better than high"
+
+[[routing.rules]]
+task_type = "literature"
+channels = ["gemini", "claude", "codex"]
+effort = "high"
+describe = "find, read and quote published sources"
+note = "Gemini 4 Carbon abstains instead of guessing far more often (AA-Omniscience non-hallucination 95.8% against 43.6-49.7% for the others); no benchmark measures exact quotation"
+
+[[routing.rules]]
+task_type = "analysis"
+channels = ["codex", "claude", "gemini"]
+effort = "high"
+describe = "statistics, modelling, interpreting data or results"
+note = "GPT-6.2 Astra leads the independent biology-science runs (Vals Science Index 68.4, Terminal-Bench Science 71.4)"
+
+[[routing.rules]]
+task_type = "code"
+channels = ["codex", "claude", "gemini"]
+effort = "high"
+describe = "write, change or debug code"
+note = "codex first since 2026-11-20: it is the only channel whose worker can run tests (sandboxed shell); the claude adapter gives no shell. (Gemini can run commands in its sandbox since the fix merged on 2026-11-20.) On benchmarks Claude leads SWE Atlas (Opus 5.5 77.5, Astra 60.5) and Astra leads LiveBench coding (91.9 vs 87.1)"
+
+[[routing.rules]]
+task_type = "figure"
+channels = ["codex", "gemini", "claude"]
+effort = "high"
+describe = "make or redraw a figure from data"
+note = "weak evidence: only GPT-6 Astra among the candidates was measured on matplotgym (58.0, first of nine)"
+
+[[routing.rules]]
+task_type = "writing"
+channels = ["claude", "codex", "gemini"]
+effort = "high"
+describe = "draft or revise text, summaries and reports"
+note = "no usable evidence; default"
+
+[[routing.rules]]
+task_type = "general"
+channels = ["claude", "codex", "gemini"]
+effort = "high"
+describe = "anything that fits none of the above"
+note = "fallback"
+
+# See docs/ROUTING_AND_QUORUM.md for the P3 measurements and how they inform this preset.
+# Enable EvidPort and BioAI Evidence Validator with local settings to check cited claims.
+[validator]
+auto_from_claims = true
+
+[routing.review]
+channels = ["claude", "gemini", "codex"]
+effort = "high"
+panel = "single"
+leaf_panel = "single"
+quorum = 2
+majority_quorum = false
+rework_on_minor = false
+dissent_quorum_after_rework = 1
+
+# --- tiers: how much scrutiny a run gets --------------------------------------------------------
+# Chosen per task: `"tier": "deep"` or `"tier": "budget"` (`ro run --tier ...`, `ro gate --tier ...`).
+# Subtasks inherit it. The default tier is set at the top of this file.
+
+# Ordinary tasks. Flagship authors, deterministic Stage-4, and one high-specificity cross-vendor
+# asymmetric reviewer (`Opus 5.5` when codex/gemini authored; `Flash 3.8` when claude authored).
+[tiers.standard]
+plan = "none"
+panel = "single"
+
+# High-stakes tasks and release gates. Lead works at xhigh, its split is cross-validated first, and
+# root results run the 3-vendor asymmetric panel (`Opus 5.5 + Astra 6.2 + Flash 3.8`) under a 2/3
+# majority quorum. P3 did not publish a separate aggregate for this reviewer combination.
+[tiers.deep]
+plan = "root"
+panel = "all"
+majority_quorum = true
+effort = { manage = "xhigh" }
+
+# Ultra-low-quota cross-validation. Stage-4 rescues shared lightweight provenance blind spots while a
+# 2/3 majority quorum across `Haiku 5.5 + Terra 6.1 + Flash 3.8` achieves 24/24 recall & J = +0.792.
+[tiers.budget]
+plan = "none"
+panel = "all"
+majority_quorum = true
+review_models = { claude = "claude-haiku-5-5", codex = "gpt-6.1-terra", gemini = "gemini-3.8-flash" }

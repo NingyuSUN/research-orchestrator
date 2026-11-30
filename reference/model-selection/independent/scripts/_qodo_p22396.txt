@@ -1,0 +1,317 @@
+@21944	Which LLM should review your code? - Qodo
+@56827	Skip to content
+@56987	New: Auto Approval Workflows and Agent Session Review
+@57165	See what shipped →
+@58262	Log in
+@58794	Platform
+@60020	Book a Demo
+@60247	Start Trial
+@60594	Book a Demo
+@60811	Start Trial
+@61049	Platform
+@61473	Multi Agent Code Review
+@61539	Enforce organizational standards on every pull request.
+@61809	Wisdom Base
+@61863	Bring knowledge from your codebase, PR history, and business requirements into every step of your agentic SDLC.
+@62171	Rules & Skills Lifecycle
+@62243	Transform tribal knowledge and PR history into self-learning standards.
+@62527	Cross Repo Review
+@62587	Catch breaking changes before they reach other repos and cause downstream impact.
+@62876	Software Map
+@62914	New
+@62967	See how every repo, service and contract connects. Track the blast radius of every change.
+@63273	Agentic Toolbox
+@63314	New
+@63367	Give coding agents (including Codex, Claude, and Kiro) a CLI-powered quality counterpart.
+@63737	Resources
+@64965	Book a Demo
+@65192	Start Trial
+@65539	Book a Demo
+@65756	Start Trial
+@65994	Explore
+@66422	Learning
+@66473	Webinars, tutorials and interviews
+@66724	Docs
+@66771	Get started with Qodo
+@67003	Blog
+@67050	Tech content and product updates
+@67292	AI Code Review Benchmark
+@67359	Measuring issue finding in PR reviews
+@67602	The Agentic Review Podcast
+@67671	Code Quality & AI Development
+@67920	Community
+@68349	Open Source
+@68403	Free for open source projects
+@68634	Events & Webinars
+@68699	Join us wherever you are
+@68932	Super Qodoer
+@68987	Qodo Ambassador Program
+@69225	Company
+@69637	About
+@69685	Our mission, team and investors
+@69910	Careers
+@69960	Become part of the team
+@70177	Contact
+@70227	We love hearing from you
+@70495	Pricing
+@70707	Enterprise
+@71137	Log in
+@71434	Log in
+@71715	Book a Demo
+@71932	Start Trial
+@72304	16.3K
+@72757	Blog
+@72875	General
+@72987	Which LLM should review your code?
+@73210	Which LLM should review your code?
+@73772	Written by
+@73909	Bar Fingerman
+@74391	Written by
+@74534	Uzi Smadja
+@74759	Oct 12, 2026
+@74844	7 min read
+@78400	Table of Contents
+@78665	How the benchmark works
+@78729	What the results show
+@78795	The top tier is tight
+@78871	More reasoning is not always better
+@78955	Cost varies by more than 100x
+@79038	Open-weight models are competitive
+@79121	Models fail in different ways
+@79214	What this means for Qodo customers
+@79317	Continuous benchmarking, shipped to production
+@79420	Model agnostic, including open weights
+@79526	A decision framework for your existing LLM stack
+@79618	Adaptive model selection
+@79689	Methodology notes
+@79928	New frontier models ship almost every month.  Each release can change the balance of quality, cost, and speed available to teams building with AI. Code review brings those trade-offs into focus: how many bugs can a model catch, how much noise does it create, and what does each review cost?
+@80226	At Qodo, review and governance are the product, so model selection is part of our core engineering work as we build our review and governance platform. We run every major model through the same
+@80511	proprietary benchmark
+@80536	, built from real bugs, and use the results to decide what runs in production. This post shares the latest round: 13 models from across OpenAI, Anthropic, Google, and five open-weight families, tested across 38 model and reasoning-level configurations.
+@80826	How the benchmark works
+@80858	Most
+@80983	code review
+@80998	benchmarks rely on synthetic bugs or hand-labeled issues. Ours starts from bugs that actually happened. We take bugs that were later found and fixed, trace each one back to the pull request that introduced it, and ask the reviewer to catch it in that original PR. The current dataset covers 125 pull requests containing 703 known bugs.
+@81342	To isolate the model, we hold everything else fixed. Every configuration runs with a single reviewer, standard review effort, and the explorer subagent turned off. The only variables are the model and its reasoning level. Findings are scored pairwise against the known bugs by an LLM judge (Claude Sonnet 4.6).
+@81660	For each configuration we measure:
+@81752	Precision:
+@81766	the share of findings that are real bugs. Low precision means noise.
+@81889	Recall:
+@81900	the share of known bugs the reviewer caught.
+@81999	F1:
+@82006	the balance of precision and recall, and our headline quality score.
+@82129	Backtracked bug recall:
+@82156	recall measured only on the bugs traced back from later fixes.
+@82273	Cost per PR
+@82288	and
+@82296	median review time (P50)
+@82324	.
+@83250	Model
+@83272	Provider
+@83297	Reasoning level
+@83329	F1
+@83348	Precision
+@83374	Recall
+@83397	Cost / PR
+@83423	P50 time
+@83505	Claude Opus 5.5
+@83563	Anthropic
+@83610	high
+@83652	56.8%
+@83695	60.2%
+@83738	53.7%
+@83781	$1.00
+@83824	144s
+@83881	Claude Sonnet 5.5
+@83941	Anthropic
+@83988	high
+@84030	54.9%
+@84073	54.7%
+@84116	55.1%
+@84159	$0.73
+@84202	176s
+@84259	Claude Fable 5.1
+@84318	Anthropic
+@84365	high
+@84407	53.5%
+@84450	54.3%
+@84493	52.7%
+@84536	$2.31
+@84579	310s
+@84632	GLM 5.3
+@84677	Open weights
+@84727	high
+@84769	52.1%
+@84812	51.5%
+@84855	52.7%
+@84898	$0.76
+@84945	226s
+@85007	DeepSeek V4 Pro
+@85065	Open weights
+@85115	high
+@85157	49.9%
+@85200	59.4%
+@85243	43.0%
+@85286	$1.05
+@85329	440s
+@85386	Kimi K3
+@85436	Open weights
+@85486	high
+@85528	49.0%
+@85571	58.2%
+@85614	42.4%
+@85657	$0.70
+@85700	316s
+@85753	GPT-6 Sol
+@85800	OpenAI
+@85844	medium
+@85888	48.7%
+@85931	59.1%
+@85974	41.4%
+@86017	$0.18
+@86064	101s
+@86122	Gemini 3.8 Flash
+@86176	Google
+@86220	high
+@86262	47.0%
+@86305	71.0%
+@86348	35.1%
+@86391	$3.63
+@86438	834s
+@86500	GPT-6 Astra
+@86554	OpenAI
+@86598	high
+@86640	46.6%
+@86683	57.0%
+@86726	39.4%
+@86769	$1.56
+@86812	212s
+@86869	GPT-6 Luna
+@86922	OpenAI
+@86966	high
+@87008	42.2%
+@87051	66.9%
+@87094	30.9%
+@87137	$0.02
+@87180	176s
+@87233	Claude Haiku 4.5
+@87287	Anthropic
+@87334	high
+@87376	30.4%
+@87419	46.5%
+@87462	22.6%
+@87505	$0.32
+@87552	206s
+@87610	Laguna S 2.1
+@87660	Open weights
+@87710	off
+@87751	27.3%
+@87794	34.4%
+@87837	22.7%
+@87880	$0.023
+@87928	113s
+@87986	Mistral Medium 3.5
+@88042	Open weights
+@88092	medium (as sent)
+@88146	24.0%
+@88189	33.8%
+@88232	18.6%
+@88275	$1.86
+@88322	214s
+@88392	What the results show
+@88450	The top tier is tight
+@88480	Four models sit within 4.7 F1 points of each other: Claude Opus 5.5 (56.8%), Claude Sonnet 5.5 (54.0%), Claude Fable 5.1 (53.5%), and GLM 5.3 (52.1%). Below them, a second group between 46% and 50% includes DeepSeek V4 Pro, Kimi K3, GPT-6 Sol, Gemini 3.8 Flash, and GPT-6 Astra. A ranking from one month can reorder the next, which is why we rerun the benchmark with every major release.
+@88917	More reasoning is not always better
+@88961	Raising the reasoning level usually increases recall and lowers precision. The net effect on F1 depends on the model:
+@89133	Claude Opus 5.5 scores 56.8% F1 at high and 54.0% at xhigh. At xhigh it catches the most backtracked bugs of any configuration (55.7%), but its precision drops to 54.4%.
+@89353	GPT-6 Sol scores 48.7% at medium and 48.4% at xhigh. Xhigh has higher recall (49.2% vs. 41.4%), but costs almost three times as much ($0.51 vs. $0.18 per PR) and takes more than twice as long (224s vs. 101s).
+@89612	Claude Fable 5.1 scores 53.4% at low and 53.5% at high, at a similar cost per PR.
+@89744	Claude Haiku 4.5 is nearly tied at medium (30.3%) and high (30.4%)
+@89825	The best reasoning level is different for every model, and it has to be measured, not assumed.
+@89963	Cost varies by more than 100x
+@90001	Comparable quality comes at very different prices. GPT-6 Luna at xhigh reaches 41.7% F1 for about two cents per PR. Gemini 3.8 Flash at high reaches 47.0% F1 for $3.63 per PR, with a median review time of almost 14 minutes. Claude Sonnet 5.5 at high reaches 51.7% F1 for $0.31 per PR in 90 seconds, which puts it close to the top tier at a third of the cost of Claude Opus 5.5.
+@90386	The highest-scoring configuration and the most practical configuration can differ. Sonnet at xhigh scores 54.9% F1 at $0.73 per PR, compared with 51.7% at $0.31 at high. Sol’s medium and xhigh settings have similar F1, but xhigh trades precision, cost, and time for higher recall. The choice depends on the team’s priorities.
+@90760	Open-weight models are competitive
+@90803	GLM 5.3 scores 52.1% F1, ahead of every OpenAI and Google configuration we tested, at $0.76 per PR. DeepSeek V4 Pro (49.9%) and Kimi K3 (49.0%) also finish ahead of GPT-6 Astra and Gemini 3.8 Flash. For teams that need to run on open weights for data residency, cost, or control, the quality gap to the frontier is now a few points of F1.
+@91185	Models fail in different ways
+@91223	Two models with similar F1 scores can behave very differently in a pull request. Gemini 3.8 Flash at high has the highest precision among the configurations in the table (71.0%) but catches only 35.1% of known bugs. GPT-6 Sol at xhigh is balanced, at 48.4% precision and 49.3% recall. A team that wants few, high-confidence comments and a team that wants maximum coverage should not run the same configuration.
+@91682	What this means for Qodo customers
+@91777	Continuous benchmarking, shipped to production
+@91832	Benchmarking is not a one-time exercise for us. Every new model and reasoning level goes through the same evaluation, and the best-performing combination of model, reasoning level, and harness configuration is what runs in Qodo. When a new release changes the ranking, production changes with it. Customers get the gains from new models without running their own evaluations.
+@92259	Model agnostic, including open weights
+@92306	Qodo is not tied to one model provider. By default we run a mix of providers, choosing the strongest model for each part of the review. When a customer needs a specific provider or an open-weight model, for compliance, data residency, or an existing contract, Qodo runs on that model instead. The results above show that this flexibility does not have to come at a large cost in quality.
+@92756	A decision framework for your existing LLM stack
+@92813	Many engineering organizations already have approved LLM providers and negotiated contracts. This benchmark works as an intelligence index for
+@93154	code review
+@93169	: it shows how each model and reasoning level performs on real bugs, what it costs, and how long it takes. Teams can see what their current stack delivers for review, and where a different model or reasoning level would catch more bugs or cut cost.
+@93456	Adaptive model selection
+@93489	The best configuration depends on the change being reviewed and on what the team cares about: coverage, precision, cost, or speed. Qodo can make that decision on the fly, selecting the best model and reasoning level for each review, so teams get the right trade-off without having to tune it themselves.
+@93824	Methodology notes
+@93897	Dataset: 125 internal pull requests containing 703 known bugs, traced back from later fixes to the PRs that introduced them.
+@94072	Configuration: single reviewer, standard review effort, explorer subagent off. Reasoning levels vary by model as listed.
+@94243	Scoring: pairwise LLM judge (Claude Sonnet 4.6) against the known bugs.
+@94365	Cost: mean review cost per PR, excluding evaluator cost and failed attempts.
+@94492	Results reflect runs completed between September and October 2026. Some configurations were run once; others are averaged across repeated passes.
+@95091	Get started with Qodo for AI Code Review
+@95332	Start trial
+@95473	Share this post
+@98895	AI Code Review
+@98994	Academy
+@99102	From AI code review concept to running a POC and implementation
+@100021	Explore Academy
+@100386	More from our blog
+@100413	Check out our musings on generative AI, code integrity, and other geeky stuff:
+@101167	GENERAL
+@101284	5 min read
+@101370	Earned Autonomy: Expanding What We Trust the Software Factory to Do
+@101809	Itamar Friedman
+@101912	Nov 18.2026
+@102539	GENERAL
+@102656	4 min read
+@102742	Introducing Auto Approval Workflows and Agent Session Review
+@103183	Nastasha Casale
+@103286	Nov 18.2026
+@104090	CODE REVIEWS
+@104212	5 min read
+@104298	Building a verification stack for the software factory
+@104734	Nnenna Ndukwe
+@104835	Nov 16.2026
+@105130	Browse all posts
+@105725	Qodo is an
+@105775	AI code review
+@105793	platform that brings automated, context-aware review into your IDE, pull requests, CLI, and Git workflows. It’s built for complex codebases, with context across multi-repos, to surface critical issues early, enforce standards, shorten feedback cycles, and ship better code faster. In Qodo, AI code review, code quality, and SDLC governance come together in one platform for teams that care as much about
+@106208	how code is reviewed
+@106233	as how fast it ships.
+@108147	Products
+@108416	Git Integration
+@108655	Product updates
+@108867	Report Issues
+@109001	Resources
+@109258	Blog
+@109446	Docs
+@109640	Events
+@109839	Media Kit
+@110033	Qodo Trust Center
+@110171	Learn
+@110424	Code Review Academy
+@110643	AI For Coding
+@110858	Qodo & Google Cloud
+@111085	Qodo & Copilot
+@111302	Qodo & Windsurf
+@111520	Qodo & Amazon Q
+@111737	Qodo & Tabnine
+@111952	Qodo & Cursor
+@112162	Glossary
+@112291	About
+@112537	Pricing
+@112749	Our Mission
+@112964	Meet The Team
+@113168	Careers
+@113374	Backed By
+@113629	Data Privacy And Security
+@113942	We support all major programming languages
+@119306	Available now on
+@122549	@ 2026 Qodo. All Rights Reserved.
+@122906	Terms of Use
+@123117	Privacy Policy
+@123340	Data Processing Addendum

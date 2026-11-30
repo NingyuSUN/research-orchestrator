@@ -1,0 +1,24 @@
+{
+  "goal": "Review the version 1 candidate against the open findings in V1_CHANGES.md. Prioritize failures that can lose decisions, block ingestion, or interrupt a session. Fix the confirmed issues in the working directory and add regression tests using temporary data. Update V1_CHANGES.md with the decisions, results, and deployment prerequisites.",
+  "acceptance": [
+    "Each of the six open findings has an explicit decision (fix now or known issue) with a reason tied to the code and to the owner's use",
+    "Every fix has a regression test, and the reported test commands and counts are for the final state of the working directory",
+    "V1_CHANGES.md has the 'Round 4: lead decisions' section and a 'Known issues' list that match what is in the code",
+    "Nothing outside the working directory and temporary directories was written",
+    "The readiness decision is stated plainly, with what the owner must approve or do personally listed separately"
+  ],
+  "inputs": [
+    "V1_CHANGES.md",
+    "decision_layer.py",
+    "network_update.py",
+    "round_records.py",
+    "project_config.py",
+    "memory_brief.py",
+    "hooks/hook_adapter.py",
+    "test_v1.py"
+  ],
+  "task_type": "manage",
+  "access": "workspace-write",
+  "difficulty": "basic",
+  "tier": "standard"
+}

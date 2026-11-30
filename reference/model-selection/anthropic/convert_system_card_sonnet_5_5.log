@@ -1,0 +1,1 @@
+{"utc": "2026-11-20T01:03:25.821229+00:00", "pdf": "system_card_sonnet_5_5.pdf", "bytes": 13101289, "n_pages": 148, "scanned_pages": [1, 62, 70, 75, 90], "table_rows": 0, "chars_total": 223824, "ocr_number_disagreements": 104, "grobid": null, "tools": {"pymupdf": "2.0", "ocr_primary": "ocrmypdf/tesseract tesseract 5.5.0", "ocr_second": "rapidocr-onnxruntime"}}

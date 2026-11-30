@@ -1,0 +1,12 @@
+url	what_it_should_contain	what_you_tried	http_status
+https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-flash/	blog.google launch post for Gemini 3.8 Flash (positioning, launch claims)	curl of a guessed URL; real URL not located. 3.8 Flash facts taken from the DeepMind model card, Antigravity blog and Gemini API/Cloud docs instead	404
+https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini-4	Cloud 'Get started with Gemini 4' family overview referenced by the developer guides	curl of a guessed URL; link target not resolved from the guide HTML	404
+https://ai.google.dev/gemini-api/docs/gemini-4.md.txt	Gemini API Gemini 4 family overview (if it exists)	curl of a guessed URL; aidev_choosing-a-model.md.txt and aidev_latest-model.md.txt cover the same ground	404
+https://aistudio.google.com/docs/whats-new-gemini-4-carbon	What's new in Gemini 4 Carbon	curl returned a JavaScript shell (raw HTML kept, no article text); same page obtained as markdown from ai.google.dev (aidev_whats-new-gemini-4-carbon.md.txt)	200 (JS shell)
+https://antigravity.google/blog/<post>.md (5 posts)	Markdown versions of the Antigravity model blog posts	curl of .md endpoints; the HTML versions were downloaded and converted instead (antigravity_blog_*.html)	404
+https://antigravity.google/docs/llms.txt	Docs index	curl; https://antigravity.google/llms.txt was obtained instead	404
+Gemini 4 Carbon / Argon Safety & Security Reports (linked from the DeepMind model cards)	Detailed safety, honesty and fabrication evaluations; possibly hallucination metrics	not attempted (links not followed); Neon report is stated as 'coming soon' on its model card	n/a
+https://ai.google.dev/gemini-api/docs/whats-new-gemini-4-argon.md.txt and whats-new-gemini-3.8.md.txt	API what's-new guides for Argon and 3.8 Flash (thinking-level guidance wording)	not attempted; defaults and levels for both taken from cloud_thinking and aidev_thinking	n/a
+Gemini 3.7 Flash model card	Limitations text that the 3.8 Flash card defers to	not attempted	n/a
+Antigravity per-model numeric quotas / rate limits	Requests or tokens per 5 hours / per week for each model	read antigravity_docs_plans.md, antigravity_docs_faq.md, antigravity_docs_cli_commands_usage.md: no numbers are published	n/a (not published)
+Antigravity docs: precedence when --model <id>-<level> and a different --effort are both given	Which setting wins	searched antigravity_docs_cli_effort.md, _headless.md, _reference.md, _models.md and the full changelog: not documented	n/a (not documented)

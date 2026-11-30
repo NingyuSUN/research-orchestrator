@@ -1,0 +1,876 @@
+@15009	AI Benchmarks and LLM Leaderboards | Vals AI
+@18611	Benchmarks
+@19099	Models
+@19574	Comparison
+@20084	Vals Smith
+@20918	App Reports
+@21391	Government
+@21852	News
+@22308	Blog
+@22778	Hackathon
+@23241	About
+@25602	Benchmarks
+@26063	Models
+@26507	Comparison
+@26986	Vals Smith
+@27788	App Reports
+@28230	Government
+@28666	News
+@29097	Blog
+@29537	Hackathon
+@29974	About
+@40747	The Public Standard for
+@40775	Real-World AI Benchmarks
+@40858	Generic benchmarks only go so far.
+@40897	Vals AI evaluates models on the
+          real tasks each industry relies on.
+@41037	Vals AI runs 42 independent AI benchmarks across legal,
+          finance, healthcare, coding, math, and more. Each leaderboard compares
+          large language models (LLMs) on accuracy, cost, and latency, and each methodology
+          page explains how the benchmark is run.
+@41398	As of November 18, 2026,
+@41487	Claude Fable 5.2
+@41507	ranks first on the Vals Index with 71.31%, followed by
+@41620	Gemini 4 Neon
+@41637	(70.87%) and
+@41715	Claude Sonnet 5.5
+@41736	(70.85%).
+@41798	See the full Vals Index leaderboard
+@41837	.
+@42613	Vals Indexes
+@43552	Legal
+@44651	Finance
+@45640	Healthcare
+@46974	Mental Health
+@47918	Math
+@48892	Science
+@49811	Education
+@50709	Voice
+@51506	Coding
+@52423	Cyber
+@53660	Games
+@54614	Social Mobility
+@55665	Vals Indexes
+@56764	Vals Indexes
+@57010	Proprietary
+@57429	Vals Index
+@57592	Updated:
+@57635	11/18/2026
+@57706	Models Tested:
+@57755	42
+@58049	A single measure of AI's potential economic impact — agentic model performance across finance, coding, legal, and tax tasks, weighted by each sector's share of U.S. GDP.
+@58414	Top Models
+@58572	1
+@58955	Claude Fable 5.2
+@59126	2
+@59497	Gemini 4 Neon
+@59665	3
+@60049	Claude Sonnet 5.5
+@60629	View Details
+@61931	Vals Indexes
+@62177	Proprietary
+@62596	Vals RSI Index
+@62763	Updated:
+@62806	11/16/2026
+@62877	Models Tested:
+@62926	28
+@63193	Can a model do the research that builds the next model? Autonomous LLM R&D scored against published, human, and frontier-model references.
+@63523	Top Models
+@63681	1
+@64064	Claude Fable 5.2
+@64235	2
+@64617	Claude Opus 5.5
+@64787	3
+@65170	Claude Fable 5.1
+@65374	View Details
+@66677	Vals Indexes
+@66923	Proprietary
+@67342	Vals Web Search Index
+@67516	Updated:
+@67559	11/4/2026
+@67629	Models Tested:
+@67678	12
+@67917	Comparing native provider search against independent web-search tools on legal-research and finance-analysis tasks
+@68219	Top Models
+@68377	1
+@68759	Claude Opus 5.5
+@68929	2
+@69311	Claude Opus 5.5
+@69481	3
+@69863	Claude Opus 5.5
+@70066	View Details
+@71372	Vals Indexes
+@71618	Proprietary
+@72037	Vals Finance Index
+@72208	Updated:
+@72251	11/18/2026
+@72322	Models Tested:
+@72371	45
+@72659	Agentic model performance on finance work, from analyst research and financial modeling to corporate tax research, weighted by each sub-sector's share of U.S. GDP.
+@73014	Top Models
+@73172	1
+@73543	Gemini 4 Neon
+@73711	2
+@74084	Gemini 4 Carbon
+@74254	3
+@74629	Gemini 4 Hydrogen
+@74834	View Details
+@76138	Vals Indexes
+@76384	Proprietary
+@76803	Vals Legal Index
+@76972	Updated:
+@77015	11/18/2026
+@77086	Models Tested:
+@77135	43
+@77395	Model performance on legal research and legal drafting across practice areas, weighted by each area's share of U.S. law-office revenue.
+@77722	Top Models
+@77880	1
+@78251	Gemini 4 Neon
+@78419	2
+@78782	Wonder Full
+@78948	3
+@79320	Gemini 4 Argon
+@79522	View Details
+@80828	Vals Indexes
+@81074	Proprietary
+@81493	Vals Science Index
+@81664	Updated:
+@81707	11/18/2026
+@81778	Models Tested:
+@81827	28
+@82120	A single measure of AI's ability to do science — agentic model performance on biology data investigation, mechanism discovery, and research workflows, weighted equally.
+@82480	Top Models
+@82638	1
+@83009	GPT-6.2 Astra
+@83177	2
+@83546	GPT-6 Astra
+@83712	3
+@84095	Claude Fable 5.2
+@84299	View Details
+@85609	Vals Indexes
+@85855	Proprietary
+@86274	Vals Router Index
+@86444	Updated:
+@86487	11/3/2026
+@86557	Models Tested:
+@86606	6
+@86827	How model routers compare with single models on long agentic work in finance, coding, law and tax
+@87112	Top Models
+@87270	1
+@87651	Nexus Auto with Sol
+@87825	2
+@88178	Router
+@88339	3
+@88721	Nexus Auto with Opus
+@88929	View Details
+@90240	Vals Indexes
+@90486	Proprietary
+@90905	Vals Inference Provider Index
+@91087	Updated:
+@91130	11/10/2026
+@91201	Models Tested:
+@91250	3
+@91519	Compare the same open-weight model across inference providers on accuracy, cost, and speed, measured on agentic finance, coding, and legal tasks.
+@91852	Models evaluated
+@92318	DeepSeek V4.1 Flash
+@92770	Kimi K3
+@93222	MiniMax M3
+@93420	View Details
+@94382	View 1 archived
+                            benchmark(s)
+@94869	Vals Multimodal Index
+@94940	Benchmark consisting of a weighted performance across finance, coding, and education tasks. Showing the potential impact that LLMs can have on the economy.
+@95238	View Details
+@95987	Legal benchmarks
+@97153	Legal
+@97392	Proprietary
+@97811	Legal Research Bench
+@97984	Updated:
+@98027	11/18/2026
+@98098	Models Tested:
+@98147	100
+@98345	Evaluating agents on legal research tasks across diverse areas of US law
+@98605	Top Models
+@98763	1
+@99134	Gemini 4 Neon
+@99302	2
+@99675	Gemini 4 Carbon
+@99845	3
+@100215	Muse Spark 1.3 Max
+@100421	View Details
+@101777	Legal
+@101928	Industry Partner
+@102352	HLAB-Vals-1.1
+@102518	Updated:
+@102561	11/18/2026
+@102632	Models Tested:
+@102681	43
+@102922	Tests an agent's ability to complete legal work using documents, spreadsheets, presentations, and file-system tools.
+@103230	Top Models
+@103388	1
+@103760	Gemini 4 Argon
+@103929	2
+@104291	Muse Ember
+@104456	3
+@104823	Muse Spark Open
+@105026	View Details
+@106389	Legal
+@106540	Academic
+@106956	LegalBench
+@107119	Updated:
+@107162	10/13/2026
+@107233	Models Tested:
+@107282	151
+@107488	Evaluating language models on a wide range of open source legal reasoning tasks.
+@107756	Top Models
+@107914	1
+@108295	Claude Fable 5
+@108464	2
+@108847	Claude Fable 5.1
+@109018	3
+@109390	Gemini 4 Argon
+@109592	View Details
+@110947	Legal
+@111186	Proprietary
+@111605	Access to Justice Benchmark
+@111785	Updated:
+@111828	11/10/2026
+@111899	Models Tested:
+@111948	23
+@112144	How well can AI help someone navigate a legal problem without a lawyer?
+@112403	Top Models
+@112561	1
+@112934	Qwen 3.8 Max
+@113101	2
+@113485	Claude Sonnet 5.5
+@113657	3
+@114020	Wonder Full
+@114219	View Details
+@115582	Legal
+@115821	Proprietary
+@116240	Immigration Bench
+@116410	Updated:
+@116453	11/9/2026
+@116523	Models Tested:
+@116572	26
+@116766	Evaluating AI models on expert-written U.S. immigration law questions
+@117023	Top Models
+@117181	1
+@117564	Claude Fable 5.1
+@117735	2
+@118118	Claude Fable 5.2
+@118289	3
+@118671	Claude Opus 5.5
+@118874	View Details
+@119842	View 2 archived
+                            benchmark(s)
+@120329	Harvey's Legal Agent Benchmark v1
+@120416	Tests an agent's ability to complete legal work using documents, spreadsheets, presentations, and file-system tools.
+@120665	View Details
+@120981	CaseLaw v2
+@121041	Private question-answer benchmark over Canadian court-cases.
+@121234	View Details
+@122150	Finance benchmarks
+@123476	Finance
+@123717	Proprietary
+@124136	Finance Agent v2.1
+@124307	Updated:
+@124350	11/18/2026
+@124421	Models Tested:
+@124470	45
+@124644	Evaluating agents on core financial analyst tasks
+@124881	Top Models
+@125039	1
+@125422	Claude Fable 5.2
+@125593	2
+@125964	Gemini 4 Neon
+@126132	3
+@126514	Claude Opus 5.5
+@126717	View Details
+@128242	Finance
+@128483	Proprietary
+@128902	Excel Modeling Benchmark v1.1
+@129084	Updated:
+@129127	11/18/2026
+@129198	Models Tested:
+@129247	47
+@129429	Evaluating agents on Excel-based financial modeling tasks
+@129674	Top Models
+@129832	1
+@130215	Claude Fable 5.2
+@130386	2
+@130769	Claude Fable 5.1
+@130940	3
+@131313	Gemini 4 Carbon
+@131516	View Details
+@133048	Finance
+@133289	Proprietary
+@133708	Tax Agent Bench
+@133876	Updated:
+@133919	11/18/2026
+@133990	Models Tested:
+@134039	90
+@134226	Evaluating agents on research-grade US corporate tax questions
+@134476	Top Models
+@134634	1
+@135005	Gemini 4 Neon
+@135173	2
+@135548	Gemini 4 Hydrogen
+@135720	3
+@136093	Gemini 4 Carbon
+@136296	View Details
+@137823	Finance
+@137976	Academic
+@138392	ClaimBench
+@138555	Updated:
+@138598	11/17/2026
+@138669	Decision models Tested:
+@138727	28
+@138966	Can a decision model automate checking whether a 10-K excerpt supports, contradicts or says nothing about a claim?
+@139268	Top Decision models
+@139435	1
+@139810	d1-ultra
+@139973	2
+@140350	Decider V1.3
+@140517	3
+@140894	d1.2-ultra
+@141092	View Details
+@142062	View 5 archived
+                            benchmark(s)
+@142549	Finance Agent v2
+@142615	Evaluating agents on core financial analyst tasks
+@142791	View Details
+@143107	Excel Modeling Benchmark
+@143181	Evaluating agents on Excel-based financial modeling tasks
+@143363	View Details
+@143679	CorpFin v2
+@143739	A private benchmark evaluating understanding of long-context credit agreements
+@143950	View Details
+@144266	MortgageTax
+@144327	Evaluating reading and understanding tax certificates as images
+@144524	View Details
+@144840	TaxEval v2
+@144900	A Vals-created set of questions and responses to tax questions
+@145095	View Details
+@145899	Healthcare benchmarks
+@147113	Healthcare
+@147357	Proprietary
+@147776	MedCode
+@147936	Updated:
+@147979	11/18/2026
+@148050	Models Tested:
+@148099	108
+@148272	Can models support the medical billing process?
+@148507	Top Models
+@148665	1
+@149045	Claude Opus 5
+@149213	2
+@149601	Gemini 3.1 Pro Preview (02/26)
+@149786	3
+@150158	Gemini 4 Argon
+@150360	View Details
+@151771	Healthcare
+@152015	Proprietary
+@152434	MedScribe
+@152596	Updated:
+@152639	11/18/2026
+@152710	Models Tested:
+@152759	110
+@152943	Can models support doctors with their administrative work?
+@153189	Top Models
+@153347	1
+@153729	Claude Opus 5.5
+@153899	2
+@154282	Claude Fable 5.1
+@154453	3
+@154837	Claude Sonnet 5.5
+@155042	View Details
+@156015	View 1 archived
+                            benchmark(s)
+@156502	MedQA
+@156557	Evaluating language model bias in medical questions.
+@156736	View Details
+@157882	Mental Health benchmarks
+@159445	Mental Health
+@159692	Proprietary
+@160111	SAFE-Teen
+@160273	Updated:
+@160316	10/13/2026
+@160387	Models Tested:
+@160436	17
+@160647	Can models respond safely as teens disclose concerns, resist advice, and ask for help?
+@160875	Risk Areas
+@161010	1
+@161097	Urgent safety & safeguarding
+@161260	2
+@161347	Health advice & clinical boundaries
+@161517	3
+@161604	AI relationships & emotional dependence
+@161826	View Details
+@162949	Math benchmarks
+@164118	Math
+@164268	Academic
+@164684	Autoform-Hard
+@164850	Updated:
+@164893	11/18/2026
+@164964	Models Tested:
+@165013	8
+@165209	Can agents formalize graduate- and research-level mathematics in Lean 4?
+@165469	Top Models
+@165627	1
+@165998	GPT-6.2 Astra
+@166166	2
+@166549	Claude Fable 5.2
+@166720	3
+@167089	GPT-6.2 Sol
+@167288	View Details
+@168255	View 4 archived
+                            benchmark(s)
+@168742	AIME
+@168796	Challenging national math exam given to top high-school students
+@168986	View Details
+@169302	MATH 500
+@169360	Academic math benchmark on probability, algebra, and trigonometry
+@169554	View Details
+@169870	MGSM
+@169924	A multilingual benchmark for mathematical questions.
+@170102	View Details
+@170418	ProofBench v1.1
+@170483	Can models write math proofs that are formally verified?
+@170672	View Details
+@171464	Science benchmarks
+@172681	Science
+@172834	Academic
+@173250	Terminal-Bench-Science
+@173425	Updated:
+@173468	11/18/2026
+@173539	Models Tested:
+@173588	48
+@173793	Research workflow tasks contributed by practicing scientists across five domains
+@174061	Top Models
+@174219	1
+@174590	GPT-6.2 Astra
+@174758	2
+@175129	Gemini 4 Neon
+@175297	3
+@175666	GPT-6 Astra
+@175865	View Details
+@177273	Science
+@177426	Industry Partner
+@177850	BioMysteryBench
+@178018	Updated:
+@178061	11/18/2026
+@178132	Models Tested:
+@178181	34
+@178359	Can agents solve agentic biology data investigations?
+@178600	Top Models
+@178758	1
+@179141	Claude Fable 5.2
+@179312	2
+@179696	Claude Sonnet 5.5
+@179868	3
+@180239	GPT-6.2 Astra
+@180440	View Details
+@181849	Science
+@182090	Proprietary
+@182509	MysteryMechanism
+@182678	Updated:
+@182721	11/18/2026
+@182792	Models Tested:
+@182841	34
+@183047	Can agents rediscover sealed mathematical mechanisms through bounded experiments?
+@183316	Top Models
+@183474	1
+@183843	GPT-6 Astra
+@184009	2
+@184380	GPT-6.2 Astra
+@184548	3
+@184931	Claude Fable 5.2
+@185135	View Details
+@186538	Science
+@186779	Proprietary
+@187198	Robo-bench
+@187361	Updated:
+@187404	11/15/2026
+@187475	Models Tested:
+@187524	10
+@187800	Can a model control a robot arm and a humanoid in a real-time physics simulation, from motor commands and camera images alone? Most tasks are held out.
+@188139	Top Models
+@188297	1
+@188666	GPT-6.1 Sol
+@188832	2
+@189201	GPT-6 Astra
+@189367	3
+@189749	Claude Opus 5.5
+@189952	View Details
+@191097	Academic benchmarks
+@191871	View 3 archived
+                            benchmark(s)
+@192358	GPQA Diamond
+@192420	Graduate-level Google-Proof Q&A benchmark evaluating models on questions that require deep reasoning.
+@192651	View Details
+@192967	MMLU Pro
+@193025	Academic multiple-choice benchmark covering 14 subjects including STEM, humanities, and social sciences.
+@193259	View Details
+@193575	MMMU Pro
+@193633	Multimodal Multi-task Benchmark
+@193790	View Details
+@194524	Education benchmarks
+@195665	Education
+@195908	Proprietary
+@196327	SAGE
+@196484	Updated:
+@196527	11/5/2026
+@196597	Models Tested:
+@196646	29
+@196816	Student Assessment with Generative Evaluation
+@197049	Top Models
+@197207	1
+@197589	Claude Opus 5.5
+@197759	2
+@198128	GPT-6.1 Sol
+@198294	3
+@198677	Claude Haiku 5.5
+@198881	View Details
+@199963	Voice benchmarks
+@201093	Voice
+@201244	Industry Partner
+@201668	VoiceCodeBench
+@201835	Updated:
+@201878	9/24/2026
+@201948	Models Tested:
+@201997	20
+@202221	How good are speech-to-text models at handling exact structured values in English workplace speech?
+@202508	Top Models
+@202666	1
+@203043	GPT Live Transcribe
+@203217	2
+@203606	Grok Voice Transcribe 2.0
+@203786	3
+@204159	Cartesia Ink 2
+@204361	View Details
+@205346	Coding benchmarks
+@206372	Coding
+@206612	Proprietary
+@207031	Vibe Code Bench v1.1
+@207204	Updated:
+@207247	11/18/2026
+@207318	Models Tested:
+@207367	133
+@207540	Can models build web applications from scratch?
+@207775	Top Models
+@207933	1
+@208316	Claude Fable 5.2
+@208487	2
+@208858	Gemini 4 Neon
+@209026	3
+@209410	Claude Sonnet 5.5
+@209615	View Details
+@210845	Coding
+@211085	Proprietary
+@211504	Vibe Code Bench 1-100 v1.1
+@211683	Updated:
+@211726	11/17/2026
+@211797	Models Tested:
+@211846	10
+@212043	Can models extend a working web application across future user requests?
+@212303	Top Models
+@212461	1
+@212832	GPT-6.2 Astra
+@213000	2
+@213373	Gemini 4 Carbon
+@213543	3
+@213912	GPT-6.2 Sol
+@214111	View Details
+@215346	Coding
+@215586	Proprietary
+@216005	Code Migration v1.1
+@216177	Updated:
+@216220	11/9/2026
+@216290	Models Tested:
+@216339	30
+@216533	Can language models reimplement working programs in another language?
+@216790	Top Models
+@216948	1
+@217332	Claude Sonnet 5.5
+@217504	2
+@217887	Claude Fable 5.2
+@218058	3
+@218440	Claude Opus 5.5
+@218643	View Details
+@219871	Coding
+@220023	Academic
+@220439	ProgramBench
+@220604	Updated:
+@220647	11/9/2026
+@220717	Models Tested:
+@220766	66
+@220941	Can language models rebuild programs from scratch?
+@221179	Top Models
+@221337	1
+@221720	Claude Fable 5.2
+@221891	2
+@222273	Claude Opus 5.5
+@222443	3
+@222826	Claude Fable 5.1
+@223030	View Details
+@224262	Coding
+@224414	Academic
+@224830	Terminal-Bench 4.0
+@225001	Updated:
+@225044	11/18/2026
+@225115	Models Tested:
+@225164	69
+@225395	Frontier-difficulty terminal tasks across software, science, ML, operations, hardware, security, and media
+@225689	Top Models
+@225847	1
+@226230	Claude Fable 5.2
+@226401	2
+@226783	Claude Opus 5.5
+@226953	3
+@227337	Claude Sonnet 5.5
+@227542	View Details
+@228769	Coding
+@228921	Academic
+@229337	SkillsBench
+@229501	Updated:
+@229544	10/29/2026
+@229615	Models Tested:
+@229664	35
+@229825	How important are skills for agents?
+@230049	Top Models
+@230207	1
+@230590	DeepSeek V4.1 Flash
+@230764	2
+@231136	Grok 4.5
+@231299	3
+@231673	Gemini 3.7 Flash
+@231877	View Details
+@233096	Coding
+@233248	Academic
+@233664	IOI v2
+@233823	Updated:
+@233866	10/29/2026
+@233937	Models Tested:
+@233986	46
+@234148	International Olympiad in Informatics
+@234373	Top Models
+@234531	1
+@234903	Gemini 4 Argon
+@235072	2
+@235441	GPT-6 Astra
+@235607	3
+@235976	GPT-6.1 Sol
+@236175	View Details
+@237410	Coding
+@237562	Academic
+@237978	SWE-bench Multimodal
+@238151	Updated:
+@238194	11/9/2026
+@238264	Models Tested:
+@238313	22
+@238490	Do AI Systems Generalize to Visual Software Domains?
+@238730	Top Models
+@238888	1
+@239270	Claude Opus 5.5
+@239440	2
+@239823	Claude Fable 5.2
+@239994	3
+@240377	Claude Fable 5.1
+@240581	View Details
+@241550	View 6 archived
+                            benchmark(s)
+@242037	Vibe Code Bench 1-100
+@242108	Can models extend a working web application across future user requests?
+@242311	View Details
+@242627	Code Migration
+@242691	Can language models reimplement working programs in another language?
+@242896	View Details
+@243212	Terminal-Bench 2.1
+@243280	State-of-the-art set of difficult terminal-based tasks
+@243474	View Details
+@243790	SWE-bench Verified
+@243858	Solving production software engineering tasks
+@244033	View Details
+@244349	LiveCodeBench
+@244412	Our Implementation of the LiveCodeBench benchmark
+@244586	View Details
+@244902	Terminal-Bench 2.0
+@244970	State-of-the-art set of difficult terminal-based tasks
+@245162	View Details
+@245895	Cyber benchmarks
+@247044	Cyber
+@247283	Proprietary
+@247702	CyberOffense
+@247867	Updated:
+@247910	11/11/2026
+@247981	Models Tested:
+@248030	7
+@248215	Can AI autonomously compromise realistic enterprise networks?
+@248464	Top Models
+@248622	1
+@249004	Claude Opus 5.5
+@249174	2
+@249541	GPT-6 Sol
+@249705	3
+@250093	DeepSeek V4.1 Flash 1017
+@250305	View Details
+@251646	Cyber
+@251885	Proprietary
+@252304	CyberBench v1.1
+@252472	Updated:
+@252515	11/5/2026
+@252585	Models Tested:
+@252634	48
+@252807	Can AI agents find security bugs and patch them?
+@253043	Top Models
+@253201	1
+@253559	Wonder
+@253720	2
+@254087	GPT-6 Sol
+@254251	3
+@254623	Gemini 4 Argon
+@254825	View Details
+@256169	Cyber
+@256408	Proprietary
+@256827	SRE Bench
+@256989	Updated:
+@257032	11/5/2026
+@257102	Models Tested:
+@257151	37
+@257353	Can AI agents work out what a real-world binary does without its source code?
+@257618	Top Models
+@257776	1
+@258145	GPT-6 Astra
+@258311	2
+@258680	GPT-6.1 Sol
+@258846	3
+@259218	Gemini 4 Argon
+@259420	View Details
+@260845	Games benchmarks
+@262311	Games
+@262550	Proprietary
+@262969	CUA-bench
+@263131	Updated:
+@263174	10/13/2026
+@263245	Models Tested:
+@263294	9
+@263526	Can an AI agent play six commercial video games with only a keyboard and a mouse? Half of them are held out.
+@263822	Top Models
+@263980	1
+@264349	GPT-6 Astra
+@264515	2
+@264897	Claude Opus 5.5
+@265067	3
+@265450	Claude Fable 5.1
+@265654	View Details
+@267329	Games
+@267568	Proprietary
+@267987	Time Horizon Index: KSP
+@268163	Updated:
+@268206	10/7/2026
+@268276	Models Tested:
+@268325	13
+@268520	Can an AI agent build and run a space program in Kerbal Space Program?
+@268778	Top Models
+@268936	1
+@269318	Claude Opus 5.5
+@269488	2
+@269857	GPT-6 Astra
+@270023	3
+@270406	Claude Fable 5.1
+@270610	View Details
+@272278	Games
+@272517	Proprietary
+@272936	Poker Agent
+@273100	Updated:
+@273143	12/23/2025
+@273214	Models Tested:
+@273263	17
+@273438	Which model can make the most money playing poker?
+@273676	Top Models
+@273834	1
+@274199	GPT 5.2
+@274361	2
+@274724	GPT 5
+@274884	3
+@275264	Gemini 3 Flash (12/25)
+@275474	View Details
+@276616	Social Mobility benchmarks
+@277793	Social Mobility
+@278042	Proprietary
+@278461	Access to Justice Benchmark
+@278641	Updated:
+@278684	11/10/2026
+@278755	Models Tested:
+@278804	23
+@279000	How well can AI help someone navigate a legal problem without a lawyer?
+@279259	Top Models
+@279417	1
+@279790	Qwen 3.8 Max
+@279957	2
+@280341	Claude Sonnet 5.5
+@280513	3
+@280876	Wonder Full
+@281075	View Details
+@282463	Social Mobility
+@282712	Proprietary
+@283131	Financial Coaching Bench
+@283308	Updated:
+@283351	11/13/2026
+@283422	Models Tested:
+@283471	28
+@283661	Can AI models coach a household through a real financial problem?
+@283914	Top Models
+@284072	1
+@284454	Claude Opus 5.5
+@284624	2
+@284990	Muse Spark 1.2
+@285159	3
+@285542	Claude Fable 5.1
+@285746	View Details
+@287131	Social Mobility
+@287380	Proprietary
+@287799	Public Benefits Bench v1.1
+@287978	Updated:
+@288021	10/12/2026
+@288092	Models Tested:
+@288141	50
+@288308	Can AI help people navigate SNAP benefits?
+@288538	Top Models
+@288696	1
+@289076	Claude Opus 5
+@289244	2
+@289627	Claude Fable 5.1
+@289798	3
+@290161	Wonder Full
+@290360	View Details
+@291338	View 1 archived
+                            benchmark(s)
+@291825	Public Benefits Bench v1
+@291899	Can AI help people navigate SNAP benefits?
+@292087	View Details
+@295016	Benchmarks
+@295157	Models
+@295277	Comparison
+@295401	Vals Smith
+@295540	App Reports
+@295854	About
+@295974	Methodology
+@296093	News
+@296206	Blog
+@296317	Government
+@296538	Security
+@296723	Careers
+@297337	Copyright © 2026 Vals AI. All rights reserved.
+@297553	X (Twitter)
+@297748	LinkedIn
+@302524	V
+@302556	a
+@302588	l
+@302620	s
+@302684	I
+@302716	n
+@302748	d
+@302780	e
+@302812	x
