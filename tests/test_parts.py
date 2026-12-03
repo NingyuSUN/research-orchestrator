@@ -487,6 +487,141 @@ class WarmResumeAndMemoryParts(unittest.TestCase):
                 self.assertIsNone(pack["brief"])
                 self.assertEqual(pack["errors"], [])
 
+    def test_hyphen_prefixed_cli_arguments_parse_cleanly_under_argparse(self) -> None:
+        import argparse
+        import json
+        from unittest import mock
+        from research_orchestrator.components import Evidence, Memory
+
+        cit = "evidence:cv_" + "a" * 64 + "#b1"
+
+        def parse_evidence_argv(argv, timeout):
+            parser = argparse.ArgumentParser(prog="evidence-db")
+            parser.add_argument("--db", required=True)
+            sub = parser.add_subparsers(dest="cmd", required=True)
+            p_check = sub.add_parser("check")
+            p_check.add_argument("--citation", required=True)
+            p_check.add_argument("--quote", required=True)
+            p_check.add_argument("--accept-independent-reading", action="store_true")
+            p_search = sub.add_parser("search")
+            p_search.add_argument("query")
+            p_search.add_argument("--limit", type=int, default=5)
+            p_show = sub.add_parser("show")
+            p_show.add_argument("--citation", required=True)
+            ns = parser.parse_args(argv[1:])
+            if ns.cmd == "check":
+                return 0, json.dumps({"admitted": True, "quote_matches": True, "quote": ns.quote}), ""
+            if ns.cmd == "search":
+                return 0, json.dumps([{"citation": cit, "text": ns.query, "source": {"document_id": "d1"}}]), ""
+            return 0, json.dumps({"source": {"source_id": "s1", "document_id": "d1"}}), ""
+
+        ev = Evidence({"enabled": True, "command": ["evidence-db"], "store": "/tmp/ro-ev"})
+        with mock.patch("research_orchestrator.components._run", side_effect=parse_evidence_argv):
+            for hyph_quote in ("-33.33%", "-c.123A>G", "-p<0.001"):
+                verdict = ev.check(cit, hyph_quote, refresh=True)
+                self.assertEqual(verdict["status"], "admitted")
+            pack = ev.search(["-log10(p)"])
+            self.assertEqual(pack["errors"], [])
+            self.assertEqual(pack["passages"][0]["text"], "-log10(p)")
+
+        def parse_memory_argv(argv, timeout):
+            parser = argparse.ArgumentParser(prog="memory")
+            parser.add_argument("--state")
+            sub = parser.add_subparsers(dest="cmd", required=True)
+            p_brief = sub.add_parser("brief")
+            p_brief.add_argument("--project", required=True)
+            p_brief.add_argument("--role", default="manager")
+            p_brief.add_argument("--max-bytes", type=int, default=8192)
+            p_brief.add_argument("--question")
+            p_brief.add_argument("--topic")
+            p_query = sub.add_parser("query")
+            p_query.add_argument("--project", required=True)
+            p_query.add_argument("--search", required=True)
+            p_query.add_argument("--limit", type=int, default=5)
+            ns = parser.parse_args(argv[2:])
+            if ns.cmd == "brief":
+                return 0, json.dumps({"question": ns.question, "topic": ns.topic}), ""
+            return 0, json.dumps({"results": [{"id": "n1", "label": ns.search}]}), ""
+
+        mem = Memory({"enabled": True, "command": ["python3", "network_update.py"],
+                      "state_dir": "/tmp/ro-mem", "projects": ["p1"]})
+        with mock.patch("research_orchestrator.components._run", side_effect=parse_memory_argv):
+            brief_data, brief_err = mem.brief("p1", question="-33.33% delta?", topic="-log10(p)")
+            self.assertEqual(brief_err, "")
+            self.assertEqual(brief_data, {"question": "-33.33% delta?", "topic": "-log10(p)"})
+            q_res = mem._query("p1", "-log10(p)")
+            self.assertNotIn("error", q_res)
+            self.assertEqual(q_res["results"][0]["label"], "-log10(p)")
+
+    def test_extract_json_only_returns_dict_and_limits_and_show_plan_and_build_config(self) -> None:
+        import contextlib
+        import importlib.util
+        import io
+        import os
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+        from research_orchestrator.config import repo_root
+
+        # extract_json must never return non-dict primitives or top-level arrays
+        self.assertIsNone(extract_json("123"))
+        self.assertIsNone(extract_json('"plain string"'))
+        self.assertIsNone(extract_json("true"))
+        self.assertIsNone(extract_json("[1, 2, 3]"))
+        self.assertEqual(extract_json('[{"action": "complete"}]'), {"action": "complete"})
+
+        # validate_config must reject negative/zero/bool numeric limits
+        for bad_limits in (
+            {"deadline_s": -5},
+            {"max_rework": -2},
+            {"max_plan_rework": -1},
+            {"call_timeout_s": 0},
+            {"call_timeout_s": -10},
+            {"deadline_s": True},
+            {"max_rework": False},
+            {"max_plan_rework": True},
+            {"call_timeout_s": True},
+            {"max_calls": True},
+        ):
+            with self.assertRaises(ConfigError, msg=str(bad_limits)):
+                load_config(None, {"state_dir": "/tmp/ro-state", "limits": bad_limits})
+
+        ok_cfg = load_config(None, {"state_dir": "/tmp/ro-state",
+                                    "limits": {"deadline_s": 0, "max_rework": 0,
+                                               "max_plan_rework": 0, "call_timeout_s": 1}})
+        self.assertEqual(ok_cfg["limits"]["call_timeout_s"], 1)
+
+        # configs/build.toml loads cleanly even without untracked configs/local.toml
+        build_cfg = load_config(repo_root() / "configs" / "build.toml", {"state_dir": "/tmp/ro-state"})
+        self.assertEqual(build_cfg["limits"]["call_timeout_s"], 7200)
+
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "child.toml").write_text(
+                'optional_include = ["missing.toml", "present.toml"]\n[limits]\ncall_timeout_s = 7200\n',
+                encoding="utf-8",
+            )
+            Path(folder, "present.toml").write_text('[limits]\nmax_calls = 25\n', encoding="utf-8")
+            merged = load_config(Path(folder, "child.toml"), {"state_dir": "/tmp/ro-state"})
+            self.assertEqual((merged["limits"]["max_calls"], merged["limits"]["call_timeout_s"]), (25, 7200))
+
+            # tools/show_plan.py handles empty store and unknown run_id cleanly and closes Store
+            spec = importlib.util.spec_from_file_location("show_plan", repo_root() / "tools" / "show_plan.py")
+            assert spec is not None and spec.loader is not None
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            with mock.patch.dict(os.environ, {"RO_STATE_DIR": folder}, clear=False):
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    rc_empty = mod.main([])
+                self.assertEqual(rc_empty, 1)
+                self.assertIn("no runs recorded", err.getvalue())
+
+                err2 = io.StringIO()
+                with contextlib.redirect_stderr(err2):
+                    rc_unknown = mod.main(["nonexistent-run"])
+                self.assertEqual(rc_unknown, 1)
+                self.assertIn("unknown run", err2.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

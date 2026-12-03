@@ -105,11 +105,11 @@ class Memory:
               question: str | None = None, topic: str | None = None) -> tuple[dict[str, Any] | None, str]:
         """Fetch the v1 bounded decision brief; gracefully return (None, '') on legacy v0/main."""
         limit = int(max_bytes or self.settings.get("brief_bytes", 8192))
-        argv = [*self._base(), "brief", "--project", project, "--role", role, "--max-bytes", str(limit)]
+        argv = [*self._base(), "brief", f"--project={project}", f"--role={role}", f"--max-bytes={limit}"]
         if question:
-            argv += ["--question", question]
+            argv.append(f"--question={question}")
         if topic:
-            argv += ["--topic", topic]
+            argv.append(f"--topic={topic}")
         code, out, err = _run(argv, int(self.settings.get("timeout_s", 120)))
         if code != 0:
             combined = f"{err} {out}".lower()
@@ -123,8 +123,8 @@ class Memory:
         return (body if isinstance(body, dict) else None), ""
 
     def _query(self, project: str, query: str) -> dict[str, Any]:
-        argv = [*self._base(), "query", "--project", project, "--search", query,
-                "--limit", str(self.settings.get("limit", 5))]
+        argv = [*self._base(), "query", f"--project={project}", f"--search={query}",
+                f"--limit={self.settings.get('limit', 5)}"]
         code, out, err = _run(argv, int(self.settings.get("timeout_s", 120)))
         if code != 0:
             return {"query": query, "error": _clip(err or out, 400), "results": []}
@@ -210,7 +210,7 @@ class Evidence:
     def inspect_citation(self, citation: str) -> dict[str, Any] | None:
         if not self.enabled:
             return None
-        reply = self._json_command("show", "--citation", citation)
+        reply = self._json_command("show", f"--citation={citation}")
         source = reply.get("source")
         if not isinstance(source, dict) or not source.get("source_id"):
             return None
@@ -248,7 +248,7 @@ class Evidence:
         reply = self._json_command("memory", "--memory-db", str(memory_db), "list")
         items = [item for item in (reply.get("items") or []) if isinstance(item, dict)]
         if citation and not document_id and any(not item.get("citation") for item in items):
-            source = self._json_command("show", "--citation", citation).get("source") or {}
+            source = self._json_command("show", f"--citation={citation}").get("source") or {}
             document_id = source.get("document_id") if isinstance(source, dict) else None
         return [{**{k: v for k, v in item.items() if k != "actor"},
                  "citable": False, "authority": "advisory_note_only", "scientifically_verified": False}
@@ -273,8 +273,8 @@ class Evidence:
         pack: dict[str, Any] = {"store": self.settings.get("store"), "passages": [], "errors": []}
         seen: set[str] = set()
         for query in queries:
-            code, out, err = _run([*self._base(), "search", query, "--limit",
-                                   str(self.settings.get("search_limit", 5))], int(self.settings.get("timeout_s", 180)))
+            code, out, err = _run([*self._base(), "search", f"--limit={self.settings.get('search_limit', 5)}",
+                                   "--", query], int(self.settings.get("timeout_s", 180)))
             try:
                 hits = json.loads(out) if code == 0 else None
             except ValueError:
@@ -327,7 +327,7 @@ class Evidence:
         elif not (quote or "").strip():
             verdict = {"status": "rejected", "reason": "a cited claim needs the verbatim quotation"}
         else:
-            argv = [*self._base(), "check", "--citation", citation, "--quote", quote]
+            argv = [*self._base(), "check", f"--citation={citation}", f"--quote={quote}"]
             if self.settings.get("accept_independent_reading"):
                 argv.append("--accept-independent-reading")
             code, out, err = _run(argv, int(self.settings.get("timeout_s", 180)))

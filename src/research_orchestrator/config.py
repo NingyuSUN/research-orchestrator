@@ -80,8 +80,8 @@ DEFAULTS: dict[str, Any] = {
             "light_model": "",
             "review_model": "",
             "model_effort_suffix": False,   # true: send "<model>-<effort>", e.g. gemini-4-carbon-high
-            # true: agy's default mode with --sandbox, so Gemini can run shell commands (read-only
-            # work is then read-only only by instruction); false: plan mode, no commands at all
+            # workspace-write uses default mode with --sandbox when run_commands is true (else accept-edits);
+            # read-only tasks and reviews use --mode plan unless both run_commands and read_only_commands are true
             "run_commands": True,
             "read_only_commands": False,
             "effort_map": {"medium": "medium", "high": "high", "xhigh": "xhigh"},
@@ -183,14 +183,19 @@ def default_config_path() -> Path | None:
 
 
 def _read(path: Path, depth: int) -> dict[str, Any]:
-    """One TOML file, with the files named in its `include` list merged in underneath it."""
+    """One TOML file, with `include` and existing `optional_include` files merged underneath it."""
     if depth > 5:
         raise ConfigError(f"include nesting is too deep at {path}")
     with path.open("rb") as handle:
         data = tomllib.load(handle)
     merged: dict[str, Any] = {}
+    parent = path.resolve().parent
     for name in data.pop("include", []):
-        _merge(merged, _read(path.resolve().parent / name, depth + 1))
+        _merge(merged, _read(parent / name, depth + 1))
+    for name in data.pop("optional_include", []):
+        candidate = parent / name
+        if candidate.is_file():
+            _merge(merged, _read(candidate, depth + 1))
     return _merge(merged, data)
 
 
@@ -305,17 +310,20 @@ def validate_config(config: dict[str, Any]) -> None:
         raise ConfigError("routing.review.majority_quorum must be a boolean")
     if type(review.get("rework_on_minor", False)) is not bool:
         raise ConfigError("routing.review.rework_on_minor must be a boolean")
-    if int(review.get("dissent_quorum_after_rework", 0)) < 0:
+    if type(review.get("dissent_quorum_after_rework", 0)) is bool or int(review.get("dissent_quorum_after_rework", 0)) < 0:
         raise ConfigError("routing.review.dissent_quorum_after_rework may not be negative")
     if not any(rule.get("task_type") == "general" for rule in config["routing"]["rules"]):
         raise ConfigError("routing.rules needs a 'general' fallback rule")
     limits = config["limits"]
     if type(limits.get("warm_rework", True)) is not bool:
         raise ConfigError("limits.warm_rework must be a boolean")
-    for key in ("max_depth", "max_children", "max_calls", "max_attempts", "max_parallel",
-                "max_delegation_rounds"):
-        if int(limits[key]) < (0 if key == "max_depth" else 1):
-            raise ConfigError(f"limits.{key} is too small")
+    zero_ok = {"max_depth", "max_rework", "max_plan_rework", "deadline_s"}
+    for key in ("max_depth", "max_children", "max_calls", "max_attempts", "max_rework",
+                "max_delegation_rounds", "max_plan_rework", "max_parallel",
+                "call_timeout_s", "deadline_s"):
+        val = limits.get(key)
+        if type(val) is bool or not isinstance(val, int) or val < (0 if key in zero_ok else 1):
+            raise ConfigError(f"limits.{key} is invalid or too small")
     memory = config.get("memory") or {}
     if int(memory.get("brief_bytes", 8192)) < 1024:
         raise ConfigError("memory.brief_bytes must be at least 1024")

@@ -5,12 +5,13 @@ written to a file and a one-line shell script hands it over. `command` is the sh
 that script: a local one, or a WSL login shell when `agy` is installed inside WSL.
 
 Commands. Headless `agy` cannot ask for permission, so anything that needs approval is denied.
-`--mode plan` and `--mode accept-edits` both make every shell command need approval; the default
-mode with `--sandbox` runs commands inside the terminal sandbox without asking (no network, writes
-only in the working directory and temp folders) and lets the editing tools change workspace files.
-Checked with agy 1.5.13 on 2026-11-20. So every call uses the default mode with `--sandbox`. A
-read-only call is then read-only only because the prompt says so; `run_commands = false` brings
-back plan mode, where Gemini cannot run anything.
+Read-only tasks and reviews default to `--mode plan --sandbox` (`read_only_commands = false`),
+where `agy` enforces read-only access and denies shell commands (headless `agy` 1.5.18 denies Bash
+outside plan mode unless opted in). Setting both `run_commands = true` and `read_only_commands = true`
+switches read-only calls to the default mode with `--sandbox`, where sandboxed shell commands can run
+and read-only access is enforced only by instruction. `workspace-write` tasks use the default mode with
+`--sandbox` when `run_commands = true` (no network, writes only in the working directory and temp
+folders), or `--mode accept-edits --sandbox` when `run_commands = false`.
 """
 from __future__ import annotations
 
@@ -55,7 +56,8 @@ def parse_result(stdout: str) -> dict[str, Any] | None:
 class AntigravityCliAdapter(CliAdapter):
     """Settings: command (shell prefix, e.g. ["/bin/bash", "-lc"] or
     ["wsl.exe", "-d", "Ubuntu", "--exec", "/bin/bash", "-lc"]), binary ("agy"), wsl, model, extra_args,
-    run_commands (default true: Gemini may run sandboxed shell commands)."""
+    run_commands (default true: workspace-write may run sandboxed shell commands), and
+    read_only_commands (default false: read-only calls stay in --mode plan unless opted in)."""
     name = "antigravity_cli"
 
     def mode(self, request: Request) -> str:

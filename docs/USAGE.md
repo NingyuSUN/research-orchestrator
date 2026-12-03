@@ -33,7 +33,8 @@ gives no detail on models, effort or limits; those parts are this project's own.
    protocol error.
 3. **The program routes it.** Three things are decided separately. Type picks the channel.
    Difficulty picks the effort: `speed` starts at the lowest allowed level, `basic` at the rule's
-   level, `hard` one step higher, and each revision adds a step. Model class picks the model:
+   level, and `hard` one step higher (revisions stay at that effort unless `effort.escalate_on_rework = true`).
+   Model class picks the model:
    `main` is the channel's strongest; `light` is its second-tier model, meant for plain work
    whose result can be checked directly. Light work runs at whatever effort its difficulty calls
    for, is not reviewed on its own (the lead checks it when combining), cannot split further, and
@@ -71,7 +72,8 @@ These are limits in code, not requests in a prompt.
   keeps back what it needs for its own synthesis and review and shares the rest among its
   children; subtasks never each receive the full budget.
 - **Effort.** `medium` is the lowest level sent. A configuration that names `low` is refused.
-  Effort rises one step when a task is sent back for revision.
+  Revisions stay at the task's difficulty effort by default (`effort.escalate_on_rework = false`);
+  set `effort.escalate_on_rework = true` to raise effort one step when a task is sent back for revision.
 - **Failure is visible.** A failed or unaccepted subtask reaches its parent marked as such.
   A reply that breaks the reply format is retried and then fails.
 - **Execution and acceptance are separate.** A task can finish (`succeeded`) and still be
@@ -142,10 +144,10 @@ the exact command line and the raw output.
 |---|---|---|
 | `codex` | `codex exec --json --output-schema` | read-only sandbox unless the task allows writing |
 | `claude` | `claude -p --output-format json --json-schema` | only `Read, Grep, Glob` unless the task allows writing |
-| `gemini` | `agy -p --output-format json --json-schema` (Antigravity CLI) | default mode with `--sandbox`, so shell commands run inside the terminal sandbox (no network; writes only in the working directory and temp folders); a read-only task is read-only only by instruction, and `run_commands = false` brings back plan mode with no commands; the prompt is passed from a file; the model that ran is not reported |
+| `gemini` | `agy -p --output-format json --json-schema` (Antigravity CLI) | `read-only` tasks and reviews run in `--mode plan --sandbox` by default (`read_only_commands = false`, so `agy` enforces read-only access with no shell commands); setting `read_only_commands = true` (with `run_commands = true`) opts read-only calls into the default mode with `--sandbox` (read-only only by instruction); `workspace-write` tasks use the default mode with `--sandbox` when `run_commands = true` (no network; writes only in the working directory and temp folders), or `--mode accept-edits --sandbox` when `run_commands = false`; the prompt is passed from a file; the model that ran is not reported |
 
-Why not `--mode plan` or `--mode accept-edits`: in both, every shell command needs approval, and
-headless `agy` can only deny it (checked with agy 1.5.13). `permissions.allow` rules in
+Headless `agy` cannot ask for interactive permission, so in `--mode plan` and `--mode accept-edits`
+any shell command attempt is denied. `permissions.allow` rules in
 `~/.gemini/antigravity-cli/settings.json` apply inside and outside the sandbox, so a broad rule such
 as `command(powershell.exe)` lets Gemini run that command unsandboxed without asking.
 

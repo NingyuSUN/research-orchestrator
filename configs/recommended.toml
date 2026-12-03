@@ -57,7 +57,8 @@ model_effort_suffix = true     # sends <model>-<effort>; Carbon & Flash top leve
 effort_map = { medium = "medium", high = "high" }
 
 # --- who does what ----------------------------------------------------------------------------
-# Every type starts at high. "hard" and each revision add one step, up to the channel's ceiling.
+# Every type starts at high; "hard" adds one step up to the channel's ceiling
+# (escalate_on_rework = false keeps revisions at the task's difficulty effort).
 # The deep tier (below) starts the lead at xhigh.
 
 [[routing.rules]]

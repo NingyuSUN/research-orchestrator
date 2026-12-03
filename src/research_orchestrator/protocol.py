@@ -114,19 +114,23 @@ def check_schema(value: Any, schema: dict[str, Any], path: str = "$") -> list[st
     return errors
 
 
-def extract_json(text: str) -> Any | None:
+def extract_json(text: str) -> dict[str, Any] | None:
     """Return the first JSON object found in a model reply, or None."""
     if not text:
         return None
     text = text.strip()
     try:
-        return json.loads(text)
+        value = json.loads(text)
+        if isinstance(value, dict):
+            return value
     except ValueError:
         pass
     fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.S)
     if fenced:
         try:
-            return json.loads(fenced.group(1))
+            value = json.loads(fenced.group(1))
+            if isinstance(value, dict):
+                return value
         except ValueError:
             pass
     decoder = json.JSONDecoder()
