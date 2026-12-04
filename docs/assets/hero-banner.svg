@@ -1,87 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="rh-title rh-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-labelledby="rh-title rh-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, 'DejaVu Sans', Helvetica Neue, Arial, sans-serif">
   <title id="rh-title">research-orchestrator: a $0 notary plus a light reviewer reached J = +0.958</title>
-  <desc id="rh-desc">Banner. Left rail: research-orchestrator, bounded multi-model orchestration, 185 automated tests, Python 3.10 or newer, zero runtime dependencies, Codex, Claude and Gemini channels. Right: the headline Multi-model orchestrator: $0 notary plus light reviewer hit J = +0.958; it enforces hard call budgets in code, checks evidence deterministically and decides via a two-of-three quorum. A four-step pipeline: 1 Split, 2 Execute, 3 Stage-4 Notary, 4 Asymmetric Quorum. Four key figures from the P3 benchmark: zero dollars of model spend for the Stage-4 notary, which blocked 10 of 24 defects with 0 of 24 false blocks; Youden&#x27;s J of plus 0.958 for Flash 3.8 behind Stage 4, with 24 of 24 recall and 1 of 24 false blocks; 62 percent fewer false blocks under a two-of-three quorum on the budget panel, 13 to 5 of 24; 1,301 controlled evaluations across 10 models and 3 vendors.</desc>
+  <desc id="rh-desc">Banner. Left rail: research-orchestrator, bounded multi-model orchestration, 185 automated tests, Python 3.10 or newer, zero runtime dependencies, Codex, Claude and Gemini channels. Right: the headline Multi-model orchestrator: $0 notary plus light reviewer hit J = +0.958; it enforces hard call budgets in code, checks evidence deterministically and decides via a two-of-three quorum. A four-step pipeline: 1 Split, 2 Execute, 3 Stage-4 Notary, 4 Asymmetric Quorum. Four key figures from the P3 benchmark: zero dollars of model spend for the Stage-4 notary, which blocked 10 of 24 defects with 0 of 24 false blocks; Youden's J of +0.958 for Flash 3.8 behind Stage 4, with 24 of 24 recall and 1 of 24 false blocks; 62 percent fewer false blocks under a two-of-three quorum on the budget panel, 13 to 5 of 24; 1,301 controlled evaluations across 10 models and 3 vendors.</desc>
   <defs>
     <clipPath id="rh-clip"><rect x="1" y="1" width="958" height="448" rx="12"/></clipPath>
-    <linearGradient id="rh-rail" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="55%" stop-color="#03522D"/>
-      <stop offset="100%" stop-color="#0E3E1B"/>
-    </linearGradient>
   </defs>
 
-  <!-- Frame and rail -->
+  <!-- Frame and solid BCG-Green rail -->
   <rect x="1" y="1" width="958" height="448" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-  <rect width="255" height="450" fill="url(#rh-rail)" clip-path="url(#rh-clip)"/>
+  <g clip-path="url(#rh-clip)">
+    <rect x="0" y="0" width="255" height="450" fill="#03522D"/>
+    <rect x="0" y="392" width="255" height="58" fill="#0E3E1B"/>
+  </g>
   <rect x="1" y="1" width="958" height="448" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>
 
   <!-- Tool and capabilities -->
   <text x="24" y="32" font-size="13" font-weight="700" letter-spacing="1.1" fill="#A8F0B8">COMMAND-LINE TOOL</text>
   <text x="24" y="78" font-size="30" font-weight="700" fill="#FFFFFF">research-</text>
   <text x="24" y="112" font-size="30" font-weight="700" fill="#FFFFFF">orchestrator</text>
-  <text x="24" y="146" font-size="16" fill="#FFFFFF">Bounded Multi-Model</text>
-  <text x="24" y="168" font-size="16" fill="#FFFFFF">Orchestration</text>
+  <text x="24" y="146" font-size="16" font-weight="400" fill="#FFFFFF">Bounded Multi-Model</text>
+  <text x="24" y="168" font-size="16" font-weight="400" fill="#FFFFFF">Orchestration</text>
   <line x1="24" y1="190" x2="231" y2="190" stroke="#29BA74" stroke-width="1"/>
   <rect x="24" y="208" width="6" height="6" fill="#29BA74"/>
   <text x="39" y="217" font-size="15" font-weight="600" fill="#FFFFFF">185 automated tests</text>
-  <line x1="24" y1="232" x2="231" y2="232" stroke="#29BA74" stroke-width="1"/>
+  <line x1="24" y1="232" x2="231" y2="232" stroke="#197A56" stroke-width="1"/>
   <rect x="24" y="250" width="6" height="6" fill="#29BA74"/>
   <text x="39" y="259" font-size="15" font-weight="600" fill="#FFFFFF">Python 3.10+</text>
-  <line x1="24" y1="274" x2="231" y2="274" stroke="#29BA74" stroke-width="1"/>
+  <line x1="24" y1="274" x2="231" y2="274" stroke="#197A56" stroke-width="1"/>
   <rect x="24" y="292" width="6" height="6" fill="#29BA74"/>
   <text x="39" y="301" font-size="15" font-weight="600" fill="#FFFFFF">Zero runtime</text>
   <text x="39" y="321" font-size="15" font-weight="600" fill="#FFFFFF">dependencies</text>
-  <line x1="24" y1="335" x2="231" y2="335" stroke="#29BA74" stroke-width="1"/>
+  <line x1="24" y1="335" x2="231" y2="335" stroke="#197A56" stroke-width="1"/>
   <rect x="24" y="354" width="6" height="6" fill="#29BA74"/>
   <text x="39" y="363" font-size="15" font-weight="600" fill="#FFFFFF">Codex · Claude · Gemini</text>
-  <line x1="24" y1="380" x2="231" y2="380" stroke="#29BA74" stroke-width="1"/>
-  <text x="24" y="422" font-size="13.5" font-weight="600" fill="#A8F0B8">ro run · ro gate · ro record</text>
+  <text x="24" y="426" font-size="13.5" font-weight="600" fill="#A8F0B8">ro run · ro gate · ro record</text>
 
   <!-- P3 benchmark headline -->
-  <text x="281" y="32" font-size="13" font-weight="700" letter-spacing="0.9" fill="#575757">RESEARCH ORCHESTRATOR / P3 MULTI-TIER BENCHMARK</text>
+  <text x="281" y="32" font-size="13" font-weight="700" letter-spacing="0.9" fill="#575757">RESEARCH ORCHESTRATOR · P3 MULTI-TIER BENCHMARK</text>
   <text x="281" y="66" font-size="27" font-weight="700" fill="#03522D">Multi-model orchestrator:</text>
   <text x="281" y="98" font-size="27" font-weight="700" fill="#03522D">$0 notary + light reviewer hit J = +0.958.</text>
-  <text x="281" y="123" font-size="15" fill="#575757">Enforces hard call budgets in code, checks evidence deterministically,</text>
-  <text x="281" y="143" font-size="15" fill="#575757">and decides via 2/3 quorum.</text>
+  <text x="281" y="123" font-size="15" font-weight="400" fill="#575757">Enforces hard call budgets in code, checks evidence deterministically,</text>
+  <text x="281" y="143" font-size="15" font-weight="400" fill="#575757">and decides via 2/3 quorum.</text>
 
   <!-- Four-step pipeline -->
-  <rect x="281" y="157" width="655" height="90" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
-  <path d="M362 181 H446" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M440 177 L446 181 L440 185" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M500 181 H610" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M604 177 L610 181 L604 185" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M664 181 H810" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M804 177 L810 181 L804 185" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="281" y="157" width="649" height="90" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <path d="M362 181H446" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M440 177L446 181L440 185" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M500 181H608" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M602 177L608 181L602 185" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M662 181H804" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M798 177L804 181L798 185" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
   <circle cx="335" cy="181" r="18" fill="#03522D"/>
   <text x="335" y="187" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
   <text x="335" y="218" font-size="15" font-weight="700" text-anchor="middle" fill="#212427">Split</text>
-  <text x="335" y="237" font-size="13.5" text-anchor="middle" fill="#575757">plan + route</text>
+  <text x="335" y="237" font-size="13.5" font-weight="400" text-anchor="middle" fill="#575757">plan + route</text>
+
   <circle cx="473" cy="181" r="18" fill="#03522D"/>
   <text x="473" y="187" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
   <text x="473" y="218" font-size="15" font-weight="700" text-anchor="middle" fill="#212427">Execute</text>
-  <text x="473" y="237" font-size="13.5" text-anchor="middle" fill="#575757">parallel authors</text>
-  <circle cx="637" cy="181" r="18" fill="#29BA74"/>
-  <text x="637" y="187" font-size="17" font-weight="700" text-anchor="middle" fill="#03522D">3</text>
-  <text x="637" y="218" font-size="15" font-weight="700" text-anchor="middle" fill="#212427">Stage-4 Notary</text>
-  <text x="637" y="237" font-size="13.5" text-anchor="middle" fill="#575757">deterministic, $0</text>
-  <circle cx="837" cy="181" r="18" fill="#29BA74"/>
-  <text x="837" y="187" font-size="17" font-weight="700" text-anchor="middle" fill="#03522D">4</text>
-  <text x="837" y="218" font-size="15" font-weight="700" text-anchor="middle" fill="#212427">Asymmetric Quorum</text>
-  <text x="837" y="237" font-size="13.5" text-anchor="middle" fill="#575757">light reviewers, 2/3</text>
+  <text x="473" y="237" font-size="13.5" font-weight="400" text-anchor="middle" fill="#575757">parallel authors</text>
+
+  <circle cx="635" cy="181" r="18" fill="#29BA74"/>
+  <text x="635" y="187" font-size="17" font-weight="700" text-anchor="middle" fill="#03522D">3</text>
+  <text x="635" y="218" font-size="15" font-weight="700" text-anchor="middle" fill="#212427">Stage-4 Notary</text>
+  <text x="635" y="237" font-size="13.5" font-weight="400" text-anchor="middle" fill="#575757">deterministic, $0</text>
+
+  <circle cx="830" cy="181" r="18" fill="#29BA74"/>
+  <text x="830" y="187" font-size="17" font-weight="700" text-anchor="middle" fill="#03522D">4</text>
+  <text x="830" y="218" font-size="15" font-weight="700" text-anchor="middle" fill="#212427">Asymmetric Quorum</text>
+  <text x="830" y="237" font-size="13.5" font-weight="400" text-anchor="middle" fill="#575757">light reviewers, 2/3</text>
 
   <!-- P3 benchmark results -->
-  <rect x="618" y="253" width="318" height="93" rx="8" fill="#D7FDEA"/>
-  <text x="281" y="288" font-size="38" font-weight="700" fill="#197A56">$0</text>
+  <rect x="618" y="253" width="312" height="93" rx="8" fill="#D7FDEA"/>
+  <text x="281" y="288" font-size="36" font-weight="700" fill="#197A56">$0</text>
   <text x="281" y="315" font-size="15" font-weight="600" fill="#212427">Stage-4 notary cost</text>
-  <text x="281" y="335" font-size="13" fill="#575757">10/24 defects blocked · 0 of 24 false blocks</text>
-  <text x="634" y="288" font-size="38" font-weight="700" fill="#03522D">J = +0.958</text>
+  <text x="281" y="335" font-size="13" font-weight="400" fill="#575757">10/24 defects blocked · 0 of 24 false blocks</text>
+
+  <text x="634" y="288" font-size="36" font-weight="700" fill="#03522D">J = +0.958</text>
   <text x="634" y="315" font-size="15" font-weight="600" fill="#212427">Flash 3.8 + Stage 4</text>
-  <text x="634" y="335" font-size="13" fill="#575757">24/24 recall · 1/24 false blocks</text>
-  <line x1="281" y1="352" x2="936" y2="352" stroke="#E2E8F0" stroke-width="1"/>
-  <rect x="281" y="372" width="22" height="4.5" fill="#197A56"/>
-  <text x="308" y="391" font-size="38" font-weight="700" fill="#197A56">62%</text>
+  <text x="634" y="335" font-size="13" font-weight="400" fill="#575757">24/24 recall · 1/24 false blocks</text>
+
+  <line x1="281" y1="352" x2="930" y2="352" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="281" y="373" width="20" height="4.4" fill="#197A56"/>
+  <text x="307" y="391" font-size="36" font-weight="700" fill="#197A56">62%</text>
   <text x="281" y="416" font-size="15" font-weight="600" fill="#212427">false blocks, 2/3 quorum</text>
-  <text x="281" y="436" font-size="13" fill="#575757">budget panel: 13 to 5 of 24 · recall held at 24/24</text>
-  <text x="634" y="391" font-size="38" font-weight="700" fill="#197A56">1,301</text>
+  <text x="281" y="436" font-size="13" font-weight="400" fill="#575757">budget panel: 13 to 5 of 24 · recall held at 24/24</text>
+
+  <text x="634" y="391" font-size="36" font-weight="700" fill="#197A56">1,301</text>
   <text x="634" y="416" font-size="15" font-weight="600" fill="#212427">controlled evaluations</text>
-  <text x="634" y="436" font-size="13" fill="#575757">10 models · 3 vendors · P3 multi-tier study</text>
+  <text x="634" y="436" font-size="13" font-weight="400" fill="#575757">10 models · 3 vendors · P3 multi-tier study</text>
 </svg>

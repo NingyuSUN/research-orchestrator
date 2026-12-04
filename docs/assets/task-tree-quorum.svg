@@ -1,102 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510" role="img" aria-labelledby="tt-title tt-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="510" viewBox="0 0 960 510" role="img" aria-labelledby="tt-title tt-desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, 'DejaVu Sans', Helvetica Neue, Arial, sans-serif">
   <title id="tt-title">Task tree, asymmetric routing and the two-of-three quorum</title>
-  <desc id="tt-desc">Diagram. A coordinator splits a task and dispatches it to three parallel authors under code-enforced budgets. The combined result goes to the deterministic Stage-4 notary and then to an isolated, read-only verifier panel that reports verdicts; two of three acceptances carry the result and a lone objection is recorded as dissent. A dashed loop returns targeted rework to the authors. A routing table lists flagship author models, Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Carbon, and the reviewer models with their false blocks and Youden&#x27;s J behind Stage 4: Gemini 3.8 Flash 1 of 24 and plus 0.958, Claude Opus 5.5 5 of 24 and plus 0.792, GPT-6.2 Astra 10 of 24 and plus 0.583, against 7 of 24 and plus 0.708 for the flagship Fable 5.2 as a reviewer.</desc>
+  <desc id="tt-desc">Diagram. A coordinator splits a task and dispatches it to three parallel authors under code-enforced budgets. The combined result goes to the deterministic Stage-4 notary and then to an isolated, read-only verifier panel that reports verdicts; two of three acceptances carry the result and a lone objection is recorded as dissent. A dashed loop returns targeted rework to the authors. A routing table lists flagship author models, Claude Fable 5.2, GPT-6.2 Astra and Gemini 4 Carbon, and the reviewer models with their false blocks and Youden's J behind Stage 4: Gemini 3.8 Flash 1 of 24 and +0.958, Claude Opus 5.5 5 of 24 and +0.792, GPT-6.2 Astra 10 of 24 and +0.583, against 7 of 24 and +0.708 for the flagship Fable 5.2 as a reviewer.</desc>
 
   <!-- Frame -->
   <rect x="1" y="1" width="958" height="508" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
 
   <!-- Headline -->
-  <text x="26" y="25" font-size="13" font-weight="700" letter-spacing="1" fill="#575757">ARCHITECTURE / TASK TREE, ROUTING AND QUORUM</text>
+  <text x="26" y="25" font-size="13" font-weight="700" letter-spacing="1" fill="#575757">ARCHITECTURE · TASK TREE, ROUTING AND QUORUM</text>
   <text x="26" y="55" font-size="26" font-weight="700" fill="#03522D">Strong models write. Lighter, more specific models review.</text>
   <text x="26" y="85" font-size="26" font-weight="700" fill="#03522D">Two of three decide.</text>
-  <line x1="26" y1="96" x2="934" y2="96" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="26" y1="96" x2="930" y2="96" stroke="#E2E8F0" stroke-width="1"/>
 
   <!-- Coordinator and parallel authors -->
   <circle cx="47" cy="121" r="18" fill="#03522D"/>
   <text x="47" y="127" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">1</text>
-  <text x="74" y="119" font-size="13.5" fill="#575757">plans the split,</text>
-  <text x="74" y="137" font-size="13.5" fill="#575757">routes each part</text>
+  <text x="74" y="119" font-size="13.5" font-weight="400" fill="#575757">plans the split,</text>
+  <text x="74" y="137" font-size="13.5" font-weight="400" fill="#575757">routes each part</text>
   <polygon points="112,156 200,194 112,232 24,194" fill="#03522D"/>
   <text x="112" y="200" font-size="15" font-weight="700" text-anchor="middle" fill="#FFFFFF">Coordinator</text>
   <circle cx="259" cy="121" r="18" fill="#03522D"/>
   <text x="259" y="127" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">2</text>
-  <text x="286" y="119" font-size="13.5" fill="#575757">parallel where</text>
-  <text x="286" y="137" font-size="13.5" fill="#575757">independent</text>
-  <path d="M203 194 H220 M220 158 V230" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M220 158 H238" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M232 154 L238 158 L232 162" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="286" y="119" font-size="13.5" font-weight="400" fill="#575757">parallel where</text>
+  <text x="286" y="137" font-size="13.5" font-weight="400" fill="#575757">independent</text>
+  <path d="M203 194H220 M220 158V230" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M220 158H238" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M232 154L238 158L232 162" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="243" y="144" width="186" height="28" rx="6" fill="#FFFFFF" stroke="#03522D" stroke-width="1.5"/>
   <text x="253" y="163" font-size="14.5" font-weight="700" fill="#212427">Author</text>
-  <text x="314" y="163" font-size="13.5" fill="#575757">code · analysis</text>
-  <path d="M220 194 H238" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M232 190 L238 194 L232 198" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="314" y="163" font-size="13.5" font-weight="400" fill="#575757">code · analysis</text>
+  <path d="M220 194H238" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M232 190L238 194L232 198" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="243" y="180" width="186" height="28" rx="6" fill="#FFFFFF" stroke="#03522D" stroke-width="1.5"/>
   <text x="253" y="199" font-size="14.5" font-weight="700" fill="#212427">Author</text>
-  <text x="314" y="199" font-size="13.5" fill="#575757">literature</text>
-  <path d="M220 230 H238" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M232 226 L238 230 L232 234" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="314" y="199" font-size="13.5" font-weight="400" fill="#575757">literature</text>
+  <path d="M220 230H238" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M232 226L238 230L232 234" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="243" y="216" width="186" height="28" rx="6" fill="#FFFFFF" stroke="#03522D" stroke-width="1.5"/>
   <text x="253" y="235" font-size="14.5" font-weight="700" fill="#212427">Author</text>
-  <text x="314" y="235" font-size="13.5" fill="#575757">writing · general</text>
+  <text x="314" y="235" font-size="13.5" font-weight="400" fill="#575757">writing · general</text>
 
   <!-- Combined result and deterministic notary -->
-  <path d="M433 158 H446 V230 H433 M433 194 H526" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M520 190 L526 194 L520 198" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="488" y="166" font-size="13" text-anchor="middle" fill="#575757">combined</text>
-  <text x="488" y="183" font-size="13" text-anchor="middle" fill="#575757">result</text>
+  <path d="M433 158H446V230H433 M433 194H526" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M520 190L526 194L520 198" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="488" y="166" font-size="13" font-weight="400" text-anchor="middle" fill="#575757">combined</text>
+  <text x="488" y="183" font-size="13" font-weight="400" text-anchor="middle" fill="#575757">result</text>
   <circle cx="554" cy="121" r="18" fill="#29BA74"/>
   <text x="554" y="127" font-size="17" font-weight="700" text-anchor="middle" fill="#03522D">3</text>
   <rect x="531" y="153" width="171" height="81" rx="6" fill="#D7FDEA" stroke="#29BA74" stroke-width="1.5"/>
   <text x="616.5" y="177" font-size="15" font-weight="700" text-anchor="middle" fill="#03522D">Stage-4 Notary</text>
-  <text x="616.5" y="200" font-size="13.5" text-anchor="middle" fill="#575757">EvidPort + Validator</text>
-  <text x="616.5" y="221" font-size="13.5" text-anchor="middle" fill="#575757">deterministic · $0</text>
+  <text x="616.5" y="200" font-size="13.5" font-weight="400" text-anchor="middle" fill="#575757">EvidPort + Validator</text>
+  <text x="616.5" y="221" font-size="13.5" font-weight="400" text-anchor="middle" fill="#575757">deterministic · $0</text>
 
   <!-- Verifier panel and decision -->
-  <path d="M705 194 H741" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M735 190 L741 194 L735 198" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M705 194H740" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M734 190L740 194L734 198" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="768" cy="121" r="18" fill="#29BA74"/>
   <text x="768" y="127" font-size="17" font-weight="700" text-anchor="middle" fill="#03522D">4</text>
   <text x="798" y="126" font-size="13" font-weight="700" letter-spacing="1" fill="#575757">ISOLATED</text>
-  <rect x="746" y="146" width="188" height="83" rx="6" fill="#FFFFFF" stroke="#575757" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <circle cx="797" cy="165" r="13" fill="#29BA74"/>
-  <path d="M791.5 165.22 l4.18 4.18 7.37 -8.58" fill="none" stroke="#0E3E1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="840" cy="165" r="13" fill="#29BA74"/>
-  <path d="M834.5 165.22 l4.18 4.18 7.37 -8.58" fill="none" stroke="#0E3E1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="883" cy="165" r="12.25" fill="#FFFFFF" stroke="#575757" stroke-width="1.5"/>
-  <path d="M878 165 H888" fill="none" stroke="#575757" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="840" y="199" font-size="15" font-weight="700" text-anchor="middle" fill="#212427">Verifier panel · 2/3</text>
-  <text x="840" y="219" font-size="13.5" text-anchor="middle" fill="#575757">read-only · report-only</text>
-  <path d="M840 232 V246" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M836 240 L840 246 L844 240" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="746" y="251" width="188" height="30" rx="15" fill="#03522D"/>
-  <text x="840" y="271" font-size="14.5" font-weight="600" text-anchor="middle" fill="#FFFFFF">accepted with dissent</text>
+  <rect x="744" y="146" width="186" height="83" rx="6" fill="#FFFFFF" stroke="#575757" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="794" cy="165" r="13" fill="#29BA74"/>
+  <path d="M788.5 165.22l4.18 4.18 7.37-8.58" fill="none" stroke="#0E3E1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="837" cy="165" r="13" fill="#29BA74"/>
+  <path d="M831.5 165.22l4.18 4.18 7.37-8.58" fill="none" stroke="#0E3E1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="880" cy="165" r="12.25" fill="#FFFFFF" stroke="#575757" stroke-width="1.5"/>
+  <path d="M875 165H885" fill="none" stroke="#575757" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="837" y="199" font-size="15" font-weight="700" text-anchor="middle" fill="#212427">Verifier panel · 2/3</text>
+  <text x="837" y="219" font-size="13.5" font-weight="400" text-anchor="middle" fill="#575757">read-only · report-only</text>
+  <path d="M837 232V246" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M833 240L837 246L841 240" fill="none" stroke="#212427" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="744" y="251" width="186" height="30" rx="15" fill="#03522D"/>
+  <text x="837" y="271" font-size="14.5" font-weight="600" text-anchor="middle" fill="#FFFFFF">accepted with dissent</text>
 
   <!-- Targeted rework -->
-  <path d="M742 214 H728 Q720 214 720 222 V258 Q720 266 712 266 H569" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
-  <path d="M437 266 H344 Q336 266 336 258 V248" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
-  <path d="M332 254 L336 248 L340 254" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="450" y="271" font-size="13.5" font-weight="600" fill="#197A56">rework</text>
-  <text x="509" y="271" font-size="13.5" fill="#575757">1 round</text>
+  <path d="M740 214H726Q718 214 718 222V258Q718 266 710 266H576" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M432 266H344Q336 266 336 258V248" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4"/>
+  <path d="M332 254L336 248L340 254" fill="none" stroke="#29BA74" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="504" y="271" font-size="13.5" font-weight="600" text-anchor="middle" fill="#197A56">rework · 1 round</text>
 
   <!-- Code-enforced limits -->
   <text x="26" y="307" font-size="13" font-weight="700" letter-spacing="0.35" fill="#197A56">LIMITS IN CODE, NOT IN A PROMPT</text>
   <rect x="300" y="286" width="106" height="32" rx="16" fill="#FFFFFF" stroke="#A8F0B8" stroke-width="1.5"/>
-  <text x="353.0" y="307" font-size="13.5" font-weight="600" text-anchor="middle" fill="#03522D">max depth 2</text>
+  <text x="353" y="307" font-size="13.5" font-weight="600" text-anchor="middle" fill="#03522D">max depth 2</text>
   <rect x="415" y="286" width="123" height="32" rx="16" fill="#FFFFFF" stroke="#A8F0B8" stroke-width="1.5"/>
   <text x="476.5" y="307" font-size="13.5" font-weight="600" text-anchor="middle" fill="#03522D">max children 4</text>
   <rect x="547" y="286" width="105" height="32" rx="16" fill="#FFFFFF" stroke="#A8F0B8" stroke-width="1.5"/>
   <text x="599.5" y="307" font-size="13.5" font-weight="600" text-anchor="middle" fill="#03522D">max calls 12</text>
-  <text x="674" y="298" font-size="13" fill="#575757">Defaults shown. Effort never</text>
-  <text x="674" y="315" font-size="13" fill="#575757">drops below medium.</text>
+  <text x="674" y="298" font-size="13" font-weight="400" fill="#575757">Defaults shown. Effort never</text>
+  <text x="674" y="315" font-size="13" font-weight="400" fill="#575757">drops below medium.</text>
 
   <!-- Routing preset: authors and reviewers -->
-  <rect x="26" y="328" width="908" height="168" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="26" y="328" width="904" height="168" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
   <text x="42" y="348" font-size="13" font-weight="700" letter-spacing="0.8" fill="#197A56">ASYMMETRIC ROUTING · RECOMMENDED PRESET</text>
   <line x1="365" y1="358" x2="365" y2="481" stroke="#E2E8F0" stroke-width="1"/>
   <text x="42" y="370" font-size="15.5" font-weight="700" fill="#03522D">Authors: flagship models</text>
   <text x="383" y="370" font-size="15.5" font-weight="700" fill="#03522D">Reviewers: picked for specificity</text>
   <line x1="42" y1="377" x2="348" y2="377" stroke="#03522D" stroke-width="1"/>
-  <line x1="383" y1="377" x2="917" y2="377" stroke="#03522D" stroke-width="1"/>
+  <line x1="383" y1="377" x2="914" y2="377" stroke="#03522D" stroke-width="1"/>
   <text x="42" y="402" font-size="14.5" font-weight="600" fill="#575757">Lead, writing</text>
   <text x="348" y="402" font-size="14.5" font-weight="600" text-anchor="end" fill="#212427">Claude Fable 5.2</text>
   <line x1="42" y1="412" x2="348" y2="412" stroke="#E2E8F0" stroke-width="1"/>
@@ -105,20 +104,20 @@
   <line x1="42" y1="444" x2="348" y2="444" stroke="#E2E8F0" stroke-width="1"/>
   <text x="42" y="466" font-size="14.5" font-weight="600" fill="#575757">Literature</text>
   <text x="348" y="466" font-size="14.5" font-weight="600" text-anchor="end" fill="#212427">Gemini 4 Carbon</text>
-  <rect x="376" y="380" width="550" height="23" rx="3" fill="#D7FDEA"/>
+  <rect x="376" y="380" width="546" height="23" rx="3" fill="#D7FDEA"/>
   <text x="383" y="397" font-size="14.5" font-weight="600" fill="#212427">Gemini 3.8 Flash</text>
-  <text x="771" y="397" font-size="14.5" font-weight="600" text-anchor="end" fill="#212427">1/24 false blocks</text>
-  <text x="917" y="397" font-size="14.5" font-weight="700" text-anchor="end" fill="#03522D">J = +0.958</text>
+  <text x="768" y="397" font-size="14.5" font-weight="600" text-anchor="end" fill="#212427">1/24 false blocks</text>
+  <text x="914" y="397" font-size="14.5" font-weight="700" text-anchor="end" fill="#03522D">J = +0.958</text>
   <text x="383" y="421" font-size="14.5" font-weight="600" fill="#575757">Claude Opus 5.5</text>
-  <text x="771" y="421" font-size="14.5" font-weight="600" text-anchor="end" fill="#575757">5/24 false blocks</text>
-  <text x="917" y="421" font-size="14.5" font-weight="700" text-anchor="end" fill="#197A56">J = +0.792</text>
-  <line x1="383" y1="427" x2="917" y2="427" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="768" y="421" font-size="14.5" font-weight="600" text-anchor="end" fill="#575757">5/24 false blocks</text>
+  <text x="914" y="421" font-size="14.5" font-weight="700" text-anchor="end" fill="#197A56">J = +0.792</text>
+  <line x1="383" y1="427" x2="914" y2="427" stroke="#E2E8F0" stroke-width="1"/>
   <text x="383" y="445" font-size="14.5" font-weight="600" fill="#575757">GPT-6.2 Astra</text>
-  <text x="771" y="445" font-size="14.5" font-weight="600" text-anchor="end" fill="#575757">10/24 false blocks</text>
-  <text x="917" y="445" font-size="14.5" font-weight="700" text-anchor="end" fill="#197A56">J = +0.583</text>
-  <line x1="383" y1="451" x2="917" y2="451" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="768" y="445" font-size="14.5" font-weight="600" text-anchor="end" fill="#575757">10/24 false blocks</text>
+  <text x="914" y="445" font-size="14.5" font-weight="700" text-anchor="end" fill="#197A56">J = +0.583</text>
+  <line x1="383" y1="451" x2="914" y2="451" stroke="#E2E8F0" stroke-width="1"/>
   <text x="383" y="469" font-size="14.5" font-weight="600" font-style="italic" fill="#575757">Fable 5.2 (flagship)</text>
-  <text x="771" y="469" font-size="14.5" font-weight="600" text-anchor="end" fill="#575757">7/24 false blocks</text>
-  <text x="917" y="469" font-size="14.5" font-weight="700" text-anchor="end" fill="#575757">J = +0.708</text>
-  <text x="383" y="488" font-size="13" fill="#575757">J is Youden&#x27;s J behind the Stage-4 notary, on 48 blind items.</text>
+  <text x="768" y="469" font-size="14.5" font-weight="600" text-anchor="end" fill="#575757">7/24 false blocks</text>
+  <text x="914" y="469" font-size="14.5" font-weight="700" text-anchor="end" fill="#575757">J = +0.708</text>
+  <text x="383" y="488" font-size="13" font-weight="400" fill="#575757">J is Youden's J behind the Stage-4 notary, on 48 blind items.</text>
 </svg>
