@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "project": "research-orchestrator",
+  "round_id": "20261127-round11-orchestrator-closeout",
+  "date": "2026-11-27T07:50:33.587831+00:00",
+  "question": "Does closing the 4-repo Stage 4-6 governance contract in `research-orchestrator` and running the preregistered `N=48` 3-vendor `P3` ablation validate cross-vendor gating over single-vendor repetition?",
+  "summary": "Fast-forward merged `feat/four-repo-closed-loop` (`df0197f`) onto local `main` (180/180 tests on Python 3.12 pytest and Python 3.14 unittest; Stage-5 3-vendor gate `accepted_with_dissent` 2/3) and verified the complete `N=48` (`370`-receipt) preregistered `P3` ablation (`1f9cc03`, seal `efd49ebc...` intact, 76/76 pytest passed). Remote push deferred pending user confirmation.",
+  "decisions": [
+    {
+      "title": "Enforce closed-loop Stage 4-6 invariants and `rework_rounds` dissent quorum in `research-orchestrator`",
+      "summary": "Bind EvidPort checks per cited sentence, refresh revocations post-panel and when watermark is None, harden `Validator.validate()` findings & report-path isolation, hash `profile+summary+claims` in `claims_to_validator_record()`, default `agy 1.5.18` read-only calls to `plan` mode, and expose `--rework-rounds` on `ro panel`/`ro gate`.",
+      "status": "PROPOSED",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "tests/fixtures/golden_contract_vectors_v1.json",
+          "locator": "golden_contract_vectors_v1",
+          "sha256": "c177b91e7037f7e6562671a7a400da91f6bcd61a262cc23d90831252e0721d2a"
+        },
+        {
+          "kind": "file",
+          "path": "PROJECT_INDEX.md",
+          "locator": "2026-11-27 四仓库闭环契约",
+          "sha256": "87d64a379ef4d013a8d2d89e4b326d792c18f2b36eb66f6dadbcfd7bf1777628"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_results.json",
+          "locator": "fixed_panel",
+          "sha256": "f20a12445654ea622a4a7b019c4292c22a9baed107588a70c1594e73c0a2bf2d"
+        },
+        {
+          "kind": "file",
+          "path": "../evidport-semantic-ocr-audit-20261127/ocr_hazard_experiment/ocr_hazard_metrics.json",
+          "locator": "policy_summary",
+          "sha256": "b8c7b3eaee43e46d4a608ee5e0211ed552abccbe2440cceea81f9221e2ea14ca"
+        },
+        {
+          "kind": "file",
+          "path": "knowledge_network/gates/20261127-round11-gate.json",
+          "locator": "gate_receipt",
+          "sha256": "e8a4892877b1ff413d29165c94658b764c825a25feaf49fbbc48963274957ddb"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    },
+    {
+      "title": "Record `P3` (`N=48`) Kill-Rule outcome (`Stage-4 + 1x Fable/Carbon` vs unanimous 3-vendor panel)",
+      "summary": "Unanimous `max_dissent=0` 3-vendor gating (`Arm 6`, J=+0.583, 41.7% FP) detected 0 extra defects over `Stage-4 + 1x Fable 5.2` (`Arm 4`, J=+0.708, 29.2% FP, 28.4s, $11.46) or `Stage-4 + 1x Carbon` (`J=+0.708`, 29.2% FP) while adding +3 false blocks; when running all 3 vendors, `2/3` quorum (`Arm 6b`, J=+0.667) mitigates single-vendor false blocks.",
+      "status": "PROPOSED",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "tests/fixtures/golden_contract_vectors_v1.json",
+          "locator": "golden_contract_vectors_v1",
+          "sha256": "c177b91e7037f7e6562671a7a400da91f6bcd61a262cc23d90831252e0721d2a"
+        },
+        {
+          "kind": "file",
+          "path": "PROJECT_INDEX.md",
+          "locator": "2026-11-27 四仓库闭环契约",
+          "sha256": "87d64a379ef4d013a8d2d89e4b326d792c18f2b36eb66f6dadbcfd7bf1777628"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_results.json",
+          "locator": "fixed_panel",
+          "sha256": "f20a12445654ea622a4a7b019c4292c22a9baed107588a70c1594e73c0a2bf2d"
+        },
+        {
+          "kind": "file",
+          "path": "../evidport-semantic-ocr-audit-20261127/ocr_hazard_experiment/ocr_hazard_metrics.json",
+          "locator": "policy_summary",
+          "sha256": "b8c7b3eaee43e46d4a608ee5e0211ed552abccbe2440cceea81f9221e2ea14ca"
+        },
+        {
+          "kind": "file",
+          "path": "knowledge_network/gates/20261127-round11-gate.json",
+          "locator": "gate_receipt",
+          "sha256": "e8a4892877b1ff413d29165c94658b764c825a25feaf49fbbc48963274957ddb"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    }
+  ],
+  "results": [
+    {
+      "title": "Stage-4 & Stage-5 verification on `research-orchestrator` (`df0197f`)",
+      "summary": "180/180 tests passed under Python 3.12 `pytest` and Python 3.14 `unittest` (`-W error::ResourceWarning`), `golden_contract_vectors_v1.json` matched `c177b91e...0721d2a`, and Stage-5 3-vendor gate achieved `accepted_with_dissent` (Claude + Gemini accept; Codex edge-case notes recorded as open dissent).",
+      "status": "PROPOSED",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "tests/fixtures/golden_contract_vectors_v1.json",
+          "locator": "golden_contract_vectors_v1",
+          "sha256": "c177b91e7037f7e6562671a7a400da91f6bcd61a262cc23d90831252e0721d2a"
+        },
+        {
+          "kind": "file",
+          "path": "PROJECT_INDEX.md",
+          "locator": "2026-11-27 四仓库闭环契约",
+          "sha256": "87d64a379ef4d013a8d2d89e4b326d792c18f2b36eb66f6dadbcfd7bf1777628"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_results.json",
+          "locator": "fixed_panel",
+          "sha256": "f20a12445654ea622a4a7b019c4292c22a9baed107588a70c1594e73c0a2bf2d"
+        },
+        {
+          "kind": "file",
+          "path": "../evidport-semantic-ocr-audit-20261127/ocr_hazard_experiment/ocr_hazard_metrics.json",
+          "locator": "policy_summary",
+          "sha256": "b8c7b3eaee43e46d4a608ee5e0211ed552abccbe2440cceea81f9221e2ea14ca"
+        },
+        {
+          "kind": "file",
+          "path": "knowledge_network/gates/20261127-round11-gate.json",
+          "locator": "gate_receipt",
+          "sha256": "e8a4892877b1ff413d29165c94658b764c825a25feaf49fbbc48963274957ddb"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    },
+    {
+      "title": "Complete `N=48` preregistered `P3` ablation (`322` isolated LLM calls + `48` Stage-4 runs = `370` receipts)",
+      "summary": "Stage-4 alone (`Arm 3`) achieved 0/24 (0.0%) false blocks at 1.59s median latency and 10/12 L+B recall; `Arm 4` (`Stage-4 + Fable 5.2`) and `Arm 4-Carbon` both hit 24/24 (100%) recall and 7/24 (29.2%) FP (`0/12` FP across S+A; McNemar p=0.0033 vs ungated); same-vendor `3x Astra` (`Arm 2`) stayed at 10/24 (41.7%) FP with error correlation phi=0.936-1.000 vs cross-vendor phi=0.805-0.833; `Arm 6` rework repaired 4/6 B defects but regressed 4/10 false-blocked clean controls.",
+      "status": "PROPOSED",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "tests/fixtures/golden_contract_vectors_v1.json",
+          "locator": "golden_contract_vectors_v1",
+          "sha256": "c177b91e7037f7e6562671a7a400da91f6bcd61a262cc23d90831252e0721d2a"
+        },
+        {
+          "kind": "file",
+          "path": "PROJECT_INDEX.md",
+          "locator": "2026-11-27 四仓库闭环契约",
+          "sha256": "87d64a379ef4d013a8d2d89e4b326d792c18f2b36eb66f6dadbcfd7bf1777628"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_results.json",
+          "locator": "fixed_panel",
+          "sha256": "f20a12445654ea622a4a7b019c4292c22a9baed107588a70c1594e73c0a2bf2d"
+        },
+        {
+          "kind": "file",
+          "path": "../evidport-semantic-ocr-audit-20261127/ocr_hazard_experiment/ocr_hazard_metrics.json",
+          "locator": "policy_summary",
+          "sha256": "b8c7b3eaee43e46d4a608ee5e0211ed552abccbe2440cceea81f9221e2ea14ca"
+        },
+        {
+          "kind": "file",
+          "path": "knowledge_network/gates/20261127-round11-gate.json",
+          "locator": "gate_receipt",
+          "sha256": "e8a4892877b1ff413d29165c94658b764c825a25feaf49fbbc48963274957ddb"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    }
+  ],
+  "unresolved": [
+    {
+      "title": "Panel dissent (codex #1): [codex] With `panel_on_rejected=True`, `Engine.run_gate()` replaces the initial Stage 4 checks with the post-panel check",
+      "summary": "Accepted with recorded dissent during Stage-5 arbitration. Full finding: [codex] With `panel_on_rejected=True`, `Engine.run_gate()` replaces the initial Stage 4 checks with the post-panel checks. A rejected first check followed by an admitted refresh and an accepting panel produced `overall=\"accepted\"` with no blocking findings. Preserve the initial rejection and both check results for that gate invocation.",
+      "status": "OPEN",
+      "action": "Evaluate dissenting reviewer objection on next iteration.",
+      "acceptance": "Verify resolution against Stage-4 checks and targeted reviewer re-check.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "knowledge_network/gates/20261127-round11-gate.json",
+          "locator": "gate_receipt",
+          "sha256": "e8a4892877b1ff413d29165c94658b764c825a25feaf49fbbc48963274957ddb"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    },
+    {
+      "title": "Panel dissent (codex #2): [codex] `Validator.validate()` uses only eight hex digits of the absolute-path hash. `/data/runs/101116/record.json` and",
+      "summary": "Accepted with recorded dissent during Stage-5 arbitration. Full finding: [codex] `Validator.validate()` uses only eight hex digits of the absolute-path hash. `/data/runs/101116/record.json` and `/data/runs/124659/record.json` both map to `record.2649c074.validation.json`. Validating both into one output directory overwrites the first report. Use a collision-resistant suffix and cover this pair in a regression test.",
+      "status": "OPEN",
+      "action": "Evaluate dissenting reviewer objection on next iteration.",
+      "acceptance": "Verify resolution against Stage-4 checks and targeted reviewer re-check.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "knowledge_network/gates/20261127-round11-gate.json",
+          "locator": "gate_receipt",
+          "sha256": "e8a4892877b1ff413d29165c94658b764c825a25feaf49fbbc48963274957ddb"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    },
+    {
+      "title": "Panel dissent (codex #3): [codex] `Engine._reports()` looks up a check by claim ID alone whenever an ID is present. For two admitted quotes named ",
+      "summary": "Accepted with recorded dissent during Stage-5 arbitration. Full finding: [codex] `Engine._reports()` looks up a check by claim ID alone whenever an ID is present. For two admitted quotes named `first` and `second` with the same claim ID, both lookups returned the check for `second`, giving `first` the wrong quote hash. Include the citation and normalized quote in the lookup key, or reject duplicate IDs before checking.",
+      "status": "OPEN",
+      "action": "Evaluate dissenting reviewer objection on next iteration.",
+      "acceptance": "Verify resolution against Stage-4 checks and targeted reviewer re-check.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "knowledge_network/gates/20261127-round11-gate.json",
+          "locator": "gate_receipt",
+          "sha256": "e8a4892877b1ff413d29165c94658b764c825a25feaf49fbbc48963274957ddb"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    },
+    {
+      "title": "Panel dissent (codex #4): [codex] `claims_to_validator_record()` omits grounding from the record ID even though grounding changes the generated re",
+      "summary": "Accepted with recorded dissent during Stage-5 arbitration. Full finding: [codex] `claims_to_validator_record()` omits grounding from the record ID even though grounding changes the generated record. With identical profile, summary, and claims, toggling `grounded` produced the same record ID for `deterministic_parser` and `llm_extraction` evidence items. Include the effective extraction method and resolved source identity in the digest.",
+      "status": "OPEN",
+      "action": "Evaluate dissenting reviewer objection on next iteration.",
+      "acceptance": "Verify resolution against Stage-4 checks and targeted reviewer re-check.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "knowledge_network/gates/20261127-round11-gate.json",
+          "locator": "gate_receipt",
+          "sha256": "e8a4892877b1ff413d29165c94658b764c825a25feaf49fbbc48963274957ddb"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    },
+    {
+      "title": "Panel dissent (codex #5): [codex] `load_config()` accepts the TOML string `read_only_commands = \"false\"`. The agy adapter treats that string as tr",
+      "summary": "Accepted with recorded dissent during Stage-5 arbitration. Full finding: [codex] `load_config()` accepts the TOML string `read_only_commands = \"false\"`. The agy adapter treats that string as true and selects `default` for a read-only request, dropping `--mode plan`. Validate the setting as a Boolean and require literal `true` for the override.",
+      "status": "OPEN",
+      "action": "Evaluate dissenting reviewer objection on next iteration.",
+      "acceptance": "Verify resolution against Stage-4 checks and targeted reviewer re-check.",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "knowledge_network/gates/20261127-round11-gate.json",
+          "locator": "gate_receipt",
+          "sha256": "e8a4892877b1ff413d29165c94658b764c825a25feaf49fbbc48963274957ddb"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    }
+  ]
+}

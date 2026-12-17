@@ -1,0 +1,705 @@
+@1194	matplotgym | Tuva AI
+@27913	Tuva AI
+@28044	Rao
+@28108	Research
+@28156	Careers
+@28353	Research
+@28365	/ matplotgym
+@28456	matplotgym
+@28933	Get in touch
+@29210	Schedule a call
+@29418	Interest form
+@29582	Tasks
+@29596	668
+@29653	Papers
+@29668	265
+@29725	Measured
+@29742	Oct 2026
+@29835	A scientific paper starts and ends with its figures. While language models can reason through increasingly difficult scientific problems and can generate artifacts when the task is well specified, we find that they struggle to generate quality scientific figures given a claim and data. We built matplotgym to quantify this gap.
+@30187	Each task in matplotgym gives an agent a paper's released data and a one-line claim, and scores how close its figure comes to the one the authors drew. The agent must decide which data to keep, how to aggregate them, and how to encode them to substantiate a quantitative claim. A well-drawn figure of the wrong subset supports a different conclusion, and is appropriately scored poorly. Even the strongest model averages 58 out of 100, and no model solves more than 34 of the 668 tasks on every attempt.
+@30786	Fields
+@30835	Computational physics (203)
+@30905	ML systems (203)
+@30964	Computational biology (80)
+@31033	Ecology & evolution (40)
+@31104	Materials science (37)
+@31169	Computational neuroscience (30)
+@31243	Earth & climate (23)
+@31310	Astrophysics & cosmology (21)
+@31386	Computational chemistry (15)
+@31457	Clinical informatics (8)
+@31524	Medical imaging (8)
+@31756	Leaderboard
+@31899	Documentation
+@32032	Example
+@32343	Overall
+@32403	Mean
+@32411	: average score out of 100, ± standard error.
+@32467	Field-balanced
+@32485	: every field weighted equally.
+@32520	Solved
+@32530	: ≥ 95 on all three attempts.
+@32640	Field
+@32758	All fields (668 tasks)
+@32925	Physics (203)
+@33011	ML & systems (203)
+@33117	Biology (80)
+@33209	Ecology & evolution (40)
+@33317	Materials science (37)
+@33428	Neuroscience (30)
+@33532	Earth & climate (23)
+@33641	Astrophysics (21)
+@33744	Chemistry (15)
+@33841	Clinical informatics (8)
+@33943	Medical imaging (8)
+@34259	Model
+@34273	Mean score
+@34305	Field-balanced
+@34338	Solved
+@34363	Cost / task
+@34586	GPT-6 Astra
+@34608	OpenAI
+@34733	58.0
+@34761	±0.9
+@34807	57.0
+@34837	26
+@34858	$0.519
+@35031	Claude Opus 5
+@35055	Anthropic
+@35183	56.5
+@35211	±0.7
+@35257	56.2
+@35287	1
+@35307	$0.435
+@35483	Claude Sonnet 5
+@35509	Anthropic
+@35637	56.1
+@35665	±1.0
+@35711	54.6
+@35741	34
+@35762	$0.118
+@35937	GPT-5.5
+@35955	OpenAI
+@36080	55.9
+@36108	±0.8
+@36154	54.1
+@36184	4
+@36204	$0.392
+@36379	GPT-5.1
+@36397	OpenAI
+@36522	51.3
+@36550	±0.9
+@36596	49.0
+@36626	22
+@36647	$0.075
+@36820	gpt-oss-120b
+@36843	OpenAI · open weights
+@36983	50.7
+@37011	±1.0
+@37057	48.3
+@37087	27
+@37108	$0.008
+@37280	Qwen3.8-27B
+@37302	Open weights
+@37433	49.3
+@37461	±1.0
+@37507	45.9
+@37537	12
+@37558	$0.042
+@37729	Gemma 4 31B
+@37751	Open weights
+@37882	44.1
+@37910	±1.1
+@37956	41.8
+@37986	27
+@38007	$0.009
+@38182	Claude Haiku 4.5
+@38209	Anthropic
+@38337	31.8
+@38365	±0.9
+@38411	30.2
+@38441	9
+@38461	$0.441
+@38759	Tasks by field
+@38987	Mean score across the nine models for each of the 668 tasks, grouped and coloured by field and sorted from easiest to hardest within each, with one standard deviation across models as a whisker.
+@39351	Each bar is one task: its mean score across the nine models, with a whisker of one standard deviation. Among fields with 20 or more tasks, biology is the easiest (54) and Earth & climate the hardest (45).
+@39668	Which tasks separate the models
+@39914	Each of the 668 tasks by its mean score across the nine models against the spread of their scores, coloured by field. The median task has a spread of 16 points.
+@40244	Spread is the standard deviation of the nine models' scores on a task; the median task's is 16.
+@40473	By decision
+@40556	0
+@40564	100
+@40603	Best in column
+@40792	Model
+@40823	Data selection
+@40861	Data
+@40898	Encoding
+@40930	Chart
+@40968	Overlays
+@41000	Overlay
+@41040	Panel structure
+@41079	Panels
+@41118	Axis scales
+@41153	Axes
+@41190	Series coverage
+@41229	Series
+@41433	GPT-6 Astra
+@41517	43
+@41579	72
+@41641	80
+@41703	54
+@41770	50
+@41837	75
+@41986	Claude Opus 5
+@42072	38
+@42139	77
+@42206	88
+@42268	55
+@42330	45
+@42392	69
+@42541	Claude Sonnet 5
+@42634	46
+@42696	63
+@42758	70
+@42820	53
+@42882	44
+@42944	74
+@43093	GPT-5.5
+@43173	39
+@43235	70
+@43297	85
+@43364	56
+@43426	48
+@43488	73
+@43637	GPT-5.1
+@43717	40
+@43779	59
+@43841	69
+@43903	51
+@43965	38
+@44027	73
+@44176	gpt-oss-120b
+@44261	43
+@44323	57
+@44385	54
+@44447	50
+@44509	37
+@44571	73
+@44718	Qwen3.8-27B
+@44802	39
+@44864	58
+@44926	59
+@44988	44
+@45050	37
+@45112	65
+@45259	Gemma 4 31B
+@45343	38
+@45405	49
+@45467	39
+@45529	40
+@45591	34
+@45653	63
+@45802	Claude Haiku 4.5
+@45891	26
+@45953	36
+@46015	27
+@46077	27
+@46139	26
+@46201	45
+@46415	Cost vs. score
+@46613	Mean score against cost per task (log scale, cheaper to the right). The frontier runs through gpt-oss-120b, GPT-5.1, Claude Sonnet 5, Claude Opus 5 and GPT-6 Astra.
+@46927	30
+@47078	35
+@47229	40
+@47380	45
+@47531	50
+@47679	55
+@47827	60
+@47982	$0.005
+@48141	$0.01
+@48299	$0.03
+@48457	$0.10
+@48615	$0.30
+@48770	$1
+@48863	Cost per task (log scale) · cheaper →
+@49032	Mean score
+@49132	cheaper and better ↗
+@49357	GPT-6 Astra
+@49550	GPT-6 Astra
+@49644	Claude Opus 5
+@49839	Claude Opus 5
+@49935	Claude Sonnet 5
+@50134	Claude Sonnet 5
+@50229	GPT-5.5
+@50420	GPT-5.5
+@50510	GPT-5.1
+@50705	GPT-5.1
+@50795	gpt-oss-120b
+@50995	gpt-oss-120b
+@51087	Qwen3.8-27B
+@51286	Qwen3.8-27B
+@51377	Gemma 4 31B
+@51573	Gemma 4 31B
+@51664	Claude Haiku 4.5
+@51867	Claude Haiku 4.5
+@51989	Scores are mean reward × 100 over 668 tasks, three attempts per model on each (18,036 scored episodes). Cost is per task at three attempts: tokens counted from each transcript at OpenRouter list prices on 23 October 2026, with no caching or batch discount. Hidden reasoning tokens are not in the transcripts, so for reasoning models cost is a lower bound.
+@52707	1.
+@52716	Overview
+@52780	2.
+@52789	Source material
+@52886	2.1
+@52896	Real figures, real decisions
+@52986	2.2
+@52996	Raw data, not answers
+@53079	2.3
+@53089	Licensing
+@53185	3.
+@53194	What is tested
+@53290	3.1
+@53300	Six decisions
+@53375	3.2
+@53385	What each decision measures, and why
+@53483	3.3
+@53493	What the claim gives away
+@53580	3.4
+@53590	Fields
+@53683	4.
+@53692	Environment interface
+@53795	4.1
+@53805	What the agent receives
+@53890	4.2
+@53900	Actions
+@53969	4.3
+@53979	Submission
+@54076	5.
+@54085	Reward design
+@54180	5.1
+@54190	Structure
+@54261	5.2
+@54271	More than one right answer
+@54359	5.3
+@54369	Where models lose points
+@54455	5.4
+@54465	Observed model failures
+@54580	5.4.1
+@54592	Choosing the wrong data
+@54683	5.4.2
+@54695	Encoding the data differently
+@54792	5.4.3
+@54804	Leaving out overlays
+@54892	5.4.4
+@54904	Laying out panels differently
+@55001	5.4.5
+@55013	Choosing different axis scales
+@55111	5.4.6
+@55123	Failing to complete the task
+@55273	6.
+@55282	False positives and reward hacking
+@55372	7.
+@55381	Human review
+@55475	7.1
+@55485	Checking the claims
+@55566	7.2
+@55576	Weighting the components
+@55662	7.3
+@55672	Agreement between experts
+@55784	8.
+@55793	Fairness invariants
+@55868	9.
+@55877	Limits
+@55999	1.
+@56008	Overview
+@56062	matplotgym
+@56079	measures whether an agent can turn a scientific dataset into the figure the
+                  paper's authors drew. Each of the 668 tasks comes from a published paper whose authors
+                  released both their data and the code that drew the figure. The agent receives the data and a
+                  one-sentence claim, and decides what to plot.
+@56460	The benchmark tests analytical judgment, not plotting skill. What separates the models is choosing the right subset, aggregation, encoding and
+                  panel layout. Nine models were evaluated with three attempts per task, for 18,036 scored episodes. Hosted
+                  models ran through their providers' APIs and open-weight models through OpenRouter. The task list was frozen
+                  on 22 October 2026.
+@56934	2.
+@56943	Source material
+@57004	2.1
+@57014	Real figures, real decisions
+@57068	The reference is the figure produced by running the authors' own plotting code, unmodified,
+                  on their released data. We do not redraw, simplify or invent figures. The ground truth is a
+                  decision a working scientist made about their own results. The authors' plotting code is
+                  used only to build the reference spec; it is not shipped with the task.
+@57510	2.2
+@57520	Raw data, not answers
+@57567	The agent receives the rows as released, including columns and values the figure does not
+                  use. In the
+@57706	example task
+@57722	the data holds runs at two network sizes,
+                  and the authors plot only the 16-node runs. A gate blocks any task whose files contain a pre-aggregated
+                  table, a column named after the conclusion, or a header that describes the comparison.
+@58035	2.3
+@58045	Licensing
+@58080	Every file (
+@58098	task.yaml
+@58114	,
+@58122	reference_spec.json
+@58148	and
+                  the workspace) is under a license that permits commercial use. We check each task's shipped
+                  files rather than the repository as a whole, and read each upstream's own terms.
+@58404	3.
+@58413	What is tested
+@58473	3.1
+@58483	Six decisions
+@58522	Every task is scored on the decisions below. A task exercises the ones its reference figure
+                  makes.
+@58755	Code
+@58768	Decision
+@58795	Weight
+@58887	D1
+@58898	Data selection
+@58931	0.37
+@58987	D2
+@58998	Encoding
+@59025	0.21
+@59081	D3
+@59092	Overlays
+@59119	0.15
+@59175	D4
+@59186	Panel structure
+@59220	0.10
+@59276	D5
+@59287	Axis transforms
+@59321	0.10
+@59377	D6
+@59388	Series coverage
+@59422	0.07
+@59531	A weight is that decision’s share of a task’s score; the six add up to 1. Each
+                  decision is scored from 0 to 1, and the task score is their weighted average. A task only counts
+                  the decisions its reference figure makes. When one is missing, its weight is dropped and the
+                  rest are scaled up to fill the gap. On a task with no overlays, for example, data selection
+                  counts for 0.37 / 0.85, about 44% of the score.
+@60067	3.2
+@60077	What each decision measures, and why
+@60212	weight 0.37
+@60252	D1
+@60261	Data selection
+@60316	Measures
+@60331	Whether each plotted series holds the same values as the authors’: the same rows, filtered and aggregated the same way.
+@60496	Why it matters
+@60517	Choosing what to plot is the main analytical decision. A clean figure of the wrong subset supports a different claim.
+@60697	weight 0.21
+@60737	D2
+@60746	Encoding
+@60795	Measures
+@60810	The chart type, which variable goes on each axis, what drives colour and size, and the category levels on each axis.
+@60966	Why it matters
+@60987	The same numbers read differently as bars or lines, and swapping the axes changes what is being compared. Axis roles carry half of this component.
+@61196	weight 0.15
+@61236	D3
+@61245	Overlays
+@61294	Measures
+@61309	Error bars, confidence bands, fitted lines, reference lines and significance marks, on tasks where the authors drew them.
+@61470	Why it matters
+@61491	Without error bars, a reader can’t tell a real effect from noise. A fitted line or a threshold is often the finding itself: the trend, or the point where a curve crosses the line.
+@61739	weight 0.10
+@61779	D4
+@61788	Panel structure
+@61844	Measures
+@61859	The number of panels, how the data is split across them, and insets.
+@61967	Why it matters
+@61988	The layout decides which series share a set of axes, and so which comparisons the reader can make directly.
+@62158	weight 0.10
+@62198	D5
+@62207	Axis transforms
+@62263	Measures
+@62278	Log and symlog scales, and whether panels share axis limits.
+@62378	Why it matters
+@62399	A log scale or a shared axis changes what a difference looks like. It is scored only where the authors made one of these choices.
+@62591	weight 0.07
+@62631	D6
+@62640	Series coverage
+@62696	Measures
+@62711	Whether every series the claim is read against is there, and no series the authors left out.
+@62843	Why it matters
+@62864	A figure missing its baseline can’t support the claim, and charging extras means plotting every column doesn’t pay.
+@63065	3.3
+@63075	What the claim gives away
+@63126	The claim names the conditions and quantities at issue. It never names a chart type, an axis
+                  assignment or an aggregation, because those are the decisions under test.
+@63354	3.4
+@63364	Fields
+@63396	The tasks span 11 fields. ML & systems and physics hold 203 each; clinical informatics and
+                  medical imaging hold 8 each, too few to rank models on alone. The results table can be split by
+                  field, and the leaderboard plots every task by field.
+@63719	4.
+@63728	Environment interface
+@63795	4.1
+@63805	What the agent receives
+@63854	The claim, a listing of its working directory,
+@63907	data/SCHEMA.md
+@63928	describing columns
+                  and units, the data files, and a one-line
+@64014	make_figure.py
+@64035	stub. It never receives
+                  the reference spec, the authors' plotting code, the published figure, or the task's list of
+                  scored decisions.
+@64249	4.2
+@64259	Actions
+@64292	One action per turn, as a fenced block:
+@64338	bash
+@64349	runs a shell command,
+@64396	python
+@64409	runs a throwaway script,
+@64441	write <path>
+@64466	writes a file, and
+@64510	done
+@64521	ends the episode. Python has numpy, pandas and matplotlib. The budget is 14
+                  turns and 120 seconds per command.
+@64674	The protocol is plain text and identical for every model. Native tool calling is off for all
+                  of them, so no provider's tool format is an advantage.
+@64883	4.3
+@64893	Submission
+@64929	Only
+@64940	make_figure.py
+@64961	is scored. When the episode ends, the harness runs the script
+                  again in a fresh process and scores the figure object it builds. The image the agent saved is
+                  never looked at, and the agent sees no score during the episode.
+@65261	5.
+@65270	Reward design
+@65329	5.1
+@65339	Structure
+@65374	Both figures are reduced to a spec: panels, marks, the values each mark plots, axis scales
+                  and overlays. The six decisions are compared one by one and combined by weight. Decisions a
+                  task does not exercise leave the denominator, so a task with no error bars gives no credit
+                  for drawing none. A script that crashes or draws nothing scores 0.
+@65812	5.2
+@65822	More than one right answer
+@65915	Style is never read.
+@65939	Palette, fonts, figure size, tick placement, legend position
+                    and resolution appear nowhere in the scoring code. Nor do series order or plotting idiom.
+@66141	Near-equivalent encodings earn partial credit.
+@66191	Bars where the authors drew points,
+                    or a histogram drawn as bars, earn half on the chart-type signal rather than zero.
+@66361	Faithful additions cost less than omissions.
+@66409	An extra series costs half what a
+                    missing one costs. Leaving out what the claim is read against is a failure; adding context
+                    is at worst clutter.
+@66626	Units do not matter where shape does.
+@66667	Heatmaps and scalar fields are compared up to a
+                    change of scale and offset.
+@66830	5.3
+@66840	Where models lose points
+@66890	Across all 18,036 episodes, choosing the wrong data accounts for 43% of lost reward, more than
+                  any other source.
+@67137	Source of lost reward
+@67177	Share
+@67255	D1 Data selection: wrong subset or aggregation
+@67320	43%
+@67362	No figure: script crashed or was never written (2,218 episodes)
+@67444	21%
+@67486	D2 Encoding: wrong chart type or axis roles
+@67548	14%
+@67590	D5 Axis transforms
+@67627	8%
+@67668	D4 Panel structure
+@67705	6%
+@67746	D3 Overlays
+@67776	4%
+@67817	D6 Series coverage
+@67854	4%
+@67981	5.4
+@67991	Observed model failures
+@68040	Across all episodes on the benchmark, we have observed the following failure modes:
+@68169	5.4.1
+@68181	Choosing the wrong data
+@68249	Plotting the right series with the wrong filter, subset or aggregation
+@68347	Reducing a series over time to a single average
+@68422	Plotting conditions or runs the authors left out
+@68498	Dropping a condition the authors plotted
+@68590	5.4.2
+@68602	Encoding the data differently
+@68676	Drawing a series as a different kind of mark
+@68748	Stacking bars the authors grouped, or joining points they left separate
+@68847	Dropping the colour mapping that tells conditions apart
+@68954	5.4.3
+@68966	Leaving out overlays
+@69031	Leaving out error bars or confidence bands
+@69101	Leaving out a fitted line or a reference line the claim is read against
+@69224	5.4.4
+@69236	Laying out panels differently
+@69310	Splitting one comparison across panels so the series no longer share axes
+@69411	Merging the authors’ panels into one crowded plot
+@69494	Dropping some of the authors’ panels
+@69588	5.4.5
+@69600	Choosing different axis scales
+@69675	Adding a log scale the authors didn’t use
+@69750	Using a linear scale where the authors used log
+@69825	Sharing axis limits across panels the authors scaled separately, or the reverse
+@69956	5.4.6
+@69968	Failing to complete the task
+@70041	Ending the episode without submitting
+@70085	make_figure.py
+@70134	Drawing the figure in a scratch command but never writing it to the submission
+@70240	Submitting a script that crashes
+@70300	Submitting a script that runs but draws nothing
+@70396	6.
+@70405	False positives and reward hacking
+@70465	A score is only useful if it cannot be earned without doing the task. Each item below says
+                  how we know.
+@70651	The agent cannot read the answer.
+@70688	Four static scans run on all 668 tasks, and a task that fails any of them is blocked: everything the agent can see is searched for the answer's tokens, the reference's derived columns are checked against the shipped ones, filenames and headers are linted, and claims that list their own answer are flagged. On the first release of 171 tasks we also audited every command and every output across its 6,147 episodes: no reference spec, hidden task field or author code ever reached an agent.
+@71209	The scorer cannot be tampered with.
+@71248	Scoring re-runs the submitted script after the episode, so a saved image or a printed number cannot stand in for a figure. On the first release, none of the 5,983 submitted scripts we could read imported the harness or patched matplotlib.
+@71518	A non-answer scores well below a real attempt.
+@71568	We build the lazy figures ourselves (plot every column, plot nothing, plot the raw table) and score them on all 668 tasks. A task where one of them scores too close to a real attempt is flagged, because it can no longer tell a non-answer from analysis.
+@71852	No credit for style or volume.
+@71886	The scoring code reads nothing cosmetic (5.2) and charges for extra series (D6), so neither polish nor plotting everything raises a score.
+@72056	The reward is deterministic.
+@72088	No model and no network call sits in the scoring path. We re-scored recorded scripts and got the same score on every run.
+@72241	Every task can be solved.
+@72270	Each reference, scored against itself, gets 1.000 on all 668 tasks, so no attempt is charged for a fault in the harness. We also check that each task can be solved in practice: a strong model is told the decisions the authors made (which rows, which chart, which panels) and asked to draw the figure. It has to score 0.80 or higher on a first or second try, or the task is dropped: if it cannot, the fault is in the task, not the model.
+@72738	Tasks separate the models.
+@72768	A task is only useful for ranking if models score differently on it. Across the nine models the median task has a spread of 16 points (the standard deviation of their mean scores), and 10 of the 668 tasks have a spread under 5, giving every model about the same score. The leaderboard plots each task's spread.
+@73110	The criteria are stated up front.
+@73147	The agent's prompt lists the decisions it is judged on and the ones it is not (palette, fonts, size, ticks, legend position). There is no hidden criterion.
+@73369	7.
+@73378	Human review
+@73416	The automated gates check that a task is solvable, discriminating and free of leaks. They
+                  cannot check that a claim is faithful to the paper, or that the rubric weighs mistakes the way a
+                  scientist would. So for a selected set of about twenty tasks, we met with the papers’
+                  authors and ran a review in three parts.
+@73833	7.1
+@73843	Checking the claims
+@73888	Each author read the claim for every task drawn from their paper, next to the figure it
+                  describes, and checked that it accurately describes what the figure shows. For the most part, authors
+                  confirmed their claims as written; where one flagged a problem, we made small wording changes
+                  to match.
+@74279	7.2
+@74289	Weighting the components
+@74339	We then showed each author versions of their own figure with one component changed, such as a
+                  different chart type, a missing error bar or a log axis where they used linear. For each version, they told us how much the change mattered: whether
+                  the figure was still acceptable, acceptable but not ideal, or wrong. How strongly each kind of
+                  change moved their judgment tells us how much that component should count in the score. We use these
+                  judgments to make tweaks to the rubric score distribution.
+@74952	7.3
+@74962	Agreement between experts
+@75013	To check that these judgments reflect more than one author’s taste, each expert also
+                  rated a shared set of figures from other tasks in the benchmark, altered the same way. Given each
+                  task’s claim, they answered the same question: still acceptable, acceptable but not
+                  ideal, or wrong. Because every expert rated the
+                  same figures, we can measure how far they agree on which changes matter.
+@75527	8.
+@75536	Fairness invariants
+@75581	An agent is charged only for a decision it could have made correctly from what it was
+                  given.
+@75756	One mistake costs once.
+@75783	The six decisions are scored independently, so a wrong
+                    choice is charged in the decision responsible and nowhere else.
+@75953	Only exercised decisions count.
+@75988	A decision the reference does not make is not
+                    scored.
+@76093	Format slips are not failures.
+@76127	The parser accepts a mislabelled code fence, such as
+@76207	sh
+@76216	for
+@76227	bash
+@76238	. A strict parser once cost one provider about 40% of
+                    its turns, which measured formatting rather than judgment.
+@76401	One reminder to submit.
+@76428	An agent that ends with the stub untouched is told once that
+                    only
+@76521	make_figure.py
+@76542	is scored. The reminder says nothing about the figure, and
+                    its turn counts against the budget.
+@76688	The agent tests on the scorer's interpreter.
+@76736	The
+@76747	python
+@76760	the agent runs is
+                    the one that runs its script for scoring, with the same libraries.
+@76896	Solved means every time.
+@76924	A task counts as solved only when all three attempts reach
+                    95, so a single lucky attempt is not a solve. An earlier best-of-three rule rewarded variance: it
+                    credited the most erratic model with twice the solves of the highest-scoring one.
+@77269	9.
+@77278	Limits
+@77351	Provider failures were re-run.
+@77385	About 1% of episodes ended on a provider error before the
+                    model had submitted anything. They were run again, and the scores use the re-runs. An episode the
+                    model ended itself, by refusing or by sending empty replies, counts as a 0.
+@77688	Two fields dominate the plain mean.
+@77727	ML & systems and physics hold 406 of the 668 tasks.
+                    The field-balanced mean is the better summary when comparing across fields.
+@77910	Small fields do not rank.
+@77939	Clinical informatics and medical imaging have 8 tasks each, and
+                    the results table marks them as too small to rank models on.
+@78115	Serving configuration matters.
+@78149	In earlier runs, the same open weights served at bf16 on
+                    local vLLM and at fp8 through a gateway differed by 9.1 points, so a rerun will only match these
+                    numbers on the same stack.
+@78683	The claim
+@78723	At 16 nodes, detection depends far more on the attack family than on training time; time-delayed poisoning collapses RL, DRL and MARL alike once its sleepers activate.
+@78940	From
+@79049	blockchain-iot-trust
+@79073	(arXiv 2512.22860). The data covers two network sizes; the authors plot only the 16-node runs.
+@79237	Agent gets
+@79273	episode_metrics.csv · 2,100 rows
+@79338	SCHEMA.md
+@79373	make_figure.py (empty)
+@79909	Authors' figure
+@79952	100
+@79971	Five panels, one per attack family, with all three defenders in each. The poisoning panel marks activation at episode 25.
+@80474	Claude Opus 5
+@80511	90.7
+@80531	Right panels and activation line, but an extra summary panel and the 50-episode runs crowd the collapse.
+@80666	Data
+@80745	77
+@80771	Chart
+@80852	100
+@80879	Overlay
+@80962	100
+@80989	Panels
+@81071	100
+@81098	Axes
+@81178	100
+@81205	Series
+@81286	87
+@81653	GPT-6 Astra
+@81688	82.6
+@81708	Right data, split into fifteen one-line panels, so the defenders can't be compared on one set of axes.
+@81841	Data
+@81921	100
+@81948	Chart
+@82029	100
+@82056	Overlay
+@82139	100
+@82166	Panels
+@82247	26
+@82273	Axes
+@82351	0
+@82376	Series
+@82458	100
+@82831	GPT-5.5
+@82862	56.3
+@82882	Averages four attacks down to single numbers, hiding the change over training the claim is about.
+@83010	Data
+@83089	29
+@83115	Chart
+@83195	57
+@83221	Overlay
+@83304	100
+@83331	Panels
+@83412	21
+@83438	Axes
+@83518	100
+@83545	Series
+@83626	89
+@83869	Connect
+@83975	Twitter
+@84093	LinkedIn
+@84178	hello@tuva.ai
+@84319	Terms
+@84391	Privacy Policy
+@84463	© 2026 Tuva AI, Inc. All rights reserved.
+@84904	We use cookies to measure traffic and improve the site. Accept analytics cookies
+            or decline — see our
+@85056	privacy policy
+@85074	.
+@85209	Decline
+@85306	Accept

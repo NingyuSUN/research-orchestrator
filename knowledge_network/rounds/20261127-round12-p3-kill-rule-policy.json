@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "project": "research-orchestrator",
+  "round_id": "20261127-round12-p3-kill-rule-policy",
+  "date": "2026-11-27T08:13:59.626117+00:00",
+  "question": "How should configs/recommended.toml set default vs deep review topology following the preregistered N=48 P3 ablation?",
+  "summary": "Applied the preregistered P3 Kill Rule to recommended.toml and tier-aware review routing: default standard tier runs deterministic Stage-4 (auto_from_claims = true) + 1 independent cross-vendor reviewer (panel = single), while deep tier retains the 3-vendor blind panel under a 2/3 majority quorum (majority_quorum = true).",
+  "decisions": [
+    {
+      "title": "Switch standard tier default to Stage-4 + 1 independent cross-vendor reviewer and reserve 2/3 majority-quorum 3-vendor panel for deep tier",
+      "summary": "On N=48 P3 (370 receipts), Stage-4 + 1x cross-vendor reviewer reached 24/24 (100%) defect recall at 29.2% FP (J=+0.708, 28.4s), whereas unanimous 3-vendor added 0 recall, +3 false blocks, 11.5x latency, and 4/10 forced-rework regressions; 2/3 majority quorum (Arm 6b, J=+0.667) preserves 3-vendor scrutiny on deep runs without single-vendor false-positive vetoes.",
+      "status": "PROPOSED",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "configs/recommended.toml",
+          "locator": "[routing.review] and [tiers]",
+          "sha256": "a50bef14b91900a619649364c2c2063fedffb023238a659818543b3618bfa7d1"
+        },
+        {
+          "kind": "file",
+          "path": "PROJECT_INDEX.md",
+          "locator": "2026-11-27",
+          "sha256": "594275eb201b0a9dcf0c3fdf774a1981472e1a2d791fc56479e3145528922f9c"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    }
+  ],
+  "results": [
+    {
+      "title": "Python 3.12 pytest and Python 3.14 unittest suites verified at 181/181 passing",
+      "summary": "Fixed single-reviewer quorum evaluation when routing.review.quorum = 2, added tier-level panel and majority_quorum support across config/routing/engine/cli, and verified standard vs deep routing.",
+      "status": "PROPOSED",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "configs/recommended.toml",
+          "locator": "[routing.review] and [tiers]",
+          "sha256": "a50bef14b91900a619649364c2c2063fedffb023238a659818543b3618bfa7d1"
+        },
+        {
+          "kind": "file",
+          "path": "PROJECT_INDEX.md",
+          "locator": "2026-11-27",
+          "sha256": "594275eb201b0a9dcf0c3fdf774a1981472e1a2d791fc56479e3145528922f9c"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    }
+  ],
+  "unresolved": []
+}

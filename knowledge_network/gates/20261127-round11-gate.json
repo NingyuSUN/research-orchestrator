@@ -1,0 +1,279 @@
+{
+  "gate_id": "g20261127T070638-6103",
+  "overall": "accepted_with_dissent",
+  "evidence_status": "none",
+  "rework_rounds": 1,
+  "evidence": {
+    "evidence_status": "none",
+    "checks": [],
+    "findings": []
+  },
+  "evidence_checks": [],
+  "panel": {
+    "gate_id": "g20261127T070638-5a9d",
+    "verdict": "accept_with_dissent",
+    "note": "2 of 3 reviewers accepted (claude, gemini [did the work]); dissent from codex",
+    "panel_mode": "all",
+    "executor": "gemini",
+    "rework_rounds": 1,
+    "quorum": 2,
+    "accept_count": 2,
+    "independent_accept": true,
+    "verdicts": {
+      "claude": "accept",
+      "codex": "revise",
+      "gemini": "accept"
+    },
+    "unusable": {},
+    "blocking_findings": [
+      {
+        "severity": "blocking",
+        "channel": "codex",
+        "issue": "[codex] With `panel_on_rejected=True`, `Engine.run_gate()` replaces the initial Stage 4 checks with the post-panel checks. A rejected first check followed by an admitted refresh and an accepting panel produced `overall=\"accepted\"` with no blocking findings. Preserve the initial rejection and both check results for that gate invocation."
+      },
+      {
+        "severity": "blocking",
+        "channel": "codex",
+        "issue": "[codex] `Validator.validate()` uses only eight hex digits of the absolute-path hash. `/data/runs/101116/record.json` and `/data/runs/124659/record.json` both map to `record.2649c074.validation.json`. Validating both into one output directory overwrites the first report. Use a collision-resistant suffix and cover this pair in a regression test."
+      },
+      {
+        "severity": "blocking",
+        "channel": "codex",
+        "issue": "[codex] `Engine._reports()` looks up a check by claim ID alone whenever an ID is present. For two admitted quotes named `first` and `second` with the same claim ID, both lookups returned the check for `second`, giving `first` the wrong quote hash. Include the citation and normalized quote in the lookup key, or reject duplicate IDs before checking."
+      },
+      {
+        "severity": "blocking",
+        "channel": "codex",
+        "issue": "[codex] `claims_to_validator_record()` omits grounding from the record ID even though grounding changes the generated record. With identical profile, summary, and claims, toggling `grounded` produced the same record ID for `deterministic_parser` and `llm_extraction` evidence items. Include the effective extraction method and resolved source identity in the digest."
+      },
+      {
+        "severity": "blocking",
+        "channel": "codex",
+        "issue": "[codex] `load_config()` accepts the TOML string `read_only_commands = \"false\"`. The agy adapter treats that string as true and selects `default` for a read-only request, dropping `--mode plan`. Validate the setting as a Boolean and require literal `true` for the override."
+      }
+    ],
+    "minor_findings": [
+      {
+        "severity": "minor",
+        "channel": "claude",
+        "issue": "[claude] I did not re-run anything: the '180 passed' and 'Ran 180 tests ... OK' results and the fixture hash come from the packet's verifier output. The count is consistent with the code: tests/ defines 150 `test_*` methods, and the 15 tests in `Panel` are inherited by both `PlanReview` and `QuorumDissentAndGates`, adding 30. test_golden_contract_vectors.py:20 pins FIXTURE_SHA256 to c177b91e…0721d2a and checks it at line 31, so the fixture hash is covered by the suite."
+      },
+      {
+        "severity": "minor",
+        "channel": "claude",
+        "issue": "[claude] The packet is cut off partway through the config.py hunk ('\"enabled\":'). The engine.py, store.py, prompts.py, report.py and protocol.py diffs are missing from it, so anyone reading only the packet cannot see the gate/panel changes. I checked them in the working tree instead (engine.py:1144-1199, :1059-1142)."
+      },
+      {
+        "severity": "minor",
+        "channel": "claude",
+        "issue": "[claude] The DEFAULTS comment in config.py for antigravity `run_commands` still says read-only work runs in default mode, read-only 'only by instruction'. Since 0d823ec, read-only requests use `plan` unless `read_only_commands` is also true (antigravity_cli.py `mode()`), so the comment should be updated to match."
+      },
+      {
+        "severity": "minor",
+        "channel": "claude",
+        "issue": "[claude] In engine.py:1174, `run_gate` re-checks evidence after the panel only when the result has claims or explicit records. That is correct today, because an auto validator record needs cited claims. But a future input type that bypasses `claims`/`records` would also skip the post-panel revocation check."
+      },
+      {
+        "severity": "minor",
+        "channel": "gemini",
+        "issue": "[gemini] src/research_orchestrator/adapters/antigravity_cli.py (lines 11-13), src/research_orchestrator/config.py (lines 80-81), and README.md (line 141) still describe read-only gemini calls as using default mode unless run_commands = false, whereas AntigravityCliAdapter.mode() now defaults read-only calls to --mode plan unless read_only_commands = true is also set."
+      },
+      {
+        "severity": "minor",
+        "channel": "gemini",
+        "issue": "[gemini] validate_config() in src/research_orchestrator/config.py enforces strict boolean types for warm_rework, escalate_on_rework, rework_on_minor, auto_record, and auto_from_claims, but does not check type(...) is bool for channels.gemini.run_commands or channels.gemini.read_only_commands."
+      }
+    ],
+    "dissenting_reviews": [
+      {
+        "channel": "codex",
+        "model": "gpt-6.2-astra",
+        "effort": "high",
+        "independent": true,
+        "verdict": "revise",
+        "summary": "The fixture matches the required SHA-256, and the supplied verifier logs report 180 passing tests on both runtimes. Independent checks found cases where the gate loses a rejection, evidence is attributed to the wrong quote, and distinct validation artifacts share an identity.",
+        "findings": [
+          {
+            "severity": "blocking",
+            "issue": "With `panel_on_rejected=True`, `Engine.run_gate()` replaces the initial Stage 4 checks with the post-panel checks. A rejected first check followed by an admitted refresh and an accepting panel produced `overall=\"accepted\"` with no blocking findings. Preserve the initial rejection and both check results for that gate invocation."
+          },
+          {
+            "severity": "blocking",
+            "issue": "`Validator.validate()` uses only eight hex digits of the absolute-path hash. `/data/runs/101116/record.json` and `/data/runs/124659/record.json` both map to `record.2649c074.validation.json`. Validating both into one output directory overwrites the first report. Use a collision-resistant suffix and cover this pair in a regression test."
+          },
+          {
+            "severity": "blocking",
+            "issue": "`Engine._reports()` looks up a check by claim ID alone whenever an ID is present. For two admitted quotes named `first` and `second` with the same claim ID, both lookups returned the check for `second`, giving `first` the wrong quote hash. Include the citation and normalized quote in the lookup key, or reject duplicate IDs before checking."
+          },
+          {
+            "severity": "blocking",
+            "issue": "`claims_to_validator_record()` omits grounding from the record ID even though grounding changes the generated record. With identical profile, summary, and claims, toggling `grounded` produced the same record ID for `deterministic_parser` and `llm_extraction` evidence items. Include the effective extraction method and resolved source identity in the digest."
+          },
+          {
+            "severity": "blocking",
+            "issue": "`load_config()` accepts the TOML string `read_only_commands = \"false\"`. The agy adapter treats that string as true and selects `default` for a read-only request, dropping `--mode plan`. Validate the setting as a Boolean and require literal `true` for the override."
+          }
+        ],
+        "error": "",
+        "seconds": 150.11,
+        "session_id": "01a21bd3-d99b-70e0-b410-aa346ac99cbb",
+        "cost_usd": null
+      }
+    ],
+    "reviews": [
+      {
+        "channel": "claude",
+        "model": "claude-opus-5-5",
+        "effort": "high",
+        "independent": true,
+        "verdict": "accept",
+        "summary": "I checked the code at HEAD df0197f directly. `run_gate`/`run_panel` re-check evidence after the panel (`refresh=True`), validate `rework_rounds` and pass it into the dissent quorum, and the validator now validates findings strictly and names reports by path, so two records with the same stem no longer clash. The read-only agy run defaults to `plan` mode, and the test that pins the fixture SHA uses the required digest. The test count also adds up to 180. I could not run the tests or `sha256sum` myself (I had read-only tools and no shell), so the pass results and the fixture hash rest on the packet's verifier-executed output, which is consistent with the code.",
+        "findings": [
+          {
+            "severity": "minor",
+            "issue": "I did not re-run anything: the '180 passed' and 'Ran 180 tests ... OK' results and the fixture hash come from the packet's verifier output. The count is consistent with the code: tests/ defines 150 `test_*` methods, and the 15 tests in `Panel` are inherited by both `PlanReview` and `QuorumDissentAndGates`, adding 30. test_golden_contract_vectors.py:20 pins FIXTURE_SHA256 to c177b91e…0721d2a and checks it at line 31, so the fixture hash is covered by the suite."
+          },
+          {
+            "severity": "minor",
+            "issue": "The packet is cut off partway through the config.py hunk ('\"enabled\":'). The engine.py, store.py, prompts.py, report.py and protocol.py diffs are missing from it, so anyone reading only the packet cannot see the gate/panel changes. I checked them in the working tree instead (engine.py:1144-1199, :1059-1142)."
+          },
+          {
+            "severity": "minor",
+            "issue": "The DEFAULTS comment in config.py for antigravity `run_commands` still says read-only work runs in default mode, read-only 'only by instruction'. Since 0d823ec, read-only requests use `plan` unless `read_only_commands` is also true (antigravity_cli.py `mode()`), so the comment should be updated to match."
+          },
+          {
+            "severity": "minor",
+            "issue": "In engine.py:1174, `run_gate` re-checks evidence after the panel only when the result has claims or explicit records. That is correct today, because an auto validator record needs cited claims. But a future input type that bypasses `claims`/`records` would also skip the post-panel revocation check."
+          }
+        ],
+        "error": "",
+        "seconds": 40.02,
+        "session_id": "b9d781a7-5d5f-4242-b960-9c3b641538a8",
+        "cost_usd": 0.5458816
+      },
+      {
+        "channel": "codex",
+        "model": "gpt-6.2-astra",
+        "effort": "high",
+        "independent": true,
+        "verdict": "revise",
+        "summary": "The fixture matches the required SHA-256, and the supplied verifier logs report 180 passing tests on both runtimes. Independent checks found cases where the gate loses a rejection, evidence is attributed to the wrong quote, and distinct validation artifacts share an identity.",
+        "findings": [
+          {
+            "severity": "blocking",
+            "issue": "With `panel_on_rejected=True`, `Engine.run_gate()` replaces the initial Stage 4 checks with the post-panel checks. A rejected first check followed by an admitted refresh and an accepting panel produced `overall=\"accepted\"` with no blocking findings. Preserve the initial rejection and both check results for that gate invocation."
+          },
+          {
+            "severity": "blocking",
+            "issue": "`Validator.validate()` uses only eight hex digits of the absolute-path hash. `/data/runs/101116/record.json` and `/data/runs/124659/record.json` both map to `record.2649c074.validation.json`. Validating both into one output directory overwrites the first report. Use a collision-resistant suffix and cover this pair in a regression test."
+          },
+          {
+            "severity": "blocking",
+            "issue": "`Engine._reports()` looks up a check by claim ID alone whenever an ID is present. For two admitted quotes named `first` and `second` with the same claim ID, both lookups returned the check for `second`, giving `first` the wrong quote hash. Include the citation and normalized quote in the lookup key, or reject duplicate IDs before checking."
+          },
+          {
+            "severity": "blocking",
+            "issue": "`claims_to_validator_record()` omits grounding from the record ID even though grounding changes the generated record. With identical profile, summary, and claims, toggling `grounded` produced the same record ID for `deterministic_parser` and `llm_extraction` evidence items. Include the effective extraction method and resolved source identity in the digest."
+          },
+          {
+            "severity": "blocking",
+            "issue": "`load_config()` accepts the TOML string `read_only_commands = \"false\"`. The agy adapter treats that string as true and selects `default` for a read-only request, dropping `--mode plan`. Validate the setting as a Boolean and require literal `true` for the override."
+          }
+        ],
+        "error": "",
+        "seconds": 150.11,
+        "session_id": "01a21bd3-d99b-70e0-b410-aa346ac99cbb",
+        "cost_usd": null
+      },
+      {
+        "channel": "gemini",
+        "model": "gemini-4-carbon",
+        "effort": "high",
+        "independent": false,
+        "verdict": "accept",
+        "summary": "Direct inspection of HEAD df0197f3ea3f482432a8ac9a19e1e6d88c2eb66b confirms all Stage 4-6 governance contracts, resource cleanup, and 180 test definitions (56 + 4 + 62 + 35 + 23 across the five test modules) match the acceptance criteria. Live Python 3.12/3.14 test execution and the raw SHA-256 digest of tests/fixtures/golden_contract_vectors_v1.json could not be independently recomputed in this no-shell plan-mode session, though test_fixture_sha256_matches_cross_repo_pin enforces the c177b91e...21d2a pin inside the suite.",
+        "findings": [
+          {
+            "issue": "src/research_orchestrator/adapters/antigravity_cli.py (lines 11-13), src/research_orchestrator/config.py (lines 80-81), and README.md (line 141) still describe read-only gemini calls as using default mode unless run_commands = false, whereas AntigravityCliAdapter.mode() now defaults read-only calls to --mode plan unless read_only_commands = true is also set.",
+            "severity": "minor"
+          },
+          {
+            "issue": "validate_config() in src/research_orchestrator/config.py enforces strict boolean types for warm_rework, escalate_on_rework, rework_on_minor, auto_record, and auto_from_claims, but does not check type(...) is bool for channels.gemini.run_commands or channels.gemini.read_only_commands.",
+            "severity": "minor"
+          }
+        ],
+        "error": "",
+        "seconds": 443.53,
+        "session_id": "40c46b08-0f43-4412-96ff-62d67f5833c3",
+        "cost_usd": null
+      }
+    ],
+    "out_dir": "knowledge_network/gates"
+  },
+  "blocking_findings": [
+    {
+      "severity": "blocking",
+      "channel": "codex",
+      "issue": "[codex] With `panel_on_rejected=True`, `Engine.run_gate()` replaces the initial Stage 4 checks with the post-panel checks. A rejected first check followed by an admitted refresh and an accepting panel produced `overall=\"accepted\"` with no blocking findings. Preserve the initial rejection and both check results for that gate invocation."
+    },
+    {
+      "severity": "blocking",
+      "channel": "codex",
+      "issue": "[codex] `Validator.validate()` uses only eight hex digits of the absolute-path hash. `/data/runs/101116/record.json` and `/data/runs/124659/record.json` both map to `record.2649c074.validation.json`. Validating both into one output directory overwrites the first report. Use a collision-resistant suffix and cover this pair in a regression test."
+    },
+    {
+      "severity": "blocking",
+      "channel": "codex",
+      "issue": "[codex] `Engine._reports()` looks up a check by claim ID alone whenever an ID is present. For two admitted quotes named `first` and `second` with the same claim ID, both lookups returned the check for `second`, giving `first` the wrong quote hash. Include the citation and normalized quote in the lookup key, or reject duplicate IDs before checking."
+    },
+    {
+      "severity": "blocking",
+      "channel": "codex",
+      "issue": "[codex] `claims_to_validator_record()` omits grounding from the record ID even though grounding changes the generated record. With identical profile, summary, and claims, toggling `grounded` produced the same record ID for `deterministic_parser` and `llm_extraction` evidence items. Include the effective extraction method and resolved source identity in the digest."
+    },
+    {
+      "severity": "blocking",
+      "channel": "codex",
+      "issue": "[codex] `load_config()` accepts the TOML string `read_only_commands = \"false\"`. The agy adapter treats that string as true and selects `default` for a read-only request, dropping `--mode plan`. Validate the setting as a Boolean and require literal `true` for the override."
+    }
+  ],
+  "minor_findings": [
+    {
+      "severity": "minor",
+      "channel": "claude",
+      "issue": "[claude] I did not re-run anything: the '180 passed' and 'Ran 180 tests ... OK' results and the fixture hash come from the packet's verifier output. The count is consistent with the code: tests/ defines 150 `test_*` methods, and the 15 tests in `Panel` are inherited by both `PlanReview` and `QuorumDissentAndGates`, adding 30. test_golden_contract_vectors.py:20 pins FIXTURE_SHA256 to c177b91e…0721d2a and checks it at line 31, so the fixture hash is covered by the suite."
+    },
+    {
+      "severity": "minor",
+      "channel": "claude",
+      "issue": "[claude] The packet is cut off partway through the config.py hunk ('\"enabled\":'). The engine.py, store.py, prompts.py, report.py and protocol.py diffs are missing from it, so anyone reading only the packet cannot see the gate/panel changes. I checked them in the working tree instead (engine.py:1144-1199, :1059-1142)."
+    },
+    {
+      "severity": "minor",
+      "channel": "claude",
+      "issue": "[claude] The DEFAULTS comment in config.py for antigravity `run_commands` still says read-only work runs in default mode, read-only 'only by instruction'. Since 0d823ec, read-only requests use `plan` unless `read_only_commands` is also true (antigravity_cli.py `mode()`), so the comment should be updated to match."
+    },
+    {
+      "severity": "minor",
+      "channel": "claude",
+      "issue": "[claude] In engine.py:1174, `run_gate` re-checks evidence after the panel only when the result has claims or explicit records. That is correct today, because an auto validator record needs cited claims. But a future input type that bypasses `claims`/`records` would also skip the post-panel revocation check."
+    },
+    {
+      "severity": "minor",
+      "channel": "gemini",
+      "issue": "[gemini] src/research_orchestrator/adapters/antigravity_cli.py (lines 11-13), src/research_orchestrator/config.py (lines 80-81), and README.md (line 141) still describe read-only gemini calls as using default mode unless run_commands = false, whereas AntigravityCliAdapter.mode() now defaults read-only calls to --mode plan unless read_only_commands = true is also set."
+    },
+    {
+      "severity": "minor",
+      "channel": "gemini",
+      "issue": "[gemini] validate_config() in src/research_orchestrator/config.py enforces strict boolean types for warm_rework, escalate_on_rework, rework_on_minor, auto_record, and auto_from_claims, but does not check type(...) is bool for channels.gemini.run_commands or channels.gemini.read_only_commands."
+    }
+  ],
+  "out_dir": "knowledge_network/gates",
+  "swarm_triage": {
+    "action": "accept_with_minor_notes",
+    "stage": 5,
+    "reason": "Panel returned 'accept_with_dissent'; log non-blocking/dissenting notes in Stage-6 round record."
+  },
+  "ro_exit_code": 0
+}

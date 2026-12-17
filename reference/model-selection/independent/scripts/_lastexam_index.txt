@@ -1,0 +1,4471 @@
+@2501	Humanity's Last Exam
+@4791	Humanity's Last Exam
+@5017	Paper
+@5442	Nature
+@5755	Arxiv
+@6350	Dataset
+@6432	load_dataset("
+@6478	cais/hle
+@6493	")
+@6946	GitHub
+@7032	load_dataset("
+@7078	cais/hle
+@7093	")
+@7910	Submission Dashboard
+@8110	Latest News
+@8540	[09/22/2026]
+@8559	:
+@8627	HLE-Diamond is released.
+@8682	The goal of HLE-Diamond is to provide a seamless migration path for researchers once frontier AI begins to hit the noise ceiling on the original HLE dataset.
+@9161	[01/28/2026]
+@9180	:
+@9190	HLE is published on
+@9359	Nature
+@9378	(Nature 649, 1139–1146).
+@9896	[10/08/2025]
+@9915	:
+@9925	We release a dynamic fork version
+@9987	HLE-Rolling
+@10014	(
+@10208	update logs
+@10223	).
+@10296	See full notes
+@10813	[04/03/2025]
+@10832	:
+@10842	HLE has been finalized with 2,500 questions.
+@10957	See full notes
+@11141	See all
+@11638	&
+@12539	Organizing Team
+@13306	Dataset Contributors
+@14078	HLE-Rolling Contributors
+@14736	Long Phan
+@14754	*1
+@14762	,
+@14987	Alice Gatti
+@15007	*1
+@15015	,
+@15230	Ziwen Han
+@15248	*2
+@15256	,
+@15429	Nathaniel Li
+@15450	*1
+@15538	Josephina Hu
+@15555	2
+@15562	,
+@15735	Hugh Zhang
+@15754	2
+@15761	,
+@15943	Chen Bo Calvin Zhang
+@15972	2
+@15979	,
+@16033	Mohamed Shaaban
+@16053	2
+@16140	John Ling
+@16154	2
+@16161	,
+@16215	Sean Shi
+@16228	2
+@16235	,
+@16289	Michael Choi
+@16306	2
+@16313	,
+@16367	Anish Agrawal
+@16385	2
+@16392	,
+@16446	Arnav Chopra
+@16463	2
+@16470	,
+@16524	Ryan Kim
+@16537	1
+@16624	Adam Khoja
+@16639	1
+@16646	,
+@16828	Richard Ren
+@16848	1
+@16855	,
+@16909	Jason Hausenloy
+@16929	1
+@16936	,
+@16990	Oliver Zhang
+@17007	1
+@17014	,
+@17229	Mantas Mazeika
+@17252	1
+@17473	Summer Yue
+@17492	**2
+@17501	,
+@17692	Alexandr Wang
+@17714	**2
+@17723	,
+@17917	Dan Hendrycks
+@17939	**1
+@18016	1
+@18023	Center for AI Safety,
+@18050	2
+@18057	Scale AI
+@18500	Dataset Contributors
+@18623	View by institution
+@18981	Dmitry Dodonov
+@19192	,
+@19246	Tung Nguyen
+@19439	119
+@19457	,
+@19511	Jaeho Lee
+@19702	45
+@19719	,
+@19773	Daron Anderson
+@19984	,
+@20038	Mikhail Doroshenko
+@20253	,
+@20307	Alun Cennyth Stokes
+@20508	120
+@20526	,
+@20580	Mobeen Mahmood
+@20776	30
+@20793	,
+@20847	Oleksandr Pokutnyi
+@21047	121
+@21058	,
+@21256	122
+@21274	,
+@21328	Oleg Iskra
+@21520	9
+@21536	,
+@21590	Jessica P. Wang
+@21787	123
+@21805	,
+@21859	John-Clark Levin
+@22057	7
+@22073	,
+@22127	Mstyslav Kazakov
+@22325	124
+@22343	,
+@22397	Fiona Feng
+@22589	125
+@22607	,
+@22661	Steven Y. Feng
+@22857	3
+@22873	,
+@22927	Haoran Zhao
+@23120	21
+@23137	,
+@23191	Michael Yu
+@23398	,
+@23452	Varun Gangal
+@23661	,
+@23715	Chelsea Zou
+@23908	3
+@23924	,
+@23978	Zihan Wang
+@24170	31
+@24187	,
+@24241	Serguei Popov
+@24436	65
+@24453	,
+@24507	Robert Gerbicz
+@24703	126
+@24721	,
+@24775	Geoff Galgon
+@24969	127
+@24987	,
+@25041	Johannes Schmitt
+@25239	10
+@25256	,
+@25310	Will Yeadon
+@25503	46
+@25520	,
+@25574	Yongki Lee
+@25766	128
+@25784	,
+@25838	Scott Sauers
+@26032	129
+@26050	,
+@26104	Alvaro Sanchez
+@26315	,
+@26369	Fabian Giska
+@26578	,
+@26632	Marc Roth
+@26823	66
+@26840	,
+@26894	Søren Riis
+@27086	66
+@27103	,
+@27157	Saiteja Utpala
+@27353	47
+@27370	,
+@27424	Noah Burns
+@27616	3
+@27632	,
+@27686	Gashaw M. Goshu
+@27898	,
+@27952	Mohinder Maheshbhai Naiya
+@28159	130
+@28177	,
+@28231	Chidozie Agu
+@28425	131
+@28443	,
+@28497	Zachary Giboney
+@28694	132
+@28712	,
+@28766	Antrell Cheatom
+@28963	133
+@28981	,
+@29035	Francesco Fournier-Facio
+@29241	7
+@29257	,
+@29311	Sarah-Jane Crowson
+@29511	134
+@29529	,
+@29583	Lennart Finke
+@29778	10
+@29795	,
+@29849	Zerui Cheng
+@30042	8
+@30058	,
+@30112	Jennifer Zampese
+@30310	135
+@30328	,
+@30382	Ryan G. Hoerr
+@30577	136
+@30595	,
+@30649	Mark Nandor
+@30857	,
+@30911	Hyunwoo Park
+@31105	9
+@31121	,
+@31175	Tim Gehrunger
+@31370	10
+@31387	,
+@31441	Jiaqi Cai
+@31632	5
+@31648	,
+@31702	Ben McCarty
+@31895	137
+@31913	,
+@31967	Alexis C Garretson
+@32167	138
+@32178	,
+@32376	139
+@32394	,
+@32448	Edwin Taylor
+@32657	,
+@32711	Damien Sileo
+@32905	67
+@32922	,
+@32976	Qiuyu Ren
+@33167	4
+@33183	,
+@33237	Usman Qazi
+@33429	140
+@33440	,
+@33638	32
+@33655	,
+@33709	Lianghui Li
+@33902	14
+@33919	,
+@33973	Jungbae Nam
+@34166	141
+@34184	,
+@34238	John B. Wydallis
+@34451	,
+@34505	Pavel Arkhipov
+@34701	142
+@34719	,
+@34773	Jack Wei Lun Shi
+@34971	68
+@34988	,
+@35042	Aras Bacho
+@35234	36
+@35251	,
+@35305	Chris G. Willcocks
+@35505	46
+@35522	,
+@35576	Hangrui Cao
+@35769	9
+@35785	,
+@35839	Sumeet Motwani
+@36035	11
+@36052	,
+@36106	Emily de Oliveira Santos
+@36312	48
+@36329	,
+@36383	Johannes Veith
+@36579	143
+@36590	,
+@36788	49
+@36805	,
+@36859	Edward Vendrow
+@37055	5
+@37071	,
+@37125	Doru Cojoc
+@37317	22
+@37334	,
+@37388	Kengo Zenitani
+@37599	,
+@37653	Joshua Robinson
+@37850	37
+@37867	,
+@37921	Longke Tang
+@38114	8
+@38130	,
+@38184	Yuqi Li
+@38373	144
+@38391	,
+@38445	Joshua Vendrow
+@38641	5
+@38657	,
+@38711	Natanael Wildner Fraga
+@38930	,
+@38984	Vladyslav Kuchkin
+@39183	145
+@39201	,
+@39255	Andrey Pupasov Maksimov
+@39460	146
+@39478	,
+@39532	Pierre Marion
+@39727	14
+@39744	,
+@39798	Denis Efremov
+@39993	147
+@40011	,
+@40065	Jayson Lynch
+@40259	5
+@40275	,
+@40329	Kaiqu Liang
+@40522	8
+@40538	,
+@40592	Aleksandar Mikov
+@40790	14
+@40807	,
+@40861	Andrew Gritsevskiy
+@41061	148
+@41079	,
+@41133	Julien Guillod
+@41329	149
+@41340	,
+@41538	69
+@41555	,
+@41609	Gözdenur Demir
+@41820	,
+@41874	Dakotah Martinez
+@42087	,
+@42141	Ben Pageler
+@42349	,
+@42403	Kevin Zhou
+@42595	4
+@42611	,
+@42665	Saeed Soori
+@42858	15
+@42875	,
+@42929	Ori Press
+@43120	19
+@43137	,
+@43191	Henry Tang
+@43383	11
+@43400	,
+@43454	Paolo Rissone
+@43649	38
+@43666	,
+@43720	Sean R. Green
+@43930	,
+@43984	Lina Brüssel
+@44178	7
+@44194	,
+@44248	Moon Twayana
+@44442	70
+@44459	,
+@44513	Aymeric Dieuleveut
+@44713	150
+@44731	,
+@44785	Joseph Marvin Imperial
+@44989	71
+@44999	,
+@45197	151
+@45215	,
+@45269	Ameya Prabhu
+@45463	19
+@45480	,
+@45534	Jinzhou Yang
+@45728	152
+@45746	,
+@45800	Nick Crispino
+@45995	17
+@46012	,
+@46066	Arun Rao
+@46256	39
+@46273	,
+@46327	Dimitri Zvonkine
+@46525	72
+@46535	,
+@46733	73
+@46750	,
+@46804	Gabriel Loiseau
+@47001	67
+@47018	,
+@47072	Mikhail Kalinin
+@47269	153
+@47287	,
+@47341	Marco Lukas
+@47534	74
+@47551	,
+@47605	Ciprian Manolescu
+@47804	3
+@47820	,
+@47874	Nate Stambaugh
+@48070	154
+@48088	,
+@48142	Subrata Mishra
+@48338	155
+@48356	,
+@48410	Tad Hogg
+@48600	156
+@48618	,
+@48672	Carlo Bosio
+@48865	4
+@48881	,
+@48935	Brian P Coppola
+@49132	13
+@49149	,
+@49203	Julian Salazar
+@49399	50
+@49416	,
+@49470	Jaehyeok Jin
+@49664	22
+@49681	,
+@49735	Rafael Sayous
+@49930	73
+@49947	,
+@50001	Stefan Ivanov
+@50196	7
+@50212	,
+@50266	Philippe Schwaller
+@50466	14
+@50483	,
+@50537	Shaipranesh Senthilkuma
+@50742	14
+@50759	,
+@50813	Andres M Bran
+@51008	14
+@51025	,
+@51079	Andres Algaba
+@51274	33
+@51291	,
+@51345	Kelsey Van den Houte
+@51547	33
+@51557	,
+@51755	75
+@51772	,
+@51826	Lynn Van Der Sypt
+@52025	33
+@52035	,
+@52233	75
+@52250	,
+@52304	Brecht Verbeken
+@52501	33
+@52518	,
+@52572	David Noever
+@52766	157
+@52784	,
+@52838	Alexei Kopylov
+@52860	,
+@52914	Benjamin Myklebust
+@53114	158
+@53132	,
+@53186	Bikun Li
+@53376	12
+@53393	,
+@53447	Lisa Schut
+@53639	11
+@53656	,
+@53710	Evgenii Zheltonozhskii
+@53914	76
+@53931	,
+@53985	Qiaochu Yuan
+@54194	,
+@54248	Derek Lim
+@54439	5
+@54455	,
+@54509	Richard Stanley
+@54706	159
+@54717	,
+@54915	5
+@54931	,
+@54985	Tong Yang
+@55176	9
+@55192	,
+@55246	John Maar
+@55437	77
+@55454	,
+@55508	Julian Wykowski
+@55705	7
+@55721	,
+@55775	Martí Oller
+@55968	7
+@55984	,
+@56038	Anmol Sahu
+@56245	,
+@56299	Cesare Giulio Ardito
+@56501	78
+@56518	,
+@56572	Yuzheng Hu
+@56764	16
+@56781	,
+@56835	Ariel Ghislain Kemogne Kamdoum
+@57047	79
+@57064	,
+@57118	Alvin Jin
+@57309	5
+@57325	,
+@57379	Tobias Garcia Vilchis
+@57582	160
+@57600	,
+@57654	Yuexuan Zu
+@57846	5
+@57862	,
+@57916	Martin Lackner
+@58112	51
+@58129	,
+@58183	James Koppel
+@58392	,
+@58446	Gongbo Sun
+@58638	18
+@58655	,
+@58709	Daniil S. Antonenko
+@58910	80
+@58927	,
+@58981	Steffi Chern
+@59175	9
+@59191	,
+@59245	Bingchen Zhao
+@59440	26
+@59457	,
+@59511	Pierrot Arsene
+@59707	81
+@59724	,
+@59778	Joseph M Cavanagh
+@59977	4
+@59993	,
+@60047	Daofeng Li
+@60239	17
+@60256	,
+@60310	Jiawei Shen
+@60503	17
+@60520	,
+@60574	Donato Crisostomi
+@60773	38
+@60790	,
+@60844	Wenjin Zhang
+@61038	17
+@61055	,
+@61109	Ali Dehghan
+@61317	,
+@61371	Sergey Ivanov
+@61581	,
+@61635	David Perrella
+@61831	82
+@61848	,
+@61902	Nurdin Kaparov
+@62098	161
+@62116	,
+@62170	Allen Zang
+@62362	12
+@62379	,
+@62433	Ilia Sucholutsky
+@62631	27
+@62648	,
+@62702	Arina Kharlamova
+@62900	23
+@62917	,
+@62971	Daniil Orel
+@63164	23
+@63181	,
+@63235	Vladislav Poritski
+@63450	,
+@63504	Shalev Ben-David
+@63702	52
+@63719	,
+@63773	Zachary Berger
+@63969	5
+@63985	,
+@64039	Parker Whitfill
+@64236	5
+@64252	,
+@64306	Michael Foster
+@64517	,
+@64571	Daniel Munro
+@64765	31
+@64782	,
+@64836	Linh Ho
+@65040	,
+@65094	Shankar Sivarajan
+@65293	40
+@65310	,
+@65364	Dan Bar Hava
+@65558	162
+@65576	,
+@65630	Aleksey Kuchkin
+@65842	,
+@65896	David Holmes
+@66090	83
+@66107	,
+@66161	Alexandra Rodriguez-Romero
+@66384	,
+@66438	Frank Sommerhage
+@66636	163
+@66654	,
+@66708	Anji Zhang
+@66900	5
+@66916	,
+@66970	Richard Moat
+@67164	84
+@67181	,
+@67235	Keith Schneider
+@67447	,
+@67501	Zakayo Kazibwe
+@67697	164
+@67715	,
+@67769	Don Clarke
+@67961	165
+@67979	,
+@68033	Dae Hyun Kim
+@68227	166
+@68245	,
+@68299	Felipe Meneguitti Dias
+@68503	48
+@68520	,
+@68574	Sara Fish
+@68765	6
+@68781	,
+@68835	Veit Elser
+@69027	24
+@69044	,
+@69098	Tobias Kreiman
+@69294	4
+@69310	,
+@69364	Victor Efren Guadarrama Vilchis
+@69577	167
+@69595	,
+@69649	Immo Klose
+@69841	22
+@69858	,
+@69912	Ujjwala Anantheswaran
+@70115	41
+@70132	,
+@70186	Adam Zweiger
+@70380	5
+@70396	,
+@70450	Kaivalya Rawal
+@70646	11
+@70663	,
+@70717	Jeffery Li
+@70909	5
+@70925	,
+@70979	Jeremy Nguyen
+@71174	168
+@71192	,
+@71246	Nicolas Daans
+@71441	169
+@71459	,
+@71513	Haline Heidinger
+@71711	170
+@71722	,
+@71920	171
+@71938	,
+@71992	Maksim Radionov
+@72189	172
+@72207	,
+@72261	Václav Rozhoň
+@72456	85
+@72473	,
+@72527	Vincent Ginis
+@72722	33
+@72732	,
+@72930	6
+@72946	,
+@73000	Christian Stump
+@73197	173
+@73215	,
+@73269	Niv Cohen
+@73460	27
+@73477	,
+@73531	Rafał Poświata
+@73727	174
+@73745	,
+@73799	Josef Tkadlec
+@73994	53
+@74011	,
+@74065	Alan Goldfarb
+@74260	4
+@74276	,
+@74330	Chenguang Wang
+@74526	17
+@74543	,
+@74597	Piotr Padlewski
+@74809	,
+@74863	Stanislaw Barzowski
+@75079	,
+@75133	Kyle Montgomery
+@75330	17
+@75347	,
+@75401	Ryan Stendall
+@75596	175
+@75614	,
+@75668	Jamie Tucker-Foltz
+@75868	6
+@75884	,
+@75938	Jack Stade
+@76130	86
+@76147	,
+@76201	T. Ryan Rogers
+@76397	176
+@76415	,
+@76469	Tom Goertzen
+@76663	54
+@76680	,
+@76734	Declan Grabb
+@76928	3
+@76944	,
+@76998	Abhishek Shukla
+@77195	87
+@77212	,
+@77266	Alan Givré
+@77458	177
+@77476	,
+@77530	John Arnold Ambay
+@77729	178
+@77747	,
+@77801	Archan Sen
+@77993	4
+@78009	,
+@78063	Muhammad Fayez Aziz
+@78264	16
+@78281	,
+@78335	Mark H Inlow
+@78529	179
+@78547	,
+@78601	Hao He
+@78789	88
+@78806	,
+@78860	Ling Zhang
+@79052	88
+@79069	,
+@79123	Younesse Kaddar
+@79320	11
+@79337	,
+@79391	Ivar Ängquist
+@79586	55
+@79603	,
+@79657	Yanxu Chen
+@79849	56
+@79866	,
+@79920	Harrison K Wang
+@80117	6
+@80133	,
+@80187	Kalyan Ramakrishnan
+@80388	11
+@80405	,
+@80459	Elliott Thornley
+@80657	180
+@80675	,
+@80729	Antonio Terpin
+@80925	10
+@80942	,
+@80996	Hailey Schoelkopf
+@81210	,
+@81264	Eric Zheng
+@81456	9
+@81472	,
+@81526	Avishy Carmi
+@81720	181
+@81738	,
+@81792	Ethan D. L. Brown
+@81991	182
+@82009	,
+@82063	Kelin Zhu
+@82254	40
+@82271	,
+@82325	Max Bartolo
+@82518	183
+@82536	,
+@82590	Richard Wheeler
+@82787	26
+@82804	,
+@82858	Martin Stehberger
+@83072	,
+@83126	Peter Bradshaw
+@83322	16
+@83339	,
+@83393	JP Heimonen
+@83586	184
+@83604	,
+@83658	Kaustubh Sridhar
+@83856	34
+@83873	,
+@83927	Ido Akov
+@84117	185
+@84135	,
+@84189	Jennifer Sandlin
+@84387	41
+@84404	,
+@84458	Yury Makarychev
+@84655	186
+@84673	,
+@84727	Joanna Tam
+@84919	89
+@84936	,
+@84990	Hieu Hoang
+@85182	187
+@85200	,
+@85254	David M. Cunningham
+@85455	188
+@85473	,
+@85527	Vladimir Goryachev
+@85742	,
+@85796	Demosthenes Patramanis
+@86000	11
+@86017	,
+@86071	Michael Krause
+@86267	189
+@86285	,
+@86339	Andrew Redenti
+@86535	22
+@86552	,
+@86606	David Aldous
+@86800	4
+@86816	,
+@86870	Jesyin Lai
+@87062	190
+@87080	,
+@87134	Shannon Coleman
+@87331	32
+@87348	,
+@87402	Jiangnan Xu
+@87595	191
+@87613	,
+@87667	Sangwon Lee
+@87875	,
+@87929	Ilias Magoulas
+@88125	57
+@88142	,
+@88196	Sandy Zhao
+@88214	,
+@88268	Ning Tang
+@88459	4
+@88475	,
+@88529	Michael K. Cohen
+@88727	4
+@88743	,
+@88797	Orr Paradise
+@88991	4
+@89007	,
+@89061	Jan Hendrik Kirchner
+@89263	90
+@89280	,
+@89334	Maksym Ovchynnikov
+@89534	192
+@89552	,
+@89606	Jason O. Matos
+@89802	89
+@89819	,
+@89873	Adithya Shenoy
+@90084	,
+@90138	Michael Wang
+@90332	4
+@90348	,
+@90402	Yuzhou Nie
+@90594	35
+@90611	,
+@90665	Anna Sztyber-Betley
+@90866	193
+@90884	,
+@90938	Paolo Faraboschi
+@91136	194
+@91154	,
+@91208	Robin Riblet
+@91402	81
+@91419	,
+@91473	Jonathan Crozier
+@91671	91
+@91688	,
+@91742	Shiv Halasyamani
+@91940	195
+@91958	,
+@92012	Shreyas Verma
+@92207	196
+@92225	,
+@92279	Prashant Joshi
+@92475	197
+@92493	,
+@92547	Eli Meril
+@92738	198
+@92756	,
+@92810	Ziqiao Ma
+@93001	13
+@93018	,
+@93072	Jérémy Andréoletti
+@93272	69
+@93289	,
+@93343	Raghav Singhal
+@93539	23
+@93556	,
+@93610	Jacob Platnick
+@93806	28
+@93823	,
+@93877	Volodymyr Nevirkovets
+@94080	42
+@94097	,
+@94151	Luke Basler
+@94344	199
+@94362	,
+@94416	Alexander Ivanov
+@94614	200
+@94632	,
+@94686	Seri Khoury
+@94879	85
+@94896	,
+@94950	Nils Gustafsson
+@95147	55
+@95164	,
+@95218	Marco Piccardo
+@95414	201
+@95432	,
+@95486	Hamid Mostaghimi
+@95684	79
+@95701	,
+@95755	Qijia Chen
+@95947	6
+@95963	,
+@96017	Virendra Singh
+@96213	202
+@96231	,
+@96285	Trần Quốc Khánh
+@96482	203
+@96500	,
+@96554	Paul Rosu
+@96745	43
+@96762	,
+@96816	Hannah Szlyk
+@97010	17
+@97027	,
+@97081	Zachary Brown
+@97276	5
+@97292	,
+@97346	Himanshu Narayan
+@97559	,
+@97613	Aline Menezes
+@97823	,
+@97877	Jonathan Roberts
+@98075	7
+@98091	,
+@98145	William Alley
+@98355	,
+@98409	Kunyang Sun
+@98602	4
+@98618	,
+@98672	Arkil Patel
+@98865	30
+@98875	,
+@99073	92
+@99090	,
+@99144	Max Lamparth
+@99338	3
+@99354	,
+@99408	Anka Reuel
+@99600	3
+@99616	,
+@99670	Linwei Xin
+@99862	12
+@99879	,
+@99933	Hanmeng Xu
+@100125	80
+@100142	,
+@100196	Jacob Loader
+@100390	7
+@100406	,
+@100460	Freddie Martin
+@100671	,
+@100725	Zixuan Wang
+@100918	8
+@100934	,
+@100988	Andrea Achilleos
+@101186	44
+@101203	,
+@101257	Thomas Preu
+@101450	204
+@101468	,
+@101522	Tomek Korbak
+@101716	205
+@101734	,
+@101788	Ida Bosio
+@101979	206
+@101997	,
+@102051	Fereshteh Kazemi
+@102264	,
+@102318	Ziye Chen
+@102509	29
+@102526	,
+@102580	Biró Bálint
+@102788	,
+@102842	Eve J. Y. Lo
+@103036	207
+@103054	,
+@103108	Jiaqi Wang
+@103300	21
+@103317	,
+@103371	Maria Inês S. Nunes
+@103572	208
+@103590	,
+@103644	Jeremiah Milbauer
+@103843	9
+@103859	,
+@103913	M Saiful Bari
+@104108	209
+@104126	,
+@104180	Zihao Wang
+@104372	12
+@104389	,
+@104443	Behzad Ansarinejad
+@104658	,
+@104712	Yewen Sun
+@104903	93
+@104920	,
+@104974	Stephane Durand
+@105171	210
+@105189	,
+@105243	Hossam Elgnainy
+@105440	211
+@105458	,
+@105512	Guillaume Douville
+@105538	,
+@105592	Daniel Tordera
+@105788	212
+@105806	,
+@105860	George Balabanian
+@106059	34
+@106076	,
+@106130	Hew Wolff
+@106336	,
+@106390	Lynna Kvistad
+@106585	213
+@106603	,
+@106657	Hsiaoyun Milliron
+@106856	214
+@106874	,
+@106928	Ahmad Sakor
+@107121	74
+@107138	,
+@107192	Murat Eron
+@107384	215
+@107402	,
+@107456	Andrew Favre D.O.
+@107655	216
+@107673	,
+@107727	Shailesh Shah
+@107922	217
+@107940	,
+@107994	Xiaoxiang Zhou
+@108190	49
+@108207	,
+@108261	Firuz Kamalov
+@108456	218
+@108474	,
+@108528	Sherwin Abdoli
+@108550	,
+@108604	Tim Santens
+@108797	7
+@108813	,
+@108867	Shaul Barkan
+@109061	58
+@109078	,
+@109132	Allison Tee
+@109325	3
+@109341	,
+@109395	Robin Zhang
+@109588	5
+@109604	,
+@109658	Alessandro Tomasiello
+@109861	219
+@109879	,
+@109933	G. Bruno De Luca
+@110131	3
+@110147	,
+@110201	Shi-Zhuo Looi
+@110396	36
+@110413	,
+@110467	Vinh-Kha Le
+@110660	4
+@110676	,
+@110730	Noam Kolt
+@110921	58
+@110938	,
+@110992	Jiayi Pan
+@111183	4
+@111199	,
+@111253	Emma Rodman
+@111446	220
+@111464	,
+@111518	Jacob Drori
+@111726	,
+@111780	Carl J Fossum
+@111975	221
+@111993	,
+@112047	Niklas Muennighoff
+@112247	3
+@112263	,
+@112317	Milind Jagota
+@112512	4
+@112528	,
+@112582	Ronak Pradeep
+@112777	52
+@112794	,
+@112848	Honglu Fan
+@113040	222
+@113058	,
+@113112	Jonathan Eicher
+@113309	223
+@113327	,
+@113381	Michael Chen
+@113575	36
+@113592	,
+@113646	Kushal Thaman
+@113841	3
+@113857	,
+@113911	William Merrill
+@114108	27
+@114125	,
+@114179	Moritz Firsching
+@114377	224
+@114395	,
+@114449	Carter Harris
+@114644	225
+@114662	,
+@114716	Ștefan Ciobâcă
+@114912	226
+@114930	,
+@114984	Jason Gross
+@115192	,
+@115246	Rohan Pandey
+@115455	,
+@115509	Ilya Gusev
+@115716	,
+@115770	Adam Jones
+@115977	,
+@116031	Shashank Agnihotri
+@116231	95
+@116248	,
+@116302	Pavel Zhelnov
+@116497	15
+@116514	,
+@116568	Mohammadreza Mofayezi
+@116771	15
+@116788	,
+@116842	Alexander Piperski
+@117042	227
+@117060	,
+@117114	David K. Zhang
+@117310	3
+@117326	,
+@117380	Kostiantyn Dobarskyi
+@117597	,
+@117651	Roman Leventov
+@117847	228
+@117865	,
+@117919	Ignat Soroko
+@118113	70
+@118130	,
+@118184	Joshua Duersch
+@118380	229
+@118398	,
+@118452	Vage Taamazyan
+@118648	230
+@118666	,
+@118720	Andrew Ho
+@118911	231
+@118929	,
+@118983	Wenjie Ma
+@119174	4
+@119190	,
+@119244	William Held
+@119438	28
+@119448	,
+@119646	3
+@119662	,
+@119716	Ruicheng Xian
+@119911	16
+@119928	,
+@119982	Armel Randy Zebaze
+@120182	232
+@120200	,
+@120254	Mohanad Mohamed
+@120451	233
+@120469	,
+@120523	Julian Noah Leser
+@120722	51
+@120739	,
+@120793	Michelle X Yuan
+@121005	,
+@121059	Laila Yacar
+@121252	234
+@121270	,
+@121324	Johannes Lengler
+@121522	10
+@121539	,
+@121593	Katarzyna Olszewska
+@121809	,
+@121863	Claudio Di Fratta
+@122062	235
+@122080	,
+@122134	Edson Oliveira
+@122330	236
+@122348	,
+@122402	Joseph W. Jackson
+@122601	237
+@122619	,
+@122673	Andy Zou
+@122863	238
+@122874	,
+@123072	9
+@123088	,
+@123142	Muthu Chidambaram
+@123341	43
+@123358	,
+@123412	Timothy Manik
+@123622	,
+@123676	Hector Haffenden
+@123889	,
+@123943	Dashiell Stander
+@124141	239
+@124159	,
+@124213	Ali Dasouqi
+@124406	20
+@124423	,
+@124477	Alexander Shen
+@124673	240
+@124691	,
+@124745	Bita Golshani
+@124955	,
+@125009	David Stap
+@125201	56
+@125218	,
+@125272	Egor Kretov
+@125465	241
+@125483	,
+@125537	Mikalai Uzhou
+@125732	242
+@125750	,
+@125804	Alina Borisovna Zhidkovskaya
+@126014	96
+@126031	,
+@126085	Nick Winter
+@126293	,
+@126347	Miguel Orbegozo Rodriguez
+@126554	10
+@126571	,
+@126625	Robert Lauff
+@126819	77
+@126836	,
+@126890	Dustin Wehr
+@127098	,
+@127152	Colin Tang
+@127344	9
+@127360	,
+@127414	Zaki Hossain
+@127608	243
+@127626	,
+@127680	Shaun Phillips
+@127891	,
+@127945	Fortuna Samuele
+@128142	244
+@128160	,
+@128214	Fredrik Ekström
+@128426	,
+@128480	Angela Hammon
+@128690	,
+@128744	Oam Patel
+@128935	6
+@128951	,
+@129005	Faraz Farhidi
+@129200	245
+@129218	,
+@129272	George Medley
+@129482	,
+@129536	Forough Mohammadzadeh
+@129754	,
+@129808	Madellene Peñaflor
+@130008	246
+@130026	,
+@130080	Haile Kassahun
+@130276	30
+@130293	,
+@130347	Alena Friedrich
+@130544	247
+@130562	,
+@130616	Rayner Hernandez Perez
+@130820	97
+@130837	,
+@130891	Daniel Pyda
+@131084	248
+@131102	,
+@131156	Taom Sakal
+@131348	35
+@131365	,
+@131419	Omkar Dhamane
+@131614	249
+@131632	,
+@131686	Ali Khajegili Mirabadi
+@131890	32
+@131907	,
+@131961	Eric Hallman
+@132170	,
+@132224	Kenchi Okutsu
+@132419	250
+@132437	,
+@132491	Mike Battaglia
+@132702	,
+@132756	Mohammad Maghsoudimehrabani
+@132965	251
+@132983	,
+@133037	Alon Amit
+@133228	252
+@133246	,
+@133300	Dave Hulbert
+@133509	,
+@133563	Roberto Pereira
+@133760	253
+@133778	,
+@133832	Simon Weber
+@134025	10
+@134042	,
+@134096	Handoko
+@134300	,
+@134354	Anton Peristyy
+@134565	,
+@134619	Stephen Malina
+@134815	254
+@134833	,
+@134887	Mustafa Mehkary
+@135084	15
+@135094	,
+@135292	98
+@135309	,
+@135363	Rami Aly
+@135553	7
+@135569	,
+@135623	Frank Reidegeld
+@135835	,
+@135889	Anna-Katharina Dick
+@136090	19
+@136107	,
+@136161	Cary Friday
+@136354	255
+@136372	,
+@136426	Mukhwinder Singh
+@136624	256
+@136642	,
+@136696	Hassan Shapourian
+@136895	257
+@136913	,
+@136967	Wanyoung Kim
+@137161	258
+@137179	,
+@137233	Mariana Costa
+@137254	,
+@137308	Hubeyb Gurdogan
+@137505	39
+@137522	,
+@137576	Harsh Kumar
+@137769	259
+@137787	,
+@137841	Chiara Ceconello
+@138054	,
+@138108	Chao Zhuang
+@138316	,
+@138370	Haon Park
+@138561	260
+@138572	,
+@138770	261
+@138788	,
+@138842	Micah Carroll
+@139037	4
+@139053	,
+@139107	Andrew R. Tawfeek
+@139306	21
+@139323	,
+@139377	Stefan Steinerberger
+@139579	21
+@139596	,
+@139650	Daattavya Aggarwal
+@139850	7
+@139866	,
+@139920	Michael Kirchhof
+@140118	19
+@140135	,
+@140189	Linjie Dai
+@140381	5
+@140397	,
+@140451	Evan Kim
+@140641	5
+@140657	,
+@140711	Johan Ferret
+@140905	50
+@140922	,
+@140976	Jainam Shah
+@141169	262
+@141187	,
+@141241	Yuzhou Wang
+@141434	28
+@141451	,
+@141505	Minghao Yan
+@141698	18
+@141715	,
+@141769	Krzysztof Burdzy
+@141967	21
+@141984	,
+@142038	Lixin Zhang
+@142057	,
+@142111	Antonio Franca
+@142307	7
+@142323	,
+@142377	Diana T. Pham
+@142572	263
+@142590	,
+@142644	Kang Yong Loh
+@142839	3
+@142855	,
+@142909	Joshua Robinson
+@143106	264
+@143124	,
+@143178	Abram Jackson
+@143388	,
+@143442	Paolo Giordano
+@143638	99
+@143655	,
+@143709	Philipp Petersen
+@143907	99
+@143924	,
+@143978	Adrian Cosma
+@144172	265
+@144190	,
+@144244	Jesus Colino
+@144453	,
+@144507	Colin White
+@144700	266
+@144718	,
+@144772	Jacob Votava
+@144966	8
+@144982	,
+@145036	Vladimir Vinnikov
+@145250	,
+@145304	Ethan Delaney
+@145499	100
+@145517	,
+@145571	Petr Spelda
+@145764	53
+@145781	,
+@145835	Vit Stritecky
+@146030	53
+@146047	,
+@146101	Syed M. Shahid
+@146297	267
+@146315	,
+@146369	Jean-Christophe Mourrat
+@146574	72
+@146584	,
+@146782	268
+@146800	,
+@146854	Lavr Vetoshkin
+@147050	269
+@147068	,
+@147122	Koen Sponselee
+@147318	270
+@147336	,
+@147390	Renas Bacho
+@147583	271
+@147601	,
+@147655	Zheng-Xin Yong
+@147851	45
+@147868	,
+@147922	Florencia de la Rosa
+@148124	272
+@148142	,
+@148196	Nathan Cho
+@148388	3
+@148404	,
+@148458	Xiuyu Li
+@148648	4
+@148664	,
+@148718	Guillaume Malod
+@148915	273
+@148933	,
+@148987	Orion Weller
+@149181	20
+@149198	,
+@149252	Guglielmo Albani
+@149450	274
+@149468	,
+@149522	Leon Lang
+@149713	56
+@149730	,
+@149784	Julien Laurendeau
+@149983	14
+@150000	,
+@150054	Dmitry Kazakov
+@150250	6
+@150266	,
+@150320	Fatimah Adesanya
+@150518	275
+@150536	,
+@150590	Julien Portier
+@150786	7
+@150802	,
+@150856	Lawrence Hollom
+@151053	7
+@151069	,
+@151123	Victor Souza
+@151317	7
+@151333	,
+@151387	Yuchen Anna Zhou
+@151585	276
+@151603	,
+@151657	Julien Degorre
+@151853	277
+@151871	,
+@151925	Yiğit Yalın
+@152118	278
+@152136	,
+@152190	Gbenga Daniel Obikoya
+@152408	,
+@152462	Rai (Michael Pokorny)
+@152665	101
+@152683	,
+@152737	Filippo Bigi
+@152931	14
+@152948	,
+@153002	M.C. Boscá
+@153194	279
+@153212	,
+@153266	Oleg Shumar
+@153474	,
+@153528	Kaniuar Bacho
+@153723	26
+@153740	,
+@153794	Gabriel Recchia
+@153991	280
+@154009	,
+@154063	Mara Popescu
+@154257	102
+@154275	,
+@154329	Nikita Shulga
+@154524	281
+@154542	,
+@154596	Ngefor Mildred Tanwie
+@154799	282
+@154817	,
+@154871	Thomas C.H. Lux
+@155068	283
+@155086	,
+@155140	Ben Rank
+@155345	,
+@155399	Colin Ni
+@155589	39
+@155606	,
+@155660	Matthew Brooks
+@155871	,
+@155925	Alesia Yakimchyk
+@156123	284
+@156141	,
+@156195	Huanxu (Quinn) Liu
+@156395	285
+@156413	,
+@156467	Stefano Cavalleri
+@156666	286
+@156684	,
+@156738	Olle Häggström
+@156934	287
+@156952	,
+@157006	Emil Verkama
+@157200	55
+@157217	,
+@157271	Joshua Newbould
+@157468	46
+@157485	,
+@157539	Hans Gundlach
+@157734	5
+@157750	,
+@157804	Leonor Brito-Santana
+@158006	288
+@158024	,
+@158078	Brian Amaro
+@158271	3
+@158287	,
+@158341	Vivek Vajipey
+@158536	3
+@158552	,
+@158606	Rynaa Grover
+@158800	28
+@158817	,
+@158871	Ting Wang
+@159062	17
+@159079	,
+@159133	Yosi Kratish
+@159327	42
+@159344	,
+@159398	Wen-Ding Li
+@159591	24
+@159608	,
+@159662	Sivakanth Gopi
+@159858	47
+@159875	,
+@159929	Andrea Caciolai
+@160126	38
+@160143	,
+@160197	Christian Schroeder de Witt
+@160406	11
+@160423	,
+@160477	Pablo Hernández-Cámara
+@160681	289
+@160699	,
+@160753	Emanuele Rodolà
+@160950	38
+@160967	,
+@161021	Jules Robins
+@161230	,
+@161284	Dominic Williamson
+@161484	54
+@161501	,
+@161555	Vincent Cheng
+@161750	31
+@161767	,
+@161821	Brad Raynor
+@162014	290
+@162032	,
+@162086	Hao Qi
+@162274	29
+@162291	,
+@162345	Ben Segev
+@162536	22
+@162553	,
+@162607	Jingxuan Fan
+@162801	6
+@162817	,
+@162871	Sarah Martinson
+@163068	6
+@163084	,
+@163138	Erik Y. Wang
+@163332	6
+@163348	,
+@163402	Kaylie Hausknecht
+@163601	6
+@163617	,
+@163671	Michael P. Brenner
+@163871	6
+@163887	,
+@163941	Mao Mao
+@164130	29
+@164147	,
+@164201	Christoph Demian
+@164399	49
+@164416	,
+@164470	Peyman Kassani
+@164666	291
+@164684	,
+@164738	Xinyu Zhang
+@164931	29
+@164948	,
+@165002	David Avagian
+@165197	95
+@165214	,
+@165268	Eshawn Jessica Scipio
+@165471	292
+@165489	,
+@165543	Alon Ragoler
+@165737	293
+@165755	,
+@165809	Justin Tan
+@166001	7
+@166017	,
+@166071	Blake Sims
+@166278	,
+@166332	Rebeka Plecnik
+@166543	,
+@166597	Aaron Kirtland
+@166793	45
+@166810	,
+@166864	Omer Faruk Bodur
+@167077	,
+@167131	D.P. Shinde
+@167339	,
+@167393	Yan Carlos Leyva Labrador
+@167600	294
+@167618	,
+@167672	Zahra Adoul
+@167865	295
+@167883	,
+@167937	Mohamed Zekry
+@168132	296
+@168150	,
+@168204	Ali Karakoc
+@168397	297
+@168415	,
+@168469	Tania C. B. Santos
+@168684	,
+@168738	Samir Shamseldeen
+@168937	298
+@168955	,
+@169009	Loukmane Karim
+@169205	98
+@169222	,
+@169276	Anna Liakhovitskaia
+@169477	299
+@169495	,
+@169549	Nate Resman
+@169742	103
+@169760	,
+@169814	Nicholas Farina
+@169837	,
+@169891	Juan Carlos Gonzalez
+@170093	300
+@170111	,
+@170165	Gabe Maayan
+@170358	29
+@170375	,
+@170429	Earth Anderson
+@170625	71
+@170642	,
+@170696	Rodrigo De Oliveira Pena
+@170902	301
+@170920	,
+@170974	Elizabeth Kelley
+@171172	103
+@171190	,
+@171244	Hodjat Mariji
+@171454	,
+@171508	Rasoul Pouriamanesh
+@171724	,
+@171778	Wentao Wu
+@171969	32
+@171986	,
+@172040	Ross Finocchio
+@172251	,
+@172305	Ismail Alarab
+@172500	302
+@172518	,
+@172572	Joshua Cole
+@172765	303
+@172783	,
+@172837	Danyelle Ferreira
+@172862	,
+@172916	Bryan Johnson
+@173111	304
+@173129	,
+@173183	Mohammad Safdari
+@173381	305
+@173399	,
+@173453	Liangti Dai
+@173646	11
+@173663	,
+@173717	Siriphan Arthornthurasuk
+@173749	,
+@173803	Isaac C. McAlister
+@174018	,
+@174072	Alejandro José Moyano
+@174275	306
+@174293	,
+@174347	Alexey Pronin
+@174542	307
+@174560	,
+@174614	Jing Fan
+@174804	102
+@174822	,
+@174876	Angel Ramirez-Trinidad
+@175095	,
+@175149	Yana Malysheva
+@175345	17
+@175362	,
+@175416	Daphiny Pottmaier
+@175615	308
+@175633	,
+@175687	Omid Taheri
+@175880	96
+@175897	,
+@175951	Stanley Stepanic
+@176149	309
+@176167	,
+@176221	Samuel Perry
+@176430	,
+@176484	Luke Askew
+@176676	310
+@176694	,
+@176748	Raúl Adrián Huerta Rodríguez
+@176973	,
+@177027	Ali M. R. Minissi
+@177226	104
+@177244	,
+@177298	Ricardo Lorena
+@177494	105
+@177512	,
+@177566	Krishnamurthy Iyer
+@177766	106
+@177784	,
+@177838	Arshad Anil Fasiludeen
+@178042	7
+@178058	,
+@178112	Ronald Clark
+@178306	11
+@178323	,
+@178377	Josh Ducey
+@178569	311
+@178587	,
+@178641	Matheus Piza
+@178835	312
+@178853	,
+@178907	Maja Somrak
+@179115	,
+@179169	Eric Vergo
+@179376	,
+@179430	Juehang Qin
+@179623	313
+@179641	,
+@179695	Benjámin Borbás
+@179892	314
+@179910	,
+@179964	Eric Chu
+@180154	50
+@180171	,
+@180225	Jack Lindsey
+@180419	90
+@180436	,
+@180490	Antoine Jallon
+@180701	,
+@180755	I.M.J. McInnis
+@180966	,
+@181020	Evan Chen
+@181211	5
+@181227	,
+@181281	Avi Semler
+@181473	11
+@181490	,
+@181544	Luk Gloor
+@181750	,
+@181804	Tej Shah
+@181994	315
+@182012	,
+@182066	Marc Carauleanu
+@182263	316
+@182281	,
+@182335	Pascal Lauer
+@182529	317
+@182540	,
+@182738	318
+@182756	,
+@182810	Tran Đuc Huy
+@183004	319
+@183022	,
+@183076	Hossein Shahrtash
+@183275	320
+@183293	,
+@183347	Emilien Duc
+@183540	10
+@183557	,
+@183611	Lukas Lewark
+@183805	10
+@183822	,
+@183876	Assaf Brown
+@184069	58
+@184086	,
+@184140	Samuel Albanie
+@184351	,
+@184405	Brian Weber
+@184598	321
+@184616	,
+@184670	Warren S. Vaz
+@184880	,
+@184934	Pierre Clavier
+@185130	322
+@185148	,
+@185202	Yiyang Fan
+@185409	,
+@185463	Gabriel Poesia Reis e Silva
+@185672	3
+@185688	,
+@185742	Long (Tony) Lian
+@185940	4
+@185956	,
+@186010	Marcus Abramovitch
+@186225	,
+@186279	Xi Jiang
+@186469	12
+@186486	,
+@186540	Sandra Mendoza
+@186736	323
+@186747	,
+@186945	324
+@186963	,
+@187017	Murat Islam
+@187210	325
+@187228	,
+@187282	Juan Gonzalez
+@187492	,
+@187546	Vasilios Mavroudis
+@187746	107
+@187764	,
+@187818	Justin Xu
+@188009	11
+@188026	,
+@188080	Pawan Kumar
+@188273	326
+@188291	,
+@188345	Laxman Prasad Goswami
+@188548	87
+@188565	,
+@188619	Daniel Bugas
+@188828	,
+@188882	Nasser Heydari
+@189093	,
+@189147	Ferenc Jeanplong
+@189345	327
+@189363	,
+@189417	Thorben Jansen
+@189613	328
+@189631	,
+@189685	Antonella Pinto
+@189708	,
+@189762	Archimedes Apronti
+@189962	329
+@189980	,
+@190034	Abdallah Galal
+@190230	330
+@190248	,
+@190302	Ng Ze-An
+@190492	331
+@190510	,
+@190564	Ankit Singh
+@190757	332
+@190775	,
+@190829	Tong Jiang
+@191021	6
+@191037	,
+@191091	Joan of Arc Xavier
+@191117	,
+@191171	Kanu Priya Agarwal
+@191386	,
+@191440	Mohammed Berkani
+@191638	333
+@191656	,
+@191710	Gang Zhang
+@191917	,
+@191971	Zhehang Du
+@192163	34
+@192180	,
+@192234	Benedito Alves de Oliveira Junior
+@192449	48
+@192466	,
+@192520	Dmitry Malishev
+@192732	,
+@192786	Nicolas Remy
+@192980	334
+@192998	,
+@193052	Taylor D. Hartman
+@193251	335
+@193269	,
+@193323	Tim Tarver
+@193515	336
+@193533	,
+@193587	Stephen Mensah
+@193783	337
+@193801	,
+@193855	Gautier Abou Loume
+@194055	338
+@194066	,
+@194264	339
+@194282	,
+@194336	Wiktor Morak
+@194545	,
+@194599	Farzad Habibi
+@194794	59
+@194811	,
+@194865	Sarah Hoback
+@195059	6
+@195075	,
+@195129	Will Cai
+@195319	4
+@195335	,
+@195389	Javier Gimenez
+@195411	,
+@195465	Roselynn Grace Montecillo
+@195672	340
+@195690	,
+@195744	Jakub Łucki
+@195937	10
+@195954	,
+@196008	Russell Campbell
+@196206	341
+@196224	,
+@196278	Asankhaya Sharma
+@196476	342
+@196494	,
+@196548	Khalida Meer
+@196568	,
+@196622	Shreen Gul
+@196814	343
+@196832	,
+@196886	Daniel Espinosa Gonzalez
+@197092	35
+@197109	,
+@197163	Xavier Alapont
+@197185	,
+@197239	Alex Hoover
+@197432	12
+@197449	,
+@197503	Gunjan Chhablani
+@197701	28
+@197718	,
+@197772	Freddie Vargus
+@197968	344
+@197986	,
+@198040	Arunim Agarwal
+@198236	345
+@198254	,
+@198308	Yibo Jiang
+@198500	12
+@198517	,
+@198571	Deepakkumar Patil
+@198770	346
+@198788	,
+@198842	David Outevsky
+@199038	347
+@199056	,
+@199110	Kevin Joseph Scaria
+@199311	41
+@199328	,
+@199382	Rajat Maheshwari
+@199580	348
+@199598	,
+@199652	Abdelkader Dendane
+@199678	,
+@199732	Priti Shukla
+@199926	349
+@199944	,
+@199998	Ashley Cartwright
+@200197	350
+@200215	,
+@200269	Sergei Bogdanov
+@200466	351
+@200484	,
+@200538	Niels Mündler
+@200733	10
+@200750	,
+@200804	Sören Möller
+@200998	352
+@201016	,
+@201070	Luca Arnaboldi
+@201266	14
+@201283	,
+@201337	Kunvar Thaman
+@201532	353
+@201550	,
+@201604	Muhammad Rehan Siddiqi
+@201808	354
+@201819	,
+@202017	355
+@202035	,
+@202089	Prajvi Saxena
+@202284	356
+@202302	,
+@202356	Himanshu Gupta
+@202552	41
+@202569	,
+@202623	Tony Fruhauff
+@202833	,
+@202887	Glen Sherman
+@202907	,
+@202961	Mátyás Vincze
+@203156	357
+@203167	,
+@203365	108
+@203383	,
+@203437	Siranut Usawasutsakorn
+@203641	358
+@203659	,
+@203713	Dylan Ler
+@203919	,
+@203973	Anil Radhakrishnan
+@204173	91
+@204190	,
+@204244	Innocent Enyekwe
+@204457	,
+@204511	Sk Md Salauddin
+@204708	359
+@204726	,
+@204780	Jiang Muzhen
+@204989	,
+@205043	Aleksandr Maksapetyan
+@205072	,
+@205126	Vivien Rossbach
+@205149	,
+@205203	Chris Harjadi
+@205398	3
+@205414	,
+@205468	Mohsen Bahaloohoreh
+@205684	,
+@205738	Claire Sparrow
+@205934	12
+@205951	,
+@206005	Jasdeep Sidhu
+@206215	,
+@206269	Sam Ali
+@206458	37
+@206475	,
+@206529	Song Bian
+@206720	18
+@206737	,
+@206791	John Lai
+@206807	,
+@206861	Eric Singer
+@207054	360
+@207072	,
+@207126	Justine Leon Uro
+@207339	,
+@207393	Greg Bateman
+@207602	,
+@207656	Mohamed Sayed
+@207677	,
+@207731	Ahmed Menshawy
+@207927	361
+@207945	,
+@207999	Darling Duclosel
+@208197	362
+@208215	,
+@208269	Dario Bezzi
+@208462	363
+@208480	,
+@208534	Yashaswini Jain
+@208731	364
+@208749	,
+@208803	Ashley Aaron
+@208823	,
+@208877	Murat Tiryakioglu
+@209091	,
+@209145	Sheeshram Siddh
+@209357	,
+@209411	Keith Krenek
+@209620	,
+@209674	Imad Ali Shah
+@209869	100
+@209887	,
+@209941	Jun Jin
+@210145	,
+@210199	Scott Creighton
+@210411	,
+@210465	Denis Peskoff
+@210660	8
+@210676	,
+@210730	Zienab EL-Wasif
+@210927	104
+@210945	,
+@210999	Ragavendran P V
+@211211	,
+@211265	Michael Richmond
+@211478	,
+@211532	Joseph McGowan
+@211728	15
+@211745	,
+@211799	Tejal Patwardhan
+@211997	101
+@212076	Late Contributors
+@212162	Hao-Yu Sun
+@212354	365
+@212372	,
+@212426	Ting Sun
+@212616	16
+@212633	,
+@212687	Nikola Zubić
+@212881	60
+@212898	,
+@212952	Samuele Sala
+@213146	366
+@213164	,
+@213218	Stephen Ebert
+@213413	39
+@213430	,
+@213484	Jean Kaddour
+@213678	44
+@213695	,
+@213749	Manuel Schottdorf
+@213948	367
+@213966	,
+@214020	Dianzhuo Wang
+@214215	6
+@214231	,
+@214285	Gerol Petruzella
+@214483	368
+@214501	,
+@214555	Alex Meiburg
+@214749	369
+@214760	,
+@214958	52
+@214975	,
+@215029	Tilen Medved
+@215223	370
+@215241	,
+@215295	Ali ElSheikh
+@215489	42
+@215506	,
+@215560	S Ashwin Hebbar
+@215757	8
+@215773	,
+@215827	Lorenzo Vaquero
+@216024	108
+@216042	,
+@216096	Xianjun Yang
+@216290	35
+@216307	,
+@216361	Jason Poulos
+@216555	371
+@216573	,
+@216627	Vilém Zouhar
+@216821	10
+@216838	,
+@216892	Sergey Bogdanik
+@217104	,
+@217158	Mingfang Zhang
+@217354	372
+@217372	,
+@217426	Jorge Sanz-Ros
+@217622	3
+@217638	,
+@217692	David Anugraha
+@217888	15
+@217905	,
+@217959	Yinwei Dai
+@218151	8
+@218167	,
+@218221	Anh N. Nhu
+@218413	40
+@218430	,
+@218484	Xue Wang
+@218674	20
+@218691	,
+@218745	Ali Anil Demircali
+@218945	61
+@218962	,
+@219016	Zhibai Jia
+@219208	24
+@219225	,
+@219279	Yuyin Zhou
+@219471	62
+@219488	,
+@219542	Juncheng Wu
+@219735	62
+@219752	,
+@219806	Mike He
+@219995	8
+@220011	,
+@220065	Nitin Chandok
+@220275	,
+@220329	Aarush Sinha
+@220523	373
+@220541	,
+@220595	Gaoxiang Luo
+@220789	106
+@220807	,
+@220861	Long Le
+@221050	37
+@221067	,
+@221121	Mickaël Noyé
+@221315	374
+@221333	,
+@221387	Ioannis Pantidis
+@221585	375
+@221603	,
+@221657	Tianbo Qi
+@221848	109
+@221866	,
+@221920	Soham Sachin Purohit
+@222122	13
+@222139	,
+@222193	Letitia Parcalabescu
+@222395	110
+@222413	,
+@222467	Thai-Hoa Nguyen
+@222664	376
+@222682	,
+@222736	Genta Indra Winata
+@222951	,
+@223005	Edoardo M. Ponti
+@223203	26
+@223220	,
+@223274	Hanchen Li
+@223466	12
+@223483	,
+@223537	Kaustubh Dhole
+@223733	57
+@223750	,
+@223804	Jongee Park
+@223997	377
+@224015	,
+@224069	Dario Abbondanza
+@224267	378
+@224285	,
+@224339	Yuanli Wang
+@224532	29
+@224549	,
+@224603	Anupam Nayak
+@224797	9
+@224813	,
+@224867	Diogo M. Caetano
+@225065	105
+@225083	,
+@225137	Antonio A. W. L. Wong
+@225340	32
+@225357	,
+@225411	Maria del Rio-Chanona
+@225614	44
+@225624	,
+@225822	25
+@225839	,
+@225893	Dániel Kondor
+@226088	25
+@226105	,
+@226159	Pieter Francois
+@226356	11
+@226366	,
+@226564	107
+@226582	,
+@226636	Ed Chalstrey
+@226830	44
+@226847	,
+@226901	Jakob Zsambok
+@227096	25
+@227113	,
+@227167	Dan Hoyer
+@227358	25
+@227375	,
+@227429	Jenny Reddish
+@227624	25
+@227641	,
+@227695	Jakob Hauser
+@227889	25
+@227906	,
+@227960	Francisco-Javier Rodrigo-Ginés
+@228172	379
+@228190	,
+@228244	Suchandra Datta
+@228456	,
+@228510	Maxwell Shepherd
+@228708	20
+@228725	,
+@228779	Thom Kamphuis
+@228974	380
+@228992	,
+@229046	Qizheng Zhang
+@229241	3
+@229257	,
+@229311	Hyunjun Kim
+@229504	63
+@229521	,
+@229575	Ruiji Sun
+@229766	4
+@229782	,
+@229836	Jianzhu Yao
+@230029	8
+@230045	,
+@230099	Franck Dernoncourt
+@230299	381
+@230317	,
+@230371	Satyapriya Krishna
+@230571	6
+@230587	,
+@230641	Sina Rismanchian
+@230839	59
+@230856	,
+@230910	Bonan Pu
+@231115	,
+@231169	Francesco Pinto
+@231366	12
+@231383	,
+@231437	Yingheng Wang
+@231632	24
+@231649	,
+@231703	Kumar Shridhar
+@231899	10
+@231916	,
+@231970	Kalon J. Overholt
+@232169	5
+@232185	,
+@232239	Glib Briia
+@232431	382
+@232449	,
+@232503	Hieu Nguyen
+@232696	64
+@232713	,
+@232767	David (Quod) Soler Bartomeu
+@232976	383
+@232994	,
+@233048	Tony CY Pang
+@233242	384
+@233253	,
+@233451	54
+@233468	,
+@233522	Adam Wecker
+@233730	,
+@233784	Yifan Xiong
+@233977	47
+@233994	,
+@234048	Fanfei Li
+@234239	385
+@234257	,
+@234311	Lukas S. Huber
+@234507	111
+@234518	,
+@234716	19
+@234733	,
+@234787	Joshua Jaeger
+@234982	111
+@235000	,
+@235054	Romano De Maddalena
+@235255	386
+@235273	,
+@235327	Xing Han Lù
+@235520	30
+@235537	,
+@235591	Yuhui Zhang
+@235784	3
+@235800	,
+@235854	Claas Beger
+@236047	24
+@236064	,
+@236118	Patrick Tser Jern Kon
+@236321	13
+@236338	,
+@236392	Sean Li
+@236581	82
+@236598	,
+@236652	Vivek Sanker
+@236846	3
+@236862	,
+@236916	Ming Yin
+@237106	8
+@237122	,
+@237176	Yihao Liang
+@237369	8
+@237385	,
+@237439	Xinlu Zhang
+@237632	35
+@237649	,
+@237703	Ankit Agrawal
+@237898	387
+@237916	,
+@237970	Li S. Yifei
+@238163	34
+@238180	,
+@238234	Zechen Zhang
+@238428	6
+@238444	,
+@238498	Mu Cai
+@238686	18
+@238703	,
+@238757	Yasin Sonmez
+@238951	4
+@238967	,
+@239021	Costin Cozianu
+@239217	388
+@239235	,
+@239289	Changhao Li
+@239482	5
+@239498	,
+@239552	Alex Slen
+@239743	34
+@239760	,
+@239814	Shoubin Yu
+@240006	112
+@240024	,
+@240078	Hyun Kyu Park
+@240273	389
+@240291	,
+@240345	Gabriele Sarti
+@240541	390
+@240559	,
+@240613	Marcin Briański
+@240810	391
+@240828	,
+@240882	Alessandro Stolfo
+@241081	10
+@241098	,
+@241152	Truong An Nguyen
+@241350	392
+@241368	,
+@241422	Mike Zhang
+@241614	393
+@241632	,
+@241686	Yotam Perlitz
+@241881	394
+@241899	,
+@241953	Jose Hernandez-Orallo
+@242156	395
+@242174	,
+@242228	Runjia Li
+@242419	11
+@242436	,
+@242490	Amin Shabani
+@242684	396
+@242702	,
+@242756	Felix Juefei-Xu
+@242968	,
+@243022	Shikhar Dhingra
+@243219	397
+@243237	,
+@243291	Orr Zohar
+@243482	3
+@243498	,
+@243552	My Chiffon Nguyen
+@243766	,
+@243820	Alexander Pondaven
+@244020	11
+@244037	,
+@244091	Abdurrahim Yilmaz
+@244290	61
+@244307	,
+@244361	Xuandong Zhao
+@244556	4
+@244572	,
+@244626	Chuanyang Jin
+@244821	20
+@244838	,
+@244892	Muyan Jiang
+@245085	4
+@245101	,
+@245155	Stefan Todoran
+@245351	21
+@245368	,
+@245422	Xinyao Han
+@245614	5
+@245630	,
+@245684	Jules Kreuer
+@245878	19
+@245895	,
+@245949	Brian Rabern
+@246143	26
+@246160	,
+@246214	Anna Plassart
+@246409	84
+@246426	,
+@246480	Martino Maggetti
+@246678	398
+@246696	,
+@246750	Luther Yap
+@246942	8
+@246958	,
+@247012	Robert Geirhos
+@247208	19
+@247225	,
+@247279	Jonathon Kean
+@247474	399
+@247492	,
+@247546	Dingsu Wang
+@247754	,
+@247808	Sina Mollaei
+@248002	3
+@248018	,
+@248072	Chenkai Sun
+@248265	16
+@248282	,
+@248336	Yifan Yin
+@248527	20
+@248544	,
+@248598	Shiqi Wang
+@248790	109
+@248808	,
+@248862	Rui Li
+@249050	3
+@249066	,
+@249120	Yaowen Chang
+@249314	16
+@249331	,
+@249385	Anjiang Wei
+@249578	3
+@249594	,
+@249648	Alice Bizeul
+@249842	10
+@249859	,
+@249913	Xiaohan Wang
+@250107	3
+@250123	,
+@250177	Alexandre Oliveira Arrais
+@250384	400
+@250402	,
+@250456	Kushin Mukherjee
+@250654	3
+@250670	,
+@250724	Jorge Chamorro-Padial
+@250927	401
+@250945	,
+@250999	Jiachen Liu
+@251192	13
+@251209	,
+@251263	Xingyu Qu
+@251454	23
+@251471	,
+@251525	Junyi Guan
+@251717	23
+@251734	,
+@251788	Adam Bouyamourn
+@251985	4
+@252001	,
+@252055	Shuyu Wu
+@252245	13
+@252262	,
+@252316	Martyna Plomecka
+@252514	60
+@252531	,
+@252585	Junda Chen
+@252777	31
+@252794	,
+@252848	Mengze Tang
+@253041	18
+@253058	,
+@253112	Jiaqi Deng
+@253304	28
+@253321	,
+@253375	Shreyas Subramanian
+@253576	402
+@253594	,
+@253648	Haocheng Xi
+@253841	4
+@253857	,
+@253911	Haoxuan Chen
+@254105	3
+@254121	,
+@254175	Weizhi Zhang
+@254369	113
+@254387	,
+@254441	Yinuo Ren
+@254632	3
+@254648	,
+@254702	Haoqin Tu
+@254893	62
+@254910	,
+@254964	Sejong Kim
+@255156	63
+@255173	,
+@255227	Yushun Chen
+@255420	114
+@255438	,
+@255492	Sara Vera Marjanović
+@255694	86
+@255711	,
+@255765	Junwoo Ha
+@255956	403
+@255974	,
+@256028	Grzegorz Luczyna
+@256241	,
+@256295	Jeff J. Ma
+@256487	13
+@256504	,
+@256558	Zewen Shen
+@256750	15
+@256767	,
+@256821	Dawn Song
+@257012	4
+@257028	,
+@257082	Cedegao E. Zhang
+@257280	5
+@257296	,
+@257350	Zhun Wang
+@257541	4
+@257557	,
+@257611	Gaël Gendron
+@257805	404
+@257823	,
+@257877	Yunze Xiao
+@258069	9
+@258085	,
+@258139	Leo Smucker
+@258332	15
+@258349	,
+@258403	Erica Weng
+@258595	9
+@258611	,
+@258665	Kwok Hao Lee
+@258859	68
+@258876	,
+@258930	Zhe Ye
+@259118	4
+@259134	,
+@259188	Stefano Ermon
+@259383	3
+@259399	,
+@259453	Ignacio D. Lopez-Miguel
+@259658	51
+@259675	,
+@259729	Theo Knights
+@259923	97
+@259940	,
+@259994	Anthony Gitter
+@260190	18
+@260200	,
+@260398	405
+@260416	,
+@260470	Namkyu Park
+@260663	406
+@260681	,
+@260735	Boyi Wei
+@260925	8
+@260941	,
+@260995	Hongzheng Chen
+@261191	24
+@261208	,
+@261262	Kunal Pai
+@261453	115
+@261471	,
+@261525	Ahmed Elkhanany
+@261722	407
+@261740	,
+@261794	Han Lin
+@261983	408
+@262001	,
+@262055	Philipp D. Siedler
+@262255	110
+@262273	,
+@262327	Jichao Fang
+@262520	409
+@262538	,
+@262592	Ritwik Mishra
+@262787	410
+@262805	,
+@262859	Károly Zsolnai-Fehér
+@263061	411
+@263079	,
+@263133	Xilin Jiang
+@263326	22
+@263343	,
+@263397	Shadab Khan
+@263590	412
+@263608	,
+@263662	Jun Yuan
+@263852	413
+@263870	,
+@263924	Rishab Kumar Jain
+@264123	6
+@264139	,
+@264193	Xi Lin
+@264381	13
+@264398	,
+@264452	Mike Peterson
+@264662	,
+@264716	Zhe Wang
+@264906	414
+@264924	,
+@264978	Aditya Malusare
+@265175	116
+@265193	,
+@265247	Maosen Tang
+@265440	24
+@265457	,
+@265511	Isha Gupta
+@265703	57
+@265720	,
+@265774	Ivan Fosin
+@265981	,
+@266035	Timothy Kang
+@266244	,
+@266298	Barbara Dworakowska
+@266499	61
+@266516	,
+@266570	Kazuki Matsumoto
+@266768	415
+@266786	,
+@266840	Guangyao Zheng
+@267036	20
+@267053	,
+@267107	Gerben Sewuster
+@267304	416
+@267322	,
+@267376	Jorge Pretel Villanueva
+@267581	417
+@267599	,
+@267653	Ivan Rannev
+@267846	418
+@267864	,
+@267918	Igor Chernyavsky
+@268116	78
+@268133	,
+@268187	Jiale Chen
+@268379	83
+@268396	,
+@268450	Deepayan Banik
+@268646	15
+@268663	,
+@268717	Ben Racz
+@268907	9
+@268923	,
+@268977	Wenchao Dong
+@269171	419
+@269189	,
+@269243	Jianxin Wang
+@269437	20
+@269454	,
+@269508	Laila Bashmal
+@269718	,
+@269772	Duarte V. Gonçalves
+@269973	65
+@269990	,
+@270044	Wei Hu
+@270232	16
+@270249	,
+@270303	Kaushik Bar
+@270496	420
+@270514	,
+@270568	Ondrej Bohdal
+@270763	26
+@270780	,
+@270834	Atharv Singh Patlan
+@271035	8
+@271051	,
+@271105	Shehzaad Dhuliawala
+@271306	10
+@271323	,
+@271377	Caroline Geirhos
+@271575	421
+@271593	,
+@271647	Julien Wist
+@271840	422
+@271858	,
+@271912	Yuval Kansal
+@272106	8
+@272122	,
+@272176	Bingsen Chen
+@272370	27
+@272387	,
+@272441	Kutay Tire
+@272633	117
+@272651	,
+@272705	Atak Talay Yücel
+@272903	117
+@272921	,
+@272975	Brandon Christof
+@273173	423
+@273191	,
+@273245	Veerupaksh Singla
+@273444	116
+@273462	,
+@273516	Zijian Song
+@273709	115
+@273727	,
+@273781	Sanxing Chen
+@273975	43
+@273992	,
+@274046	Jiaxin Ge
+@274237	4
+@274253	,
+@274307	Kaustubh Ponkshe
+@274505	23
+@274522	,
+@274576	Isaac Park
+@274768	27
+@274785	,
+@274839	Tianneng Shi
+@275033	4
+@275049	,
+@275103	Martin Q. Ma
+@275297	9
+@275313	,
+@275367	Joshua Mak
+@275559	424
+@275577	,
+@275631	Sherwin Lai
+@275824	3
+@275840	,
+@275894	Antoine Moulin
+@276090	425
+@276108	,
+@276162	Zhuo Cheng
+@276354	9
+@276370	,
+@276424	Zhanda Zhu
+@276616	15
+@276633	,
+@276687	Ziyi Zhang
+@276879	12
+@276896	,
+@276950	Vaidehi Patil
+@277145	112
+@277163	,
+@277217	Ketan Jha
+@277408	426
+@277426	,
+@277480	Qiutong Men
+@277673	27
+@277690	,
+@277744	Jiaxuan Wu
+@277936	18
+@277953	,
+@278007	Tianchi Zhang
+@278202	12
+@278219	,
+@278273	Bruno Hebling Vieira
+@278475	60
+@278492	,
+@278546	Alham Fikri Aji
+@278743	23
+@278760	,
+@278814	Jae-Won Chung
+@279009	13
+@279026	,
+@279080	Mohammed Mahfoud
+@279278	92
+@279295	,
+@279349	Ha Thi Hoang
+@279543	427
+@279561	,
+@279615	Marc Sperzel
+@279824	,
+@279878	Wei Hao
+@280067	22
+@280084	,
+@280138	Kristof Meding
+@280334	19
+@280351	,
+@280405	Sihan Xu
+@280595	13
+@280612	,
+@280666	Vassilis Kostakos
+@280865	428
+@280883	,
+@280937	Davide Manini
+@281132	76
+@281149	,
+@281203	Yueying Liu
+@281396	16
+@281413	,
+@281467	Christopher Toukmaji
+@281669	59
+@281686	,
+@281740	Jay Paek
+@281930	31
+@281947	,
+@282001	Eunmi Yu
+@282191	429
+@282209	,
+@282263	Arif Engin Demircali
+@282465	430
+@282483	,
+@282537	Zhiyi Sun
+@282728	13
+@282745	,
+@282799	Ivan Dewerpe
+@282993	64
+@283010	,
+@283064	Hongsen Qin
+@283257	36
+@283274	,
+@283328	Roman Pflugfelder
+@283527	431
+@283538	,
+@283736	432
+@283754	,
+@283808	James Bailey
+@284002	433
+@284020	,
+@284074	Johnathan Morris
+@284272	9
+@284288	,
+@284342	Ville Heilala
+@284537	434
+@284555	,
+@284609	Sybille Rosset
+@284805	435
+@284823	,
+@284877	Zishun Yu
+@285068	113
+@285086	,
+@285140	Peter E. Chen
+@285335	30
+@285352	,
+@285406	Woongyeong Yeo
+@285602	63
+@285619	,
+@285673	Eeshaan Jain
+@285867	14
+@285884	,
+@285938	Ryan Yang
+@286129	5
+@286145	,
+@286199	Sreekar Chigurupati
+@286400	118
+@286418	,
+@286472	Julia Chernyavsky
+@286686	,
+@286740	Sai Prajwal Reddy
+@286939	118
+@286957	,
+@287011	Subhashini Venugopalan
+@287215	64
+@287232	,
+@287286	Hunar Batra
+@287479	11
+@287496	,
+@287550	Core Francisco Park
+@287751	6
+@287767	,
+@287821	Hieu Tran
+@288012	40
+@288029	,
+@288083	Guilherme Maximiano
+@288299	,
+@288353	Genghan Zhang
+@288548	3
+@288564	,
+@288618	Yizhuo Liang
+@288812	37
+@288829	,
+@288883	Hu Shiyu
+@289073	436
+@289091	,
+@289145	Rongwu Xu
+@289336	21
+@289353	,
+@289407	Rui Pan
+@289596	8
+@289612	,
+@289666	Siddharth Suresh
+@289864	18
+@289881	,
+@289935	Ziqi Liu
+@290125	18
+@290142	,
+@290196	Samaksh Gulati
+@290392	114
+@290410	,
+@290464	Songyang Zhang
+@290660	43
+@290677	,
+@290731	Peter Turchin
+@290926	25
+@290943	,
+@290997	Christopher W. Bartlett
+@291202	93
+@291219	,
+@291273	Christopher R. Scotese
+@291477	42
+@291494	,
+@291548	Phuong M. Cao
+@291743	16
+@291859	Affiliations
+@292139	3
+@292148	.
+@292204	Stanford University
+@292451	4
+@292460	.
+@292516	University of California, Berkeley
+@292778	5
+@292787	.
+@292843	Massachusetts Institute of Technology
+@293108	6
+@293117	.
+@293173	Harvard University
+@293419	7
+@293428	.
+@293484	University of Cambridge
+@293735	8
+@293744	.
+@293800	Princeton University
+@294048	9
+@294057	.
+@294113	Carnegie Mellon University
+@294367	10
+@294377	.
+@294433	ETH Zürich
+@294671	11
+@294681	.
+@294737	University of Oxford
+@294985	12
+@294995	.
+@295051	University of Chicago
+@295300	13
+@295310	.
+@295366	University of Michigan
+@295616	14
+@295626	.
+@295682	École Polytechnique Fédérale de Lausanne
+@295950	15
+@295960	.
+@296016	University of Toronto
+@296265	16
+@296275	.
+@296331	University of Illinois Urbana-Champaign
+@296598	17
+@296608	.
+@296664	Washington University
+@296913	18
+@296923	.
+@296979	University of Wisconsin-Madison
+@297238	19
+@297248	.
+@297304	University of Tübingen
+@297554	20
+@297564	.
+@297620	Johns Hopkins University
+@297872	21
+@297882	.
+@297938	University of Washington
+@298190	22
+@298200	.
+@298256	Columbia University
+@298503	23
+@298513	.
+@298569	Mohamed bin Zayed University of Artificial Intelligence
+@298852	24
+@298862	.
+@298918	Cornell University
+@299164	25
+@299174	.
+@299230	Complexity Science Hub
+@299480	26
+@299490	.
+@299546	University of Edinburgh
+@299797	27
+@299807	.
+@299863	New York University
+@300110	28
+@300120	.
+@300176	Georgia Institute of Technology
+@300435	29
+@300445	.
+@300501	Boston University
+@300746	30
+@300756	.
+@300812	McGill University
+@301057	31
+@301067	.
+@301123	University of California, San Diego
+@301386	32
+@301396	.
+@301452	University of British Columbia
+@301710	33
+@301720	.
+@301776	Vrije Universiteit Brussel
+@302030	34
+@302040	.
+@302096	University of Pennsylvania
+@302350	35
+@302360	.
+@302416	University of California, Santa Barbara
+@302683	36
+@302693	.
+@302749	California Institute of Technology
+@303011	37
+@303021	.
+@303077	University of Southern California
+@303338	38
+@303348	.
+@303404	Sapienza University of Rome
+@303659	39
+@303669	.
+@303725	University of California, Los Angeles
+@303990	40
+@304000	.
+@304056	University of Maryland
+@304306	41
+@304316	.
+@304372	Arizona State University
+@304624	42
+@304634	.
+@304690	Northwestern University
+@304941	43
+@304951	.
+@305007	Duke University
+@305250	44
+@305260	.
+@305316	University College London
+@305569	45
+@305579	.
+@305635	Brown University
+@305879	46
+@305889	.
+@305945	Durham University
+@306190	47
+@306200	.
+@306256	Microsoft Research
+@306502	48
+@306512	.
+@306568	University of Sao Paulo
+@306819	49
+@306829	.
+@306885	Humboldt-Universität zu Berlin
+@307143	50
+@307153	.
+@307209	Google DeepMind
+@307452	51
+@307462	.
+@307518	TU Wien
+@307753	52
+@307763	.
+@307819	University of Waterloo
+@308069	53
+@308079	.
+@308135	Charles University
+@308381	54
+@308391	.
+@308447	The University of Sydney
+@308699	55
+@308709	.
+@308765	KTH Royal Institute of Technology
+@309026	56
+@309036	.
+@309092	University of Amsterdam
+@309343	57
+@309353	.
+@309409	Emory University
+@309653	58
+@309663	.
+@309719	The Hebrew University of Jerusalem
+@309981	59
+@309991	.
+@310047	University of California, Irvine
+@310307	60
+@310317	.
+@310373	University of Zurich
+@310621	61
+@310631	.
+@310687	Imperial College London
+@310938	62
+@310948	.
+@311004	University of California, Santa Cruz
+@311268	63
+@311278	.
+@311334	Korea Advanced Institute of Science and Technology
+@311612	64
+@311622	.
+@311678	Google
+@311912	65
+@311922	.
+@311978	University of Porto
+@312226	66
+@312236	.
+@312292	Queen Mary University of London
+@312552	67
+@312562	.
+@312618	Inria
+@312852	68
+@312862	.
+@312918	National University of Singapore
+@313179	69
+@313189	.
+@313245	École Normale Supérieure
+@313498	70
+@313508	.
+@313564	University of North Texas
+@313818	71
+@313828	.
+@313884	University of Arkansas
+@314135	72
+@314145	.
+@314201	CNRS
+@314434	73
+@314444	.
+@314500	Université Paris-Saclay
+@314752	74
+@314762	.
+@314818	Leibniz University Hannover
+@315074	75
+@315084	.
+@315140	UZ Brussel
+@315379	76
+@315389	.
+@315445	Technion – Israel Institute of Technology
+@315715	77
+@315725	.
+@315781	Technische Universität Berlin
+@316039	78
+@316049	.
+@316105	University of Manchester
+@316358	79
+@316368	.
+@316424	University of Calgary
+@316674	80
+@316684	.
+@316740	Yale University
+@316984	81
+@316994	.
+@317050	École Normale Supérieure Paris-Saclay
+@317316	82
+@317326	.
+@317382	University of Western Australia
+@317642	83
+@317652	.
+@317708	Universiteit Leiden
+@317956	84
+@317966	.
+@318022	The Open University
+@318270	85
+@318280	.
+@318336	INSAIT
+@318571	86
+@318581	.
+@318637	University of Copenhagen
+@318890	87
+@318900	.
+@318956	Indian Institute of Technology Delhi
+@319221	88
+@319231	.
+@319287	The Australian National University
+@319550	89
+@319560	.
+@319616	Northeastern University
+@319868	90
+@319878	.
+@319934	Anthropic
+@320172	91
+@320182	.
+@320238	North Carolina State University
+@320498	92
+@320508	.
+@320564	Mila - Québec AI Institute
+@320819	93
+@320829	.
+@320885	The Ohio State University
+@321139	94
+@321149	.
+@321205	Independent researcher
+@321456	95
+@321466	.
+@321522	University of Mannheim
+@321773	96
+@321783	.
+@321839	Materials Platform for Data Science LLC
+@322107	97
+@322117	.
+@322173	The University of Chicago
+@322427	98
+@322437	.
+@322493	The Hospital for Sick Children
+@322752	99
+@322762	.
+@322818	University of Vienna
+@323067	100
+@323078	.
+@323134	University of Galway
+@323383	101
+@323394	.
+@323450	OpenAI
+@323685	102
+@323696	.
+@323752	Heidelberg University
+@324002	103
+@324013	.
+@324069	University of Oklahoma
+@324320	104
+@324331	.
+@324387	Cairo University
+@324632	105
+@324643	.
+@324699	INESC Microsistemas e Nanotecnologias
+@324965	106
+@324976	.
+@325032	University of Minnesota
+@325284	107
+@325295	.
+@325351	Alan Turing Institute
+@325601	108
+@325612	.
+@325668	Fondazione Bruno Kessler
+@325921	109
+@325932	.
+@325988	Scripps Research
+@326233	110
+@326244	.
+@326300	Aleph Alpha
+@326540	111
+@326551	.
+@326607	University of Bern
+@326854	112
+@326865	.
+@326921	University of North Carolina at Chapel Hill
+@327193	113
+@327204	.
+@327260	University of Illinois Chicago
+@327519	114
+@327530	.
+@327586	Dell Technologies
+@327832	115
+@327843	.
+@327899	University of California, Davis
+@328159	116
+@328170	.
+@328226	Purdue University
+@328472	117
+@328483	.
+@328539	Bilkent University
+@328786	118
+@328797	.
+@328853	Indiana University
+@329100	119
+@329111	.
+@329167	Texas A&M University
+@329420	120
+@329431	.
+@329487	Gift Horse Mouth Inspections
+@329744	121
+@329755	.
+@329811	Institute of Mathematics of NAS of Ukraine
+@330082	122
+@330093	.
+@330149	Kiev School of Economics
+@330402	123
+@330413	.
+@330469	RWTH Aachen University
+@330720	124
+@330731	.
+@330787	Kyiv Polytechnic Institute
+@331042	125
+@331053	.
+@331109	Queen's University
+@331361	126
+@331372	.
+@331428	ELTE
+@331661	127
+@331672	.
+@331728	Nimbus AI
+@331966	128
+@331977	.
+@332033	Georgia Southern University
+@332289	129
+@332300	.
+@332356	University of Minnesota Twin Cities
+@332620	130
+@332631	.
+@332687	Auckland University of Technology
+@332949	131
+@332960	.
+@333016	Alberta Health Services
+@333268	132
+@333279	.
+@333335	ZG Law
+@333570	133
+@333581	.
+@333637	University of Illinois
+@333888	134
+@333899	.
+@333955	Hereford College of Arts
+@334208	135
+@334219	.
+@334275	University of Canterbury
+@334528	136
+@334539	.
+@334595	Metropolitan State University of Denver
+@334863	137
+@334874	.
+@334930	Accenture Labs
+@335173	138
+@335184	.
+@335240	Tufts University
+@335485	139
+@335496	.
+@335552	The Jackson Laboratory
+@335803	140
+@335814	.
+@335870	RUSM
+@336103	141
+@336114	.
+@336170	CICMA
+@336404	142
+@336415	.
+@336471	Institute of Science and Technology Austria
+@336743	143
+@336754	.
+@336810	Charité – Universitätsmedizin
+@337068	144
+@337079	.
+@337135	C. N. Yang institute for Theoretical Physics
+@337408	145
+@337419	.
+@337475	University of Luxembourg
+@337728	146
+@337739	.
+@337795	Universidade Federal de Juiz de Fora
+@338060	147
+@338071	.
+@338127	Rockwell Automation
+@338375	148
+@338386	.
+@338442	Contramont Research
+@338690	149
+@338701	.
+@338757	Sorbonne Université
+@339005	150
+@339016	.
+@339072	Institut Polytechnique de Paris
+@339332	151
+@339343	.
+@339399	National University Philippines
+@339659	152
+@339670	.
+@339726	Maastricht University
+@339976	153
+@339987	.
+@340043	Martin-Luther-University Halle-Wittenberg
+@340313	154
+@340324	.
+@340380	Diverging Mathematics
+@340630	155
+@340641	.
+@340697	Indian Institute of Technology Bombay
+@340963	156
+@340974	.
+@341030	Institute for Molecular Manufacturing
+@341296	157
+@341307	.
+@341363	PeopleTec, Inc.
+@341607	158
+@341618	.
+@341674	Ecco IT
+@341910	159
+@341921	.
+@341977	University of Miami
+@342225	160
+@342236	.
+@342292	Universidad Iberoamericana
+@342547	161
+@342558	.
+@342614	Snorkel AI
+@342853	162
+@342864	.
+@342920	Manhattan School of Music
+@343174	163
+@343185	.
+@343241	Synbionix
+@343479	164
+@343490	.
+@343546	Corteva Agriscience
+@343794	165
+@343805	.
+@343861	Sanford Burnham Preybs
+@344112	166
+@344123	.
+@344179	Yonsei University
+@344425	167
+@344436	.
+@344492	University of Leeds
+@344740	168
+@344751	.
+@344807	Swinburne University of Technology
+@345070	169
+@345081	.
+@345137	KU Leuven
+@345375	170
+@345386	.
+@345442	St. Petersburg College
+@345693	171
+@345704	.
+@345760	La Molina National Agrarian University
+@346027	172
+@346038	.
+@346094	Brandenburg University of Technology
+@346359	173
+@346370	.
+@346426	Ruhr University Bochum
+@346677	174
+@346688	.
+@346744	National Information Processing Institute
+@347014	175
+@347025	.
+@347081	Cranfield University
+@347330	176
+@347341	.
+@347397	TRR Designs
+@347637	177
+@347648	.
+@347704	University of Buenos Aires
+@347959	178
+@347970	.
+@348026	University of Technology Sydney
+@348286	179
+@348297	.
+@348353	Indiana State University
+@348606	180
+@348617	.
+@348673	Oxford University
+@348919	181
+@348930	.
+@348986	Ben-Gurion University
+@349236	182
+@349247	.
+@349303	Donald and Barbara Zucker School of Medicine
+@349576	183
+@349587	.
+@349643	Cohere
+@349878	184
+@349889	.
+@349945	Siili Solutions Oyj
+@350193	185
+@350204	.
+@350260	Aalto University
+@350505	186
+@350516	.
+@350572	Toyota Technological Institute at Chicago
+@350842	187
+@350853	.
+@350909	Case Wester Reserve University
+@351168	188
+@351179	.
+@351235	EHC Investments LLC
+@351483	189
+@351494	.
+@351550	University of Windsor
+@351800	190
+@351811	.
+@351867	St. Jude Children’s Research Hospital
+@352133	191
+@352144	.
+@352200	Rochester Institute of Technology
+@352462	192
+@352473	.
+@352529	CERN
+@352762	193
+@352773	.
+@352829	Warsaw University of Technology
+@353089	194
+@353100	.
+@353156	Hewlett Packard Enterprise
+@353411	195
+@353422	.
+@353478	University of Houston
+@353728	196
+@353739	.
+@353795	Simplr AI, Asurion
+@354042	197
+@354053	.
+@354109	All India Institute of Medical Sciences
+@354377	198
+@354388	.
+@354444	Tel Aviv University
+@354692	199
+@354703	.
+@354759	University of Arizona
+@355009	200
+@355020	.
+@355076	Ruhr-Universität Bochum
+@355328	201
+@355339	.
+@355395	Universidade de Lisboa,
+@355647	202
+@355658	.
+@355714	Indian Institute of Technology Kharagpur
+@355983	203
+@355994	.
+@356050	Posts and Telecommunications Institute of Technology
+@356331	204
+@356342	.
+@356398	Universität Zürich
+@356645	205
+@356656	.
+@356712	UK AI Safety Institute
+@356963	206
+@356974	.
+@357030	University of Padua
+@357278	207
+@357289	.
+@357345	Royal Veterinary College
+@357598	208
+@357609	.
+@357665	Instituto Superior Técnico
+@357920	209
+@357931	.
+@357987	SDAIA
+@358221	210
+@358232	.
+@358288	University of Montreal
+@358539	211
+@358550	.
+@358606	Cairo University Specialized Pediatric Hospital
+@358882	212
+@358893	.
+@358949	Universidad de Valencia
+@359201	213
+@359212	.
+@359268	Monash University
+@359514	214
+@359525	.
+@359581	Van Andel Institute
+@359829	215
+@359840	.
+@359896	IEEE Life Member
+@360141	216
+@360152	.
+@360208	Larkin Community Hospital
+@360462	217
+@360473	.
+@360529	The University of Texas at Dallas
+@360791	218
+@360802	.
+@360858	Canadian University Dubai
+@361112	219
+@361123	.
+@361179	Università di Milano-Bicocca
+@361436	220
+@361447	.
+@361503	University of Massachusetts Lowell
+@361766	221
+@361777	.
+@361833	Virginia Tech
+@362075	222
+@362086	.
+@362142	University of Geneva
+@362391	223
+@362402	.
+@362458	MolMind
+@362694	224
+@362705	.
+@362761	Google Research
+@363005	225
+@363016	.
+@363072	Cal Poly San Luis Obispo
+@363325	226
+@363336	.
+@363392	Alexandru Ioan Cuza University
+@363651	227
+@363662	.
+@363718	Stockholm University
+@363967	228
+@363978	.
+@364034	Gaia Lab
+@364271	229
+@364282	.
+@364338	College of Eastern Idaho
+@364591	230
+@364602	.
+@364658	Intrinsic Innovation LLC
+@364911	231
+@364922	.
+@364978	Ivy Natal
+@365216	232
+@365227	.
+@365283	INRIA
+@365517	233
+@365528	.
+@365584	King Saud University
+@365833	234
+@365844	.
+@365900	Universidad de Buenos Aires
+@366156	235
+@366167	.
+@366223	SAMPE Switzerland
+@366469	236
+@366480	.
+@366536	CERo Therapeutics Holdings, Inc.
+@366797	237
+@366808	.
+@366864	The Univeirsty of Tennessee
+@367120	238
+@367131	.
+@367187	Gray Swan AI
+@367428	239
+@367439	.
+@367495	EleutherAI
+@367734	240
+@367745	.
+@367801	University of Montpellier
+@368055	241
+@368066	.
+@368122	Fraunhofer IMTE
+@368366	242
+@368377	.
+@368433	HomeEquity Bank
+@368677	243
+@368688	.
+@368744	Cambridge University
+@368993	244
+@369004	.
+@369060	University of Pisa
+@369307	245
+@369318	.
+@369374	Georgia State University
+@369627	246
+@369638	.
+@369694	Polytechnic University of the Philippines
+@369964	247
+@369975	.
+@370031	University of Oregon
+@370280	248
+@370291	.
+@370347	Drexel University
+@370593	249
+@370604	.
+@370660	University of Mumbai
+@370909	250
+@370920	.
+@370976	Gakushuin University
+@371225	251
+@371236	.
+@371292	University of Guelph
+@371541	252
+@371552	.
+@371608	Intuit
+@371843	253
+@371854	.
+@371910	CTTC / CERCA
+@372151	254
+@372162	.
+@372218	Dyno Therapeutics
+@372464	255
+@372475	.
+@372531	Lewis Katz School of Medicine
+@372789	256
+@372800	.
+@372856	Saint Mary's University
+@373113	257
+@373124	.
+@373180	Cisco
+@373414	258
+@373425	.
+@373481	Fyaora Labs
+@373721	259
+@373732	.
+@373788	Indian Institute of Technology (BHU)
+@374053	260
+@374064	.
+@374120	AIM Intelligence
+@374365	261
+@374376	.
+@374432	Seoul National University
+@374686	262
+@374697	.
+@374753	blurrylogic
+@374993	263
+@375004	.
+@375060	The University of Texas at Arlington
+@375325	264
+@375336	.
+@375392	The Hartree Centre
+@375639	265
+@375650	.
+@375706	POLITEHNICA Bucharest National University of Science and Technology
+@376002	266
+@376013	.
+@376069	Abacus.AI
+@376307	267
+@376318	.
+@376374	Eastern Institute of Technology (EIT)
+@376640	268
+@376651	.
+@376707	ENS Lyon
+@376944	269
+@376955	.
+@377011	Czech Technical University in Prague
+@377276	270
+@377287	.
+@377343	University of Hamburg
+@377593	271
+@377604	.
+@377660	CISPA Helmholtz Center for Information Security
+@377936	272
+@377947	.
+@378003	Universidad de Morón
+@378252	273
+@378263	.
+@378319	Université Paris Cité and Sorbonne Université
+@378593	274
+@378604	.
+@378660	Politecnico di Milano
+@378910	275
+@378921	.
+@378977	Sheffield Hallam University
+@379012	Outlier
+@379248	276
+@379259	.
+@379315	The New School
+@379558	277
+@379569	.
+@379625	Creative Choice LLC
+@379873	278
+@379884	.
+@379940	Max Planck Institute for Software Systems
+@380210	279
+@380221	.
+@380277	Universidad de Granada
+@380528	280
+@380539	.
+@380595	Modulo Research
+@380839	281
+@380850	.
+@380906	La Trobe University
+@381154	282
+@381165	.
+@381221	University of Yaoundé I
+@381473	283
+@381484	.
+@381540	Lux Labs
+@381777	284
+@381788	.
+@381844	University of Innsbruck
+@382096	285
+@382107	.
+@382163	Nabu Technologies Inc
+@382413	286
+@382424	.
+@382480	Clearhorse Ltd
+@382723	287
+@382734	.
+@382790	Chalmers University of Technology
+@383052	288
+@383063	.
+@383119	Unidade Local de Saúde de Lisboa Ocidental
+@383390	289
+@383401	.
+@383457	Image Processing Lab, Universitat de Valencia
+@383731	290
+@383742	.
+@383798	Bison Fellers LLC
+@384044	291
+@384055	.
+@384111	Children’s Hospital of Orange County
+@384376	292
+@384387	.
+@384443	The Future Paralegals of America
+@384704	293
+@384715	.
+@384771	Eastlake High School
+@385020	294
+@385031	.
+@385087	Center for Scientific Research and Higher Education at Ensenada (CICESE)
+@385388	295
+@385399	.
+@385455	University of Bradford
+@385706	296
+@385717	.
+@385773	Beni Suef University
+@386022	297
+@386033	.
+@386089	Bogazici University
+@386337	298
+@386348	.
+@386404	Mansoura University
+@386652	299
+@386663	.
+@386719	Univerisity of Bristol
+@386970	300
+@386981	.
+@387037	Jala University
+@387281	301
+@387292	.
+@387348	Florida Atlantic University
+@387604	302
+@387615	.
+@387671	Bournemouth University
+@387922	303
+@387933	.
+@387989	University of Warwick
+@388239	304
+@388250	.
+@388306	University of Alabama Huntsville
+@388567	305
+@388578	.
+@388634	University of Hertfordshire
+@388890	306
+@388901	.
+@388957	OncoPrecision
+@389199	307
+@389210	.
+@389266	Central College
+@389510	308
+@389521	.
+@389577	Nottingham Trent University
+@389833	309
+@389844	.
+@389900	University of Virginia
+@390151	310
+@390162	.
+@390218	Dartmouth College
+@390464	311
+@390475	.
+@390531	James Madison University
+@390784	312
+@390795	.
+@390851	Instituto Gonçalo Moniz
+@391103	313
+@391114	.
+@391170	Rice University
+@391414	314
+@391425	.
+@391481	HUN-REN
+@391717	315
+@391728	.
+@391784	Rutgers University
+@392031	316
+@392042	.
+@392098	AE Studio
+@392336	317
+@392347	.
+@392403	Australian National University
+@392662	318
+@392673	.
+@392729	Saarland University
+@392977	319
+@392988	.
+@393044	HUTECH
+@393279	320
+@393290	.
+@393346	Pennsylvania College of Technology
+@393609	321
+@393620	.
+@393676	Intelligent Geometries
+@393927	322
+@393938	.
+@393994	École Polytechnique
+@394242	323
+@394253	.
+@394309	CONICET
+@394545	324
+@394556	.
+@394612	Universidad Tecnológica Nacional
+@394873	325
+@394884	.
+@394940	John Crane UK Ltd
+@395186	326
+@395197	.
+@395253	Pondicherry Engineering College
+@395513	327
+@395524	.
+@395580	Mānuka Honey and Beekeeping Consultancy Ltd
+@395852	328
+@395863	.
+@395919	Leibniz Institute for Science and Mathematics Education
+@396203	329
+@396214	.
+@396270	Royal Holloway, University of London
+@396535	330
+@396546	.
+@396602	Tanta University
+@396847	331
+@396858	.
+@396914	University of Malaya
+@397163	332
+@397174	.
+@397230	Hemwati Nandan Bahuguna Garhwal University
+@397501	333
+@397512	.
+@397568	University Mohammed I
+@397818	334
+@397829	.
+@397885	LGM
+@398117	335
+@398128	.
+@398184	Northern Illinois University
+@398441	336
+@398452	.
+@398508	Bethune-Cookman University
+@398763	337
+@398774	.
+@398830	National University
+@399078	338
+@399089	.
+@399145	Université de Yaoundé I
+@399397	339
+@399408	.
+@399464	Ecole Nationale Supérieure Polytechnique de Yaoundé
+@399744	340
+@399755	.
+@399811	Central Mindanao University
+@400067	341
+@400078	.
+@400134	University of the Fraser Valley
+@400394	342
+@400405	.
+@400461	Patched Codes, Inc
+@400708	343
+@400719	.
+@400775	Missouri University of Science and Technology
+@401049	344
+@401060	.
+@401116	Quotient AI
+@401356	345
+@401367	.
+@401423	Center for AI Safety
+@401672	346
+@401683	.
+@401739	CSMSS Chh. Shahu College of Engineering
+@402007	347
+@402018	.
+@402074	Outevsky Bespoke Dance Education
+@402335	348
+@402346	.
+@402402	Genomia Diagnostics Research Pvt Ltd
+@402667	349
+@402678	.
+@402734	EF Polymers Pvt Ltd
+@402982	350
+@402993	.
+@403049	Sheffield Teaching Hospitals NHS Foundation Trust
+@403327	351
+@403338	.
+@403394	Ecole polytechnique
+@403642	352
+@403653	.
+@403709	Forschungszentrum Jülich
+@403962	353
+@403973	.
+@404029	Standard Intelligence
+@404279	354
+@404290	.
+@404346	RMIT University
+@404590	355
+@404601	.
+@404657	Universal Higher Education
+@404912	356
+@404923	.
+@404979	German Research Center for Artificial Intelligence
+@405258	357
+@405269	.
+@405325	University of Trento
+@405574	358
+@405585	.
+@405641	Chulalongkorn University
+@405894	359
+@405905	.
+@405961	Aligarh Muslim University
+@406215	360
+@406226	.
+@406282	Happy Technologies LLC
+@406533	361
+@406544	.
+@406600	Menoufia University
+@406848	362
+@406859	.
+@406915	Instituto Politécnico Nacional
+@407174	363
+@407185	.
+@407241	University of Bologna
+@407491	364
+@407502	.
+@407558	Manipal University Jaipur
+@407812	365
+@407823	.
+@407879	The University of Texas at Austin
+@408141	366
+@408152	.
+@408208	Murdoch University
+@408455	367
+@408466	.
+@408522	University of Delaware
+@408773	368
+@408784	.
+@408840	Williams College
+@409085	369
+@409096	.
+@409152	Perimeter Institute for Theoretical Physics
+@409424	370
+@409435	.
+@409491	University of Maribor
+@409741	371
+@409752	.
+@409808	Brigham and Women's Hospital
+@410070	372
+@410081	.
+@410137	The University of Tokyo
+@410389	373
+@410400	.
+@410456	Vellore Institute of Technology
+@410716	374
+@410727	.
+@410783	CHRU de Nancy
+@411025	375
+@411036	.
+@411092	Delft University of Technology
+@411351	376
+@411362	.
+@411418	George Mason University
+@411670	377
+@411681	.
+@411737	Atilim University
+@411983	378
+@411994	.
+@412050	Leonardo Labs
+@412292	379
+@412303	.
+@412359	Universidad Nacional de Educación a Distancia
+@412633	380
+@412644	.
+@412700	Saxion University
+@412946	381
+@412957	.
+@413013	Adobe Research
+@413256	382
+@413267	.
+@413323	National Aerospace University "Kharkiv Aviation Institute"
+@413620	383
+@413631	.
+@413687	Hexworks
+@413924	384
+@413935	.
+@413991	Westmead Hospital
+@414237	385
+@414248	.
+@414304	Max Planck Institute for Intelligent Systems
+@414577	386
+@414588	.
+@414644	Rheinland-Pfälzische Technische Universität Kaiserslautern-Landau
+@414938	387
+@414949	.
+@415005	SUMM AI GmbH
+@415246	388
+@415257	.
+@415313	Microsoft
+@415551	389
+@415562	.
+@415618	Konkuk University
+@415864	390
+@415875	.
+@415931	University of Groningen
+@416183	391
+@416194	.
+@416250	Jagiellonian University
+@416502	392
+@416513	.
+@416569	Minerva University
+@416816	393
+@416827	.
+@416883	Aalborg University
+@417130	394
+@417141	.
+@417197	IBM Research
+@417438	395
+@417449	.
+@417505	Universitat Politecnica de Valencia
+@417769	396
+@417780	.
+@417836	RBC Borealis
+@418077	397
+@418088	.
+@418144	Mayo Clinic
+@418384	398
+@418395	.
+@418451	University of Lausanne
+@418702	399
+@418713	.
+@418769	Dalhousie University
+@419018	400
+@419029	.
+@419085	United Faith Christian Academy
+@419344	401
+@419355	.
+@419411	Universitat de Lleida
+@419661	402
+@419672	.
+@419728	Amazon
+@419963	403
+@419974	.
+@420030	University of Seoul
+@420278	404
+@420289	.
+@420345	University of Auckland
+@420596	405
+@420607	.
+@420663	Morgridge Institute for Research
+@420924	406
+@420935	.
+@420991	Korea University of Technology and Education
+@421264	407
+@421275	.
+@421331	Baylor College of Medicine
+@421586	408
+@421597	.
+@421653	University of North Carolina
+@421910	409
+@421921	.
+@421977	Nothern Illinois Univeristy
+@422233	410
+@422244	.
+@422300	Indraprastha Institute of Information Technology Delhi
+@422583	411
+@422594	.
+@422650	Two Minute Papers
+@422896	412
+@422907	.
+@422963	ADIA Lab
+@423200	413
+@423211	.
+@423267	New Jersey Institute of Technology
+@423530	414
+@423541	.
+@423597	Novo Nordisk
+@423838	415
+@423849	.
+@423905	Gakugei Shuppan-sha
+@424153	416
+@424164	.
+@424220	Universiteit Utrecht
+@424469	417
+@424480	.
+@424536	T-Systems Iberia
+@424781	418
+@424792	.
+@424848	University of Klagenfurt
+@425101	419
+@425112	.
+@425168	Max Planck Institute for Security and Privacy
+@425442	420
+@425453	.
+@425509	InxiteOut
+@425747	421
+@425758	.
+@425814	Goethe Universität Frankfurt
+@426071	422
+@426082	.
+@426138	Universidad del Valle
+@426388	423
+@426399	.
+@426455	Queen’s University
+@426702	424
+@426713	.
+@426769	Trinity School
+@427012	425
+@427023	.
+@427079	Universitat Pompeu Fabra
+@427332	426
+@427343	.
+@427399	Brighton Law School
+@427647	427
+@427658	.
+@427714	Da Vinci Lab
+@427955	428
+@427966	.
+@428022	University of Melbourne
+@428274	429
+@428285	.
+@428341	Ankara University
+@428587	430
+@428598	.
+@428654	Cardiovascular, and Vascular Surgery Training and Research Hospital
+@428950	431
+@428961	.
+@429017	AIT Austrian Institute of Technology
+@429282	432
+@429293	.
+@429349	Technical University of Munich
+@429608	433
+@429619	.
+@429675	Providence College
+@429922	434
+@429933	.
+@429989	University of Jyväskylä
+@430241	435
+@430252	.
+@430308	Weizmann Institute of Science
+@430566	436
+@430577	.
+@430633	Nanyang Technological University
+@431125	HLE-Rolling Contributors
+@431359	Loading HLE results...
+@431518	Introduction
+@431672	Benchmarks are important tools for tracking the rapid advancements in large language model (LLM) capabilities. However, benchmarks are not keeping pace in difficulty: LLMs now achieve over 90% accuracy on popular benchmarks like MMLU, limiting informed measurement of state-of-the-art LLM capabilities. In response, we introduce
+@432028	Humanity's Last Exam
+@432061	, a multi-modal benchmark at the frontier of human knowledge, designed to be the final closed-ended academic benchmark of its kind with broad subject coverage. The dataset consists of
+@432273	2,500
+@432285	challenging questions across over a
+@432350	hundred
+@432365	subjects. We publicly release these questions, while maintaining a private test set of held out questions to assess model overfitting.
+@433013	Compared against the saturation of some existing benchmarks, Humanity's Last Exam accuracy remains low across several frontier models, demonstrating its effectiveness for measuring advanced, closed-ended, academic capabilities.
+@433380	Dataset
+@433557	Humanity's Last Exam (HLE)
+@433595	is a global collaborative effort, with questions from nearly
+@433685	1,000
+@433697	subject expert contributors affiliated with over
+@433775	500
+@433785	institutions across
+@433834	50
+@433843	countries – comprised mostly of professors, researchers, and graduate degree holders.
+@434123	Examples
+@434140	1
+@434149	-
+@434158	2
+@434167	/
+@434176	8
+@435612	Classics
+@435704	Question:
+@435954	Here is a representation of a Roman inscription, originally found on a tombstone. Provide a translation for the Palmyrene script.
+@436089	A transliteration of the text is provided: RGYNᵓ BT ḤRY BR ᶜTᵓ ḤBL
+@436602	Henry T
+@437165	Merton College, Oxford
+@437837	Ecology
+@437928	Question:
+@438047	Hummingbirds within Apodiformes uniquely have a bilaterally paired oval bone, a sesamoid embedded in the caudolateral portion of the expanded, cruciate aponeurosis of insertion of m. depressor caudae. How many paired tendons are supported by this sesamoid bone? Answer with a number.
+@438776	Edward V
+@439340	Massachusetts Institute of Technology
+@439499	Samples of the diverse and challenging questions submitted to Humanity's Last Exam.
+@439716	Quantitative Results
+@440029	Accuracy.
+@440045	All frontier models achieve low accuracy on Humanity's Last Exam, highlighting significant room for improvement in narrowing the gap between current LLMs and expert-level academic capabilities on closed-ended questions.
+@440353	Calibration Error.
+@440378	Miscalibration measures the extent to which AI systems are underconfident or overconfident. To measure calibration, we prompt models to provide both an answer and their confidence from 0% to 100%.
+@440681	Judge Model: o3-mini | Dataset Updated: April 3rd, 2025
+@441101	Model
+@441242	Accuracy (%) ↑
+@441402	Calibration
+@441418	Error (%) ↓
+@442443	Gemini 3 Pro
+@442565	38.3
+@442666	57.2
+@443633	GPT-5
+@443748	25.3
+@443849	50.0
+@444800	Grok 4
+@444916	24.5
+@445017	56.4
+@446004	Gemini 2.5 Pro
+@446128	21.6
+@446229	72.0
+@447201	GPT-5-mini
+@447321	19.4
+@447422	65.0
+@448394	Claude 4.5 Sonnet
+@448521	13.7
+@448622	65.0
+@449618	Gemini 2.5 Flash
+@449744	12.1
+@449845	80.0
+@450576	DeepSeek-R1*
+@450698	8.5
+@450798	73.0
+@451740	o1
+@451852	8.0
+@451952	83.0
+@452914	GPT-4o
+@453030	2.7
+@453130	89.0
+@453204	*Model is not multi-modal, evaluated on text-only subset.
+@453303	Also available at
+@453446	CAIS AI Dashboard
+@453476	and
+@453628	SEAL LLM Leaderboards
+@453794	Discussion
+@453976	Future Model Performance
+@454056	While current LLMs achieve very low accuracy on Humanity's Last Exam, recent history shows benchmarks are quickly saturated -- with models dramatically progressing from near-zero to near-perfect performance in a short timeframe. Given the rapid pace of AI development, it is plausible that models could exceed 50% accuracy on HLE by the end of 2025. High accuracy on HLE would demonstrate expert-level performance on closed-ended, verifiable questions and cutting-edge scientific knowledge, but it would not alone suggest autonomous research capabilities or "artificial general intelligence." HLE tests structured academic problems rather than open-ended research or creative problem-solving abilities, making it a focused measure of technical knowledge and reasoning. HLE may be the last academic exam we need to give to models, but it is far from the last benchmark for AI.
+@455014	Impact
+@455076	By providing a clear measure of AI progress, Humanity's Last Exam creates a common reference point for scientists and policymakers to assess AI capabilities. This enables more informed discussions about development trajectories, potential risks, and necessary governance measures.
+@455500	Related Articles
+@456159	The New York Times
+@456220	|
+@456277	When A.I. Passes This Test, Look Out
+@456365	The creators of a new test called 'Humanity's Last Exam' argue we may soon lose the ability to create tests hard enough for A.I. models.
+@457103	Reuters
+@457153	|
+@457210	AI experts ready 'Humanity's Last Exam' to stump powerful tech
+@457339	A team of technology experts issued a global call on Monday seeking the toughest questions to pose to artificial intelligence systems, which increasingly have handled popular benchmark tests like child's play.
+@457704	Citation
+@457993	@article{phan2025lastexam,
+      title = {A benchmark of expert-level academic questions to assess {AI} capabilities},
+      author = {{Center for AI Safety} and {Scale AI} and {HLE Contributors Consortium}},
+      journal = {Nature},
+      volume = {649},
+      pages = {1139--1146},
+      year = {2026},
+      doi = {10.1038/s41586-025-09962-4},
+      eprint = {2501.14249},
+      archivePrefix = {arXiv},
+      primaryClass = {cs.LG},
+      url = {https://arxiv.org/abs/2501.14249}
+}
+@459676	For any inquiries or feedback, please contact us at
+@459812	agibenchmark@safe.ai

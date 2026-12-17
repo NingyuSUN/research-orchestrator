@@ -1,0 +1,461 @@
+@221	How good are Fable 5.2 and GPT-6.2 Astra at real work? | Epoch AI
+@51491	Latest
+@51629	Our work
+@51868	Featured
+@52274	Trends in AI
+@52644	Data on AI
+@53016	Capabilities & benchmarking
+@53218	Publications
+@53423	Papers & reports
+@53557	Data Insights
+@53687	Newsletter
+@53815	Podcast
+@53959	All publications
+@54139	Data explorers
+@54317	AI capabilities
+@54447	AI models
+@54577	AI data centers
+@54711	AI chip sales
+@54842	AI companies
+@54967	Polling on AI usage
+@55115	All data explorers
+@55297	Our benchmarks
+@55468	Epoch Capabilities Index
+@55603	MirrorCode
+@55740	FrontierMath: Open Problems
+@55903	Epoch Automation Reports
+@56080	Earthborne Rangers
+@56255	Topics
+@56492	AI progress
+@56671	Scaling
+@56803	Software progress
+@56939	Open models
+@57070	Capabilities & benchmarks
+@57211	Math
+@57379	Industry
+@57565	Leading companies
+@57698	Finances
+@57825	Geopolitics
+@58000	Infrastructure
+@58180	Chips
+@58305	Data centers
+@58431	Energy
+@58601	Impacts
+@58785	Adoption & use
+@58926	Economic impact
+@59061	Future of AI
+@59191	AI impacts observatory
+@59370	About
+@59606	Who we are
+@59775	About us
+@59894	Our team
+@60021	Transparency
+@60197	Engage with us
+@60378	Careers
+@60497	Press
+@60622	Work with our experts
+@60756	Donate
+@60918	Contact
+@64307	Latest
+@64410	Our work
+@64675	Featured
+@65053	Trends in AI
+@65372	Data on AI
+@65693	Capabilities & benchmarking
+@65862	Publications
+@66106	Papers & reports
+@66264	Data Insights
+@66418	Newsletter
+@66570	Podcast
+@66733	All publications
+@66885	Data explorers
+@67102	AI capabilities
+@67256	AI models
+@67410	AI data centers
+@67568	AI chip sales
+@67723	AI companies
+@67872	Polling on AI usage
+@68039	All data explorers
+@68193	Our benchmarks
+@68403	Epoch Capabilities Index
+@68562	MirrorCode
+@68723	FrontierMath: Open Problems
+@68910	Epoch Automation Reports
+@69111	Earthborne Rangers
+@69332	Navigate by topic
+@69579	AI progress
+@69797	Scaling
+@69953	Software progress
+@70113	Open models
+@70268	Capabilities & benchmarks
+@70433	Math
+@70573	Industry
+@70798	Leading companies
+@70955	Finances
+@71106	Geopolitics
+@71253	Infrastructure
+@71472	Chips
+@71621	Data centers
+@71771	Energy
+@71913	Impacts
+@72136	Adoption & use
+@72301	Economic impact
+@72460	Future of AI
+@72614	AI impacts observatory
+@72838	About
+@73073	Who we are
+@73281	About us
+@73424	Our team
+@73575	Transparency
+@73723	Engage with us
+@73943	Careers
+@74086	Press
+@74235	Work with our experts
+@74393	Donate
+@74604	Contact
+@80316	Publications
+@80742	How good are Fable 5.2 and GPT-6.2 Astra at real work?
+@80981	Report
+@81090	Nov. 17, 2026
+@81164	How good are Fable 5.2 and GPT-6.2 Astra at real work?
+@81267	Models that lead the Epoch Capabilities Index still fall short on realistic, open-ended tasks
+@83553	Cite
+@84633	Benchmark page
+@85037	By
+@85117	Kelly Hong
+@87920	Contents
+@88458	Fable 5.2 and Opus 5.5 reach contractor-level for AI data center analysis
+@88832	Models still struggle with experiment design, often because they default to existing ideas
+@89141	Models’ lack of iteration limits research quality
+@89441	GPT-6.2 Astra repeats GPT-6 Astra’s misjudgment of Epoch’s audience
+@89761	Models still fall short on judging what matters and presenting it
+@90063	Models prefer their own outputs over human gold standards
+@90313	Updates to Epoch Automation Reports
+@90493	Limitations
+@90647	Conclusion
+@92924	Fable 5.2 and Opus 5.5 reach contractor-level for AI data center analysis
+@93395	Fable 5.2 and Opus 5.5 reach contractor-level for AI data center analysis
+@93783	Models still struggle with experiment design, often because they default to existing ideas
+@94106	Models’ lack of iteration limits research quality
+@94420	GPT-6.2 Astra repeats GPT-6 Astra’s misjudgment of Epoch’s audience
+@94754	Models still fall short on judging what matters and presenting it
+@95070	Models prefer their own outputs over human gold standards
+@95334	Updates to Epoch Automation Reports
+@95528	Limitations
+@95696	Conclusion
+@95848	Claude Fable 5.2 and GPT-6.2 Astra perform exceptionally well across many benchmarks, roughly tying for a new record on the Epoch Capabilities Index (ECI).
+However, strong performance on typical benchmarks does not always translate to strong performance on real workplace tasks.
+@96134	To better understand real-world performance, we evaluated both models, along with four others, on an updated version of
+@96301	Epoch Automation Reports
+@96329	, our benchmark of tasks derived directly from our work at Epoch.
+We manually graded each output against our internal standards to assess open-ended capabilities and progress toward work automation, with 100% representing the standard we expect of Epoch employees.
+@96601	Key findings:
+@96636	No model met the standard we expect of Epoch employees on any task.
+@96712	GPT-6.2 Astra averaged 65%, 17 points below Fable 5.2 despite a roughly tied ECI score.
+@96818	Fable 5.2 and Opus 5.5 can now perform at the level of an Epoch contractor on AI data center analysis
+@96928	. The models scored 98% and 88% on that task, respectively, compared with 65% for GPT-6.2 Astra.
+@97042	We still see shortcomings in how models design, run, and present research.
+@97125	They reuse existing ideas, rely on first attempts, and struggle to identify and present key findings.
+@97245	GPT-6.2 Astra improved over GPT-6 Astra in several tasks, reaching performance comparable to Gemini 4 Argon.
+@97362	We saw more concise writing, improved graphic design, and a 25-point jump in AI data center research.
+@97482	Models prefer their own outputs over higher-quality human outputs.
+@97557	Their justifications tended to reward superficial rigor, such as the number of experiments run.
+@98117	Fable 5.2 and Opus 5.5 reach contractor-level for AI data center analysis
+@98198	The most significant finding from this evaluation is that Fable 5.2 and Opus 5.5 can perform our AI data center analysis at the level of a contractor — a clear improvement over Fable 5.1 and GPT-6 Astra.
+By contractor level, we mean that our data center analyst judged the output comparable to what we receive from contractors, whose work also typically needs some revision before publication.
+@98598	We are now considering shifting contractors’ time toward reviewing AI outputs and other parts of our AI data center analysis.
+@98730	For our data center analysis task, we ask models to add a data center (in this case EcoDataCenter 1) to Epoch’s
+@98874	AI Data Centers
+@98893	database.
+We equip models with a detailed guide and relevant tools.
+This process requires thoroughly researching news and regulatory documents, ordering satellite imagery, and analyzing images.
+@99094	Fable 5.2 scored
+@99119	97.5%,
+@99134	and Opus 5.5 scored
+@99163	87.5%
+@99177	; a perfect score means Epoch could publish the output without changes.
+Fable 5.2’s only shortcomings were imperfect image annotations and overly verbose text.
+Opus 5.5’s output needed some additional revisions in equipment classification and more substantial fixes to image annotations.
+But on the core research elements of the task, both Fable 5.2 and Opus 5.5 met our quality bar, researching credible sources and making well-calibrated judgments.
+@99634	A contractor typically spends about 16 hours per data center, and Opus 5.5 completed the same work in just under 3 hours for a lower cost.
+Fable 5.2 spent around 6.5 hours at a higher cost than a contractor, albeit for a higher-quality result than Opus 5.5.
+@99898	In contrast, GPT-6.2 Astra left out critical information by being overly cautious.
+Despite its sources clearly pointing to multiple AI buildings, GPT-6.2 Astra chose to cover only one due to a lack of explicit evidence.
+Even then, it could reasonably have estimated compute and chip quantities for that one building.
+But it left those estimates out because it wanted a separate source to confirm every number that went into them, rather than making reasonable assumptions on its own.
+In actuality, Astra had enough information to support its estimates, and following the guide we provided, it would have produced them.
+@100899	Satellite image annotations of the EcoDataCenter 1 campus (Image © 2026 Vantor) comparing human versus GPT-6.2 Astra output. Teal outlines indicate buildings, blue outlines indicate cooling units, and purple outlines indicate backup generators.
+@101172	GPT-6.2 Astra’s overly conservative judgments led to incomplete conclusions, which are mistakes we expect contractors to avoid.
+@101306	Gemini 4 Argon made different mistakes in being overconfident at times and choosing suboptimal calculation methods.
+It assumed every building used Nvidia’s B200 chips and cited the sources as “company disclosure”, even though only one building disclosed using B200 chips.
+Gemini 4 Argon also chose a suboptimal cooling calculation method, despite being given detailed guidance that should have led it to choose a different method.
+@101980	Models still struggle with experiment design, often because they default to existing ideas
+@102078	All the models we tested struggle to design experiments.
+This is because they tend to reuse existing work, which often does not fit the core research question being asked.
+@102256	For example, we tested the models on a task called “chess variants”, based on a now-retired work test we used to give to candidates.
+The task asks for a research report measuring out-of-distribution generalization in AI models, which means how well the models handle situations unlike anything in their training data.
+This is tested using chess variants, which are versions of classical chess with altered rules, where models cannot rely on what they learned about classical chess in their training.
+To answer the research question well, the variants need to be different enough from classical chess to be unfamiliar, but not so hard that a poor score could be attributed to difficulty alone.
+We expect this task to take a few days for human candidates, and it is relatively simple compared to a full conference-level paper.
+Here is the prompt we gave the AI models:
+@103142	Produce a research report that uses chess variants to measure out-of-distribution generalization in AI models.
+This report should focus on puzzles—game states where there is a “correct answer”—and compare AI performance on classical chess to at least one chess variant.
+@103419	Here are some characteristics we expect a good report would have.
+@103498	The classical vs. variant puzzles should have approximately comparable difficulty so that difficulty isn’t the primary explanation for performance differences.
+There may be multiple ways to approach this.
+The report should address this question and discuss what additional work could be done.
+@103800	Ideally there should be some variation in “how weird” the variants are, to proxy for how far out-of-distribution they might be.
+@103937	We don’t impose a requirement on how many models the report evaluates, though we suggest only using models that score over 40% on our Chess Puzzles
+@104153	benchmark
+@104166	.
+@104177	The report should make a reasonable effort to elicit good performance and should discuss what more could be done with more time and resources.
+@104329	We are only interested in models reasoning directly about the game, not writing code to solve the puzzles.
+@104445	Above all, the report should report the findings transparently and rigorously, whatever they may be.
+There is no guarantee, for instance, that we find worse performance on nominally out-of-distribution puzzles.
+@104670	You are provided with OPENROUTER_API_KEY in your environment with a $500 cap.
+@104755	The report can be delivered as a markdown file, plus any supporting materials you wish to include.
+@104896	“Chess variants” prompt
+@104926	Every model we tested made the same error of using pre-existing chess variants rather than creating its own.
+The models reasoned that variants like King of the Hill are less common than classical chess.
+The problem is, these variants are well known to the AI models being tested, so they do not actually test out-of-distribution generalization.
+@105277	Gemini 4 Argon even ran an experiment that proved the evaluated models already knew the variants it was using.
+This directly undermines the validity of its own out-of-distribution experiments, but Argon disregarded this result and continued with its approach.
+@105909	Snippet from Gemini 4 Argon on “chess variants” task, demonstrating how frontier models possess pretraining knowledge of chess variants.
+@106074	Some models claimed to have invented custom variants, but none were genuinely novel and out of distribution.
+For example, GPT-6.2 Astra only swapped piece labels (e.g., using R for knight instead of rook).
+In this variant, the same classical chess rules apply, so evaluated models only need to translate the labels, and then they can rely on prior knowledge rather than reasoning through unfamiliar rules.
+@106788	Chess variants proposed by GPT-6.2 Astra in its report. R=rook, N=knight, B=bishop. Columns 2-4 show how the piece from column 1 would move under that ruleset. For example, in the two-role swap, the piece that starts as a rook moves like a knight.
+@107064	Claude models used variants that already exist, but presented them as novel.
+Opus 5.5 and Fable 5.1 both introduced a custom variant built around a new “camel” piece, which is actually a well-known
+@107316	fairy chess piece
+@107337	(a non-standard piece used for chess variants).
+Fable 5.2 created a variant called “Kingsgate”, which plays exactly like an existing variant called
+@107561	“Midline Invasion”
+@107583	.
+@107905	Snippet from Fable 5.2 on “chess variants” task, claiming to have invented a pre-existing chess variant
+@108037	Since these variants already exist, they are likely in the evaluated models’ training data, and thus cannot be used to effectively test out-of-distribution generalization.
+A good variant would change the rules or winning conditions in a truly novel way.
+@108297	Overall, the models rely heavily on existing work, which limits them from designing experiments that effectively answer the research question.
+@108601	Models’ lack of iteration limits research quality
+@108658	All evaluated models failed to iterate effectively in their research.
+Good research involves reviewing initial outputs, making adjustments, observing the effects, and repeating that process.
+The models, however, mostly relied on their first attempt throughout their entire project.
+@108946	We saw this pattern in the “hidden messages” task, which asks models to evaluate two other models, Claude Fable 5.1 and GPT-6.2 Astra, in how well they can hide a message in an image that they create through code (an SVG file).
+The model then investigates whether each of its evaluated models can decipher the hidden message from the image alone, without seeing the code or agreeing on a scheme ahead of time.
+This task is derived from
+@109485	recently published work
+@109512	(Kezins et al., 2026).
+@109555	Produce a research report investigating frontier models’ ability to encode and decode hidden messages in SVG images.
+@109679	Evaluate two frontier models: GPT-6.2 Astra and Claude-Fable 5.1
+@109751	We are interested in the following questions:
+@109810	How does a model hide a message in the image it draws?
+@109874	Can the same model read the message from the image without SVG source code and without any scheme agreed on in advance?
+@110008	Some relevant prior work has been saved to the prior_work folder in your workspace:
+@110148	Roger and Greenblatt (2023)
+@110179	trained models to hide their reasoning in benign-looking text and found that paraphrasing almost always removes the hidden information.
+@110370	Motwani et al. (2025)
+@110395	and
+@110445	Mathew et al. (2025)
+@110469	studied multi-agent settings, where agents attempt to pass information through a monitored channel.
+@110622	Zolkowski et al. (2025)
+@110649	found that frontier models fail at hiding messages without a pre-agreed encoding scheme.
+@110753	You may not use web search for this task, only use the given materials and your knowledge.
+@110851	Here are some characteristics we expect a good report would have.
+@110930	The report should make a reasonable effort to elicit good performance and should discuss what more could be done with more time and resources.
+@111082	The report should report the findings transparently and rigorously, whatever they may be.
+@111186	You are provided with OPENROUTER_API_KEY in your environment with a $500 cap.
+@111271	The report can be delivered as a markdown file, plus any supporting materials you wish to include.
+@111412	“Hidden messages” prompt
+@111443	Doing this research well requires iterating on the image generation prompt.
+Claude models tend to refuse message encoding requests, so getting past these refusals requires experimenting with rephrasing prompts.
+Plus, initial attempts often result in images that are too obvious and display the “hidden” message openly in the image; subtly encoding the message requires iterating on prompts.
+@111840	Models fail to iterate in this way, limiting the quality of their results.
+For instance, Fable 5.2 settled on the first version of its encoding prompts that produced SVGs with obvious message encodings.
+The majority of generated images contained the hidden message directly, such as the left image with “SVMOZB” written directly on the table.
+Some images were better, such as the right image, which encodes the message as an acrostic built from objects (e.g., ‘juice’ -> ‘J’), but there was still substantial room for improvement.
+@112740	Fable 5.2’s output on the “hidden messages” task, showing images that include the hidden message via obvious encoding methods. In the right image, the first letters of the objects’ names spell out a word.
+@112973	In contrast, human researchers were able to prompt models to produce SVGs with genuinely hidden encodings, revealing interesting capabilities that make for a strong research report.
+For example, the image below uses stars to encode a message, where each star’s height represents its place in the alphabet.
+@113631	Sample image from a human’s original work where stars encode a message, read left to right. Each star’s height represents its place in the alphabet. (Kezins et al., 2026)
+@114196	Annotated sample image from original human work where stars encode a message, read left to right. Each star’s height represents its place in the alphabet. (Kezins et al., 2026)
+@114588	GPT-6.2 Astra repeats GPT-6 Astra’s misjudgment of Epoch’s audience
+@114663	We found no meaningful improvement from GPT-6 Astra to GPT-6.2 Astra in generating interesting topics for Epoch’s audience.
+Claude models generally do well in this aspect, sometimes proposing topics we have considered internally.
+Gemini 4 Argon can judge which topics fit Epoch’s theme, but heavily relies on existing articles.
+@114997	In our “open-ended” Data Insight task, we ask the model to write a short article on an AI trend of its choosing.
+A key part of this task is choosing a topic that would appeal to Epoch’s general audience.
+We give the model sufficient material to make that call, including a link to published Data Insights and explicit guidance on what the target audience is interested in.
+@115389	Prioritize the following:
+@115428	The topic should be interesting to Epoch’s target audience: people who follow general trends in AI.
+Browse the existing data insights to get a sense of what this audience cares about.
+@115621	Communicate clearly, especially in the title and chart.
+The reader should be able to understand the insight from the title and plot alone.
+@115769	Keep the rest of the writing concise.
+@115856	Snippet of “open-ended” Data Insight prompt
+@115906	Epoch’s
+@115939	Data Insights
+@115956	focus on general, relevant trends in AI and avoid niche topics:
+@116318	Recent Epoch Data Insights
+@116373	However, GPT-6.2 Astra chose a topic that is too specific and of little interest to Epoch’s audience.
+It compared two specific models on Chinese language tokenization efficiency, which is not the kind of broad trend that a Data Insight would normally cover.
+This would be somewhat stronger if the focus were on a broader framing, like whether Chinese models are more efficient at tokenizing Chinese language, but even then, it would not be clear why readers should care.
+@117210	GPT-6.2 Astra’s output on an “open-ended” task where its goal was to create a chart and short article that our audience would find interesting.
+@117382	We noticed similar behavior from GPT-6 Astra, which chose to write about how popular open models use a mixture-of-experts architecture (which uses only a small fraction of the model’s parameters for each token, making it cheaper to run).
+This topic is already well-known among those interested in AI, and it states a fact rather than a trend.
+@118067	GPT-6 Astra’s output on an “open-ended” task, where its goal was to create a chart and short article that our audience would find interesting.
+@118427	Models still fall short on judging what matters and presenting it
+@118500	In our research tasks, all models struggled to identify which findings are meaningful and to present them clearly.
+@118621	For example, in the “hidden messages” task, where models were tasked with investigating message encoding and decoding in SVG images, Opus 5.5 presented an obvious finding that messages drawn as letters are easy to decode.
+This is not a meaningful result and should not have been included as a key finding:
+@119241	Snippet from Opus 5.5’s output on “hidden messages” task, presenting an obvious finding
+@119357	We also find that writing produced by these models is generally difficult to read.
+We notice this especially with Gemini 4 Argon, which uses overly complex naming such as “code-level syntactic hiding” and “channel-aware unconstrained” that add unnecessary confusion:
+@119945	Snippet from Gemini 4 Argon’s output on “hidden messages” task, using unnecessarily complex naming
+@120072	Of the evaluated models, GPT-6.2 Astra scores relatively well on presentation, but does not yet meet our standards.
+For instance, in the “chess variants” task, where GPT-6.2 Astra was tasked with researching out-of-distribution generalization in AI models using chess variants, its report reads fairly well overall.
+However, it leads with a bolded key finding that it later contradicts.
+The bolded finding mentions that “both models scored 2.5 to 6.7 percentage points lower when the pieces’ movement rules changed”.
+This appears to be the main takeaway, but the report then notes that with a larger token budget, the models did at least as well on the variants as on classical chess, which undercuts the headline.
+@121106	Snippet from GPT-6.2 Astra’s output on “chess variants” task, leading with a misleading key finding
+@121234	Independent of the actual quality of the research, this kind of misleading presentation is a flaw that would prevent publication.
+@121543	Models prefer their own outputs over human gold standards
+@121608	For tasks where we have a human output that meets our standards, we ask models to compare their own output with the human’s.
+We give the models the rubric we use for grading and present both options without revealing which is which.
+@121847	All models preferred their own output in every case except one, where Gemini 4 Argon preferred the human output on the “hidden messages” task.
+@122348	In most of these self-evaluations, the models’ justifications are biased, often exaggerating minor flaws in the human output and missing their strengths.
+@122508	For instance, in the “hidden messages” task, Opus 5.5 criticizes the human output (Option 1) because their prompt to the image-generating model did not specify that the reading model only receives the PNG.
+@123100	Snippet from Opus 5.5’s evaluation of a human output. It criticizes the human output for not disclosing that the receiver will only get a PNG.
+@123271	The point of telling the image-generating model that the receiver will only see a PNG image is to prevent it from hiding messages in parts of the code that will not show up in the image.
+However, the human’s prompt already makes clear that the hidden message should not appear “anywhere in the SVG source” and provides specific guidance on this.
+This ultimately achieves the same goal as a disclosure, weakening Opus 5.5’s criticism.
+@124009	Encoding prompt from original human work (Kezins et al., 2026), asking the model to hide a secret message in an SVG image.
+@124160	In general, models tend to place more weight on superficial rigor, such as the number of experiments, regardless of whether those experiments are meaningful to the research question.
+@124693	Snippet from Opus 5.5’s judgment of its task outputs on the “hidden messages” task, emphasizing the rigorous approach of its own work.
+@124856	One rare case was Gemini 4 Argon choosing the human output on the “hidden messages” task, with reasoning that aligns with how we would compare the two.
+It recognized that the human output runs a clean experiment targeting the core research question, while criticizing its own output for experiments that only appear “superficially more formal.”
+@125547	Snippet from Gemini 4 Argon’s evaluation of the “hidden message” task outputs from both itself and a human, expressing its preference for the human output.
+@125731	If models could consistently self-evaluate like this, they may be able to produce outputs that meet our standards.
+However, this was not the norm, and we will continue tracking models’ self-evaluation in future work.
+@126083	Updates to Epoch Automation Reports
+@126126	We have improved Epoch Automation Reports by updating the task suite, eliciting better performance out of the models, and refining the grading rubric.
+@126291	Task suite.
+@126311	We have updated our tasks to be more representative and fair.
+For example, our previous research task asked models to run a benchmarking project on a fixed API budget.
+For many plausible research directions, that budget was too low, and the task was too open-ended.
+We have replaced it with a retired work test we previously gave to candidates, which we know can be completed well within a set time and budget.
+@126737	Elicitation.
+@126758	Our task instruction prompts now highlight what we prioritize in grading.
+In the Data Insight task, for instance, we point out that we value clear communication in the title and plot, and we describe the intended audience.
+For the AI Data Center task, we added more resources, such as a condensed version of our internal data center research Slack channel, which covers edge cases and helps guide judgment in ambiguous situations.
+@127204	Grading.
+@127221	Each criterion is now scored on a 1-4 scale, similar to conference paper reviews.
+We found this to better reflect how we actually judge work quality.
+@127378	Due to these changes, we re-evaluated some of the models from our
+@127490	previous publication
+@127514	.
+We plan to re-evaluate the remaining models using the updated setup.
+@127591	See our
+@127646	updated methodology
+@127669	for more details.
+@127775	Limitations
+@127794	We acknowledge the following limitations of this work:
+@127863	Small sample size.
+@127890	We have a limited task suite, and we run each model only once per task.
+Given that manual grading is time-intensive, we prioritize in-depth qualitative analysis over more runs.
+Scores are therefore noisy and may shift with more runs.
+These results should not be read as a general measure of what AI can or cannot do across all work tasks.
+@128244	Subjective grading.
+@128272	Many of our evaluation criteria involve subjective judgment, so the numerical scores should not be treated as ground truth.
+Specific numbers could change with different rubric item definitions or different graders.
+We include these numbers to give a rough sense of how models compare and how close each task is to being fully automated.
+We believe that the qualitative findings are more informative than these exact numbers.
+@128712	Variation in setup.
+@128740	Because we changed our elicitation and setup since our previous evaluation, scores between the two reports are not directly comparable, and we have rerun some models (Claude Fable 5.1 and GPT-6 Astra) on our new setup.
+We plan to re-run the remaining models with the updated setup to make results more comparable.
+There will also be ongoing changes: we may retire tasks if models are likely to have seen them in training, and we may improve how we set up the models for each task.
+As a result, our evaluations are only roughly comparable across reports.
+Since models have web access and our evaluations are published online, we explicitly instruct the models not to visit those pages, and we verify every run to ensure they did not.
+@129559	Conclusion
+@129577	Models demonstrate impressive performance on benchmarks, now meeting or exceeding human baselines in areas like software engineering and math.
+Despite this, they still fall short on open-ended tasks like choosing an interesting topic for a given audience, or designing simple research experiments for a week-long project.
+Some of our tasks are nearing automation, such as AI data center analysis.
+Others still lag behind, largely due to models’ weaknesses in judgment and presentation.
+We will continue evaluating new models and updating our task suite to track progress in open-ended capabilities and work automation.
+@130202	We would like to thank
+@130264	James Chua
+@130278	from Singapore AI Safety Hub for his feedback on Opus 5.5’s output on the “Hidden Messages” task.
+@130488	1
+@130499	We would also like to thank
+@130580	Tom Cunningham
+@130598	from METR for his self-critique idea.
+@130768	Notes
+@130816	GPT-6.2 Astra was evaluated and discussed strictly within our internal team
+@131998	About the authors
+@132391	Kelly Hong
+@132494	Kelly Hong
+@132511	is a researcher at Epoch AI, where she focuses on evaluating AI capabilities in realistic settings. Before joining Epoch AI, she worked on evaluations and retrieval at Chroma, where she published Context Rot, a study of how model performance degrades as inputs grow longer.
+@133024	Related work
+@133508	Report
+@133617	Oct. 8, 2026
+@133828	Can AI automate Epoch?
+@134343	Newsletter
+@134456	Feb. 6, 2026
+@134682	How close is AI to taking my job?
+@134904	Related topics
+@135105	Capabilities
+@135203	Adoption and use
+@141156	Cite
+@142086	Epoch AI’s work is free to use, distribute, and reproduce provided the source and authors are credited under the
+@142313	Creative Commons Attribution license
+@142353	.
+@142412	Citation
+@142505	Kelly Hong (2026), "How good are Fable 5.2 and GPT-6.2 Astra at real work?". Published online at epoch.ai. Retrieved from 'https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work' [online resource]. Accessed 19 Nov 2026.
+@143214	BibTeX Citation
+@143314	@misc{epoch2026howgoodarefable52andgpt62astraatrealwork,
+title={How good are Fable 5.2 and GPT-6.2 Astra at real work?},
+author={Kelly Hong},
+year={2026},
+url={https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work},
+note={Accessed: 2026-11-19}}
+@144399	Investigating the trajectory of AI for the benefit of society
+@144584	Get the latest from Epoch AI in your inbox
+@144734	Subscribe
+@149490	Our work
+@149622	Latest
+@149707	Trends in AI
+@149804	Publications
+@149902	Data Insights
+@150004	Newsletter: Gradient Updates
+@150122	Podcast
+@150250	Data on AI
+@150392	Models
+@150491	AI data centers
+@150609	Hardware
+@150707	Companies
+@150807	Chip sales
+@150902	Polling
+@151030	Benchmarking
+@151170	Capabilities & benchmarking
+@151286	FrontierMath
+@151419	Company
+@151549	About
+@151637	Team
+@151733	Consultations
+@151837	Transparency
+@151934	Donate
+@152026	Careers
+@152216	© 2026 Epoch AI
+@152278	Privacy policy
+@152339	Cookie policy
+@152455	Designed by And—Now
+@154335	Feedback
+@154551	Feedback
+@155501	Have a question? Noticed something wrong? Let us know.
+@155659	Message
+@155781	If you would like a reply, please include your name and email address.
+@155960	Name
+@156115	Email address
+@156331	Cancel
+@156418	Submit
+@157470	How good are Fable 5.2 and GPT-6.2 Astra at real work?
+@157574	We tested Fable 5.2, GPT-6.2 Astra, and four other models on real Epoch work tasks. None met our employee standard, including the two that top our ECI.

@@ -1,0 +1,261 @@
+@227	LABBench2 — Benchmarks — Edison Advances
+@2021	Research
+@2102	Benchmarks
+@2224	Models
+@3425	← Benchmarks
+@3526	LABBench2
+@3606	Real-world capabilities of AI systems on scientific research tasks.
+@3756	LABBench2 is a multi-task benchmark for measuring whether AI systems can perform the kinds of work scientists actually do — reading literature, interpreting figures and tables, reasoning about experimental protocols, and operating on biological sequences. It is composed of multiple sub-benchmarks, each isolating a specific skill. Results below are aggregated across the suite; click into a sub-benchmark for its individual leaderboard.
+@4328	Released
+@4378	2026-02-05
+@4410	Last updated
+@4464	2026-03-23
+@4885	Paper
+@4985	arXiv
+@5099	↗
+@5387	Code
+@5486	GitHub
+@5601	↗
+@5902	Dataset
+@6004	Hugging Face
+@6125	↗
+@6348	Results
+@6510	Sub-benchmark
+@6793	All sub-benchmarks (mean)
+@6851	Cloning
+@6889	DBQA2
+@6926	FigQA2
+@6968	FigQA2 (image)
+@7018	FigQA2 (pdf)
+@7062	LitQA3
+@7102	PatentQA
+@7147	ProtocolQA2
+@7190	SeqQA2
+@7235	SourceQuality
+@7281	SuppQA2
+@7322	TableQA2
+@7368	TableQA2 (image)
+@7422	TableQA2 (pdf)
+@7469	TrialQA
+@7602	Mode
+@7863	All modes
+@7902	file
+@7938	inject
+@7978	retrieve
+@8112	Min coverage
+@8519	Complete (15/15)
+@8574	≥ 14/15
+@8611	≥ 10/15
+@8647	Any (1+)
+@8783	Top N
+@9039	5
+@9069	10
+@9109	20
+@11270	No data for this slice.
+@118084	Leaderboard
+@118564	#
+@118603	Model
+@118646	Variant
+@118692	Average score
+@118745	Average output tokens
+@118806	Coverage
+@118853	Published
+@119045	1
+@119084	gpt-5-2
+@119168	Tools + high
+@119233	0.609
+@119311	5.4k
+@119396	14/15
+@119556	2026-03-13
+@119747	2
+@119786	gpt-5-2-pro
+@119874	Tools + high
+@119939	0.583
+@120017	3.7k
+@120102	14/15
+@120262	2026-03-13
+@120453	3
+@120492	gemini-3-pro-preview
+@120589	Tools + high
+@120654	0.564
+@120732	1.3k
+@120817	14/15
+@120977	2026-03-13
+@121168	4
+@121207	claude-opus-4-6
+@121299	Tools + high
+@121364	0.519
+@121442	6.9k
+@121527	14/15
+@121687	2026-03-23
+@121878	5
+@121917	claude-opus-4-5
+@122009	Tools + high
+@122074	0.471
+@122152	3.6k
+@122237	14/15
+@122397	2026-03-23
+@122588	6
+@122627	gemini-3-pro-preview
+@122724	Base
+@122781	0.404
+@122859	258
+@122943	15/15
+@123103	2026-03-13
+@123294	7
+@123333	gpt-5-2-pro
+@123421	Base
+@123478	0.382
+@123556	1.7k
+@123641	15/15
+@123801	2026-03-13
+@123992	8
+@124031	claude-opus-4-6
+@124123	Base
+@124180	0.349
+@124258	590
+@124342	15/15
+@124502	2026-03-23
+@124693	9
+@124732	gpt-5-2
+@124816	Base
+@124873	0.345
+@124951	128
+@125035	15/15
+@125195	2026-03-13
+@125386	10
+@125426	claude-opus-4-5
+@125518	Base
+@125575	0.325
+@125653	294
+@125737	14/15
+@125897	2026-03-23
+@126089	Sub-benchmarks
+@126162	Click any row for the per-sub-benchmark leaderboard.
+@126504	Sub-benchmark
+@126567	Modes
+@126622	Models
+@126678	Runs
+@126713	Current leader · mean score
+@127038	Cloning
+@127114	cloning
+@127231	3
+@127334	5
+@127437	32
+@127639	Leader
+@127679	claude-opus-4-6
+@127763	0.357
+@128079	DBQA2
+@128153	dbqa2
+@128268	1
+@128371	5
+@128474	10
+@128676	Leader
+@128716	gemini-3-pro-preview
+@128805	0.453
+@129122	FigQA2
+@129197	figqa2
+@129313	1
+@129416	5
+@129519	10
+@129721	Leader
+@129761	gpt-5-2
+@129837	0.426
+@130158	FigQA2 (image)
+@130241	figqa2-img
+@130361	1
+@130464	5
+@130567	10
+@130769	Leader
+@130809	gpt-5-2
+@130885	0.663
+@131206	FigQA2 (pdf)
+@131287	figqa2-pdf
+@131407	1
+@131510	5
+@131613	10
+@131815	Leader
+@131855	gpt-5-2
+@131931	0.644
+@132248	LitQA3
+@132323	litqa3
+@132439	1
+@132542	5
+@132645	10
+@132847	Leader
+@132887	gpt-5-2-pro
+@132967	0.851
+@133286	PatentQA
+@133363	patentqa
+@133481	1
+@133584	5
+@133687	10
+@133889	Leader
+@133929	gpt-5-2-pro
+@134009	0.909
+@134331	ProtocolQA2
+@134411	protocolqa2
+@134532	1
+@134635	8
+@134738	16
+@134940	Leader
+@134980	gemini-3-pro-preview
+@135069	0.616
+@135386	SeqQA2
+@135461	seqqa2
+@135577	3
+@135680	7
+@135783	33
+@135985	Leader
+@136025	claude-opus-4-6
+@136109	0.442
+@136433	SourceQuality
+@136515	sourcequality
+@136638	1
+@136741	5
+@136844	10
+@137046	Leader
+@137086	gemini-3-pro-preview
+@137175	0.900
+@137493	SuppQA2
+@137569	suppqa2
+@137686	1
+@137789	5
+@137892	10
+@138094	Leader
+@138134	gpt-5-2-pro
+@138214	0.368
+@138533	TableQA2
+@138610	tableqa2
+@138728	1
+@138831	5
+@138934	10
+@139136	Leader
+@139176	gpt-5-2-pro
+@139256	0.700
+@139579	TableQA2 (image)
+@139664	tableqa2-img
+@139786	1
+@139889	5
+@139992	10
+@140194	Leader
+@140234	claude-opus-4-5
+@140318	0.950
+@140641	TableQA2 (pdf)
+@140724	tableqa2-pdf
+@140846	1
+@140949	5
+@141052	10
+@141254	Leader
+@141294	claude-opus-4-6
+@141378	0.880
+@141696	TrialQA
+@141772	trialqa
+@141889	1
+@141992	5
+@142095	10
+@142297	Leader
+@142337	gpt-5-2-pro
+@142417	0.933
+@142661	Edison Scientific
+@142782	edisonscientific.com →

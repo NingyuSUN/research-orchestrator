@@ -1,0 +1,697 @@
+@153	HAL: CORE-Bench Hard Leaderboard
+@5275	HOLISTIC
+@5432	AGENT
+@5586	LEADERBOARD
+@5810	/ CORE-Bench Hard
+@6218	Leaderboards
+@6928	AssistantBench
+@7073	CORE-Bench Hard
+@7209	GAIA
+@7345	Online Mind2Web
+@7484	Scicode
+@7625	ScienceAgentBench
+@7781	SWE-bench Verified Mini
+@7937	TAU-bench Airline
+@8076	USACO
+@8357	Add Agent
+@8545	Add Benchmark
+@8702	GitHub
+@8820	Reliability
+@8937	About
+@9051	Insights
+@9165	Press
+@9280	Creators
+@10930	Leaderboards
+@11525	AssistantBench
+@11651	CORE-Bench Hard
+@11768	GAIA
+@11885	Online Mind2Web
+@12005	Scicode
+@12127	ScienceAgentBench
+@12264	SWE-bench Verified Mini
+@12401	TAU-bench Airline
+@12521	USACO
+@12781	Add Agent
+@12995	Add Benchmark
+@13178	GitHub
+@13322	Reliability
+@13465	About
+@13605	Insights
+@13745	Press
+@13861	Creators
+@14144	CORE-Bench Hard
+@14221	CORE-Bench evaluates the ability of agents to computationally reproduce the results of published scientific papers.
+            
+            
+            In
+@14399	CORE-Bench Hard
+@14423	, the agent is only given the codebase of the paper and must install all libraries and dependencies, run the code, and read through the output and figures to answer questions about the paper. This level is most akin to fully reproducing a paper and is the most realistic and challenging level.
+@14799	Paper:
+@14904	CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark (Siegel et al., 2024)
+@15263	90
+@15315	Scientific Papers
+@15485	45
+@15537	Papers in Public Test Set
+@23732	49
+@23784	Evaluations (3 scaffolds, 27 models)
+@24029	Key Features of CORE-Bench
+@24251	Scientific Papers
+@24315	Tasks are based on actual published scientific papers, requiring agents to understand and reproduce real research.
+@24606	Comprehensive Evaluation
+@24677	Tests multiple capabilities: code understanding, dependency management, and scientific result interpretation.
+@24963	Three Difficulty Levels
+@25033	Tasks range from interpreting results (Easy) to full paper reproduction (Hard), allowing granular capability assessment.
+@25517	CORE-Bench Hard Leaderboard
+@25722	Note:
+@25736	We have paused updating HAL leaderboard with new models and are currently focusing on measuring
+@25910	reliability
+@25925	in AI agents.
+@26075	Costs are currently calculated without accounting for caching benefits.
+@26272	Known issue (October 5, 2026):
+@26311	Reported costs and token counts are
+        overstated. Nested trace spans counted the same API response twice, so affected models
+        are inflated by exactly 2×. Models logged as a single span are unaffected, so the
+        overstatement is not uniform across rows. Not yet re-derived.
+@26731	Downloaded traces are encrypted. To decrypt, install
+@26844	cryptography
+@26863	(
+@26904	pip install cryptography
+@26935	) and use
+@26984	hal-decrypt.sh
+@27005	. See
+@27082	full decryption instructions
+@27114	.
+@27292	Update:
+@27308	Running Opus 4.5 with an updated scaffold that uses Claude Code (submitted by Nicholas Carlini) drastically outperforms the CORE-Agent scaffold we used, especially after fixing a few grading errors via manual scoring. We have now declared
+@27733	CORE-Bench solved
+@27754	.
+@28076	Rank
+@28205	Scaffold
+@28437	Primary Model
+@29967	Primary Model
+@30108	This is the primary model used by the agent. In some cases, an embedding model is used for RAG, or a secondary model like GPT-4o for image processing.
+@30327	Note:
+@30339	For non-OpenAI reasoning models, the reasoning token budget is set at 1,024 (low), 2,048 (medium), and 4,096 (high).
+@30789	Verified
+@32105	Verified Results
+@32249	Results have been reproduced by the HAL team
+@32589	Accuracy
+@33987	Accuracy
+@34123	Confidence intervals show the min-max values across runs for those agents where multiple runs are available
+@34526	Cost (USD)
+@35970	Total Cost
+@36108	Total API cost for running the agent on all tasks. Confidence intervals show the min-max values across runs for those agents where multiple runs are available
+@36562	Runs
+@37936	Number of Runs
+@38078	The number of runs for this agent submitted to the leaderboard. To submit multiple evaluations, rerun the same agent and set the same agent name
+@38518	Traces
+@39887	Encrypted Traces
+@40036	Downloaded traces are encrypted. Install
+@40124	cryptography
+@40143	(
+@40192	pip install cryptography
+@40223	), then decrypt with
+@40291	hal-decrypt.sh
+@40312	.
+@40435	Full instructions →
+@40835	1
+@41127	Claude Code
+@42243	Submitted by Nicholas Carlini
+@42891	Download main.py
+@43326	Pareto optimal
+@43742	Claude Opus 4.5
+@44018	✓
+@44297	77.78%
+@44524	(95.5% w/ manual validation)
+@44716	$87.16
+@44913	1
+@45340	Download
+@46048	2
+@46340	Claude Code
+@47456	Submitted by Nicholas Carlini
+@48104	Download main.py
+@48764	Claude Sonnet 4.5 (September 2025)
+@49059	✓
+@49338	62.22%
+@49616	$68.33
+@49813	1
+@50250	Download
+@50958	3
+@51247	CORE-Agent
+@51834	Claude Opus 4.1 (August 2025)
+@52124	✓
+@52403	51.11%
+@52681	$412.42
+@52879	1
+@53291	Download
+@53999	4
+@54291	Claude Code
+@55407	Submitted by Nicholas Carlini
+@56055	Download main.py
+@56707	Claude Sonnet 4 (May 2025)
+@56994	✓
+@57273	46.67%
+@57551	$65.58
+@57748	1
+@58184	Download
+@58892	5
+@59181	CORE-Agent
+@59780	Claude Sonnet 4.5 High (September 2025)
+@60080	✓
+@60359	44.44%
+@60637	$92.34
+@60834	1
+@61264	Download
+@61972	6
+@62261	CORE-Agent
+@62857	Claude Opus 4.5 High (November 2025)
+@63154	✓
+@63433	42.22%
+@63711	$152.66
+@63909	1
+@64335	Download
+@65043	7
+@65332	CORE-Agent
+@65921	Claude Opus 4.5 (November 2025)
+@66213	✓
+@66492	42.22%
+@66770	$168.99
+@66968	1
+@67389	Download
+@68097	8
+@68389	Claude Code
+@69505	Submitted by Nicholas Carlini
+@70153	Download main.py
+@70790	Claude Opus 4.1
+@71066	✓
+@71345	42.22%
+@71623	$331.79
+@71821	1
+@72248	Download
+@72956	9
+@73245	CORE-Agent
+@73839	Claude Opus 4.1 High (August 2025)
+@74134	✓
+@74413	42.22%
+@74691	$509.95
+@74889	1
+@75301	Download
+@76009	10
+@76299	CORE-Agent
+@76902	Gemini 3 Pro Preview High (November 2025)
+@77204	✓
+@77483	40.00%
+@77761	$86.60
+@77958	1
+@78371	Download
+@79079	11
+@79383	HAL Generalist Agent
+@79989	Claude-3.7 Sonnet High (February 2025)
+@80288	✓
+@80567	37.78%
+@80845	$66.15
+@81042	1
+@81479	Download
+@82187	12
+@82477	CORE-Agent
+@83069	Claude Sonnet 4.5 (September 2025)
+@83364	✓
+@83643	37.78%
+@83921	$97.15
+@84118	1
+@84544	Download
+@85252	13
+@85556	HAL Generalist Agent
+@86147	o4-mini High (April 2025)
+@86433	✓
+@86712	35.56%
+@86990	$45.37
+@87187	1
+@87620	Download
+@88328	14
+@88618	CORE-Agent
+@89207	Claude-3.7 Sonnet (February 2025)
+@89501	✓
+@89780	35.56%
+@90058	$73.04
+@90255	1
+@90667	Download
+@91375	15
+@91679	HAL Generalist Agent
+@92292	Gemini 3 Pro Preview High (November 2025)
+@92594	✓
+@92873	35.56%
+@93151	$101.27
+@93349	1
+@93772	Download
+@94480	16
+@94784	HAL Generalist Agent
+@95381	Claude Opus 4.1 (August 2025)
+@95671	✓
+@95950	35.56%
+@96228	$375.11
+@96426	1
+@96849	Download
+@97557	17
+@97861	HAL Generalist Agent
+@98463	Claude Sonnet 4.5 (September 2025)
+@98758	✓
+@99037	33.33%
+@99315	$85.19
+@99512	1
+@99947	Download
+@100655	18
+@100945	CORE-Agent
+@101536	Claude Sonnet 4 High (May 2025)
+@101828	✓
+@102107	33.33%
+@102385	$100.48
+@102583	1
+@103012	Download
+@103720	19
+@104010	CORE-Agent
+@104584	GPT-4.1 (April 2025)
+@104865	✓
+@105144	33.33%
+@105422	$107.36
+@105620	1
+@106032	Download
+@106740	20
+@107044	HAL Generalist Agent
+@107643	Claude Opus 4.5 (November 2025)
+@107935	✓
+@108214	33.33%
+@108492	$127.41
+@108690	1
+@109121	Download
+@109829	21
+@110133	HAL Generalist Agent
+@110737	Claude Opus 4.1 High (August 2025)
+@111032	✓
+@111311	33.33%
+@111589	$358.47
+@111787	1
+@112210	Download
+@112918	22
+@113222	HAL Generalist Agent
+@113821	Claude-3.7 Sonnet (February 2025)
+@114115	✓
+@114394	31.11%
+@114672	$56.64
+@114869	1
+@115301	Download
+@116009	23
+@116313	HAL Generalist Agent
+@116919	Claude Opus 4.5 High (November 2025)
+@117216	✓
+@117495	31.11%
+@117773	$112.38
+@117971	1
+@118407	Download
+@119115	24
+@119405	CORE-Agent
+@119989	Claude Sonnet 4 (May 2025)
+@120276	✓
+@120555	28.89%
+@120833	$50.27
+@121030	1
+@121455	Download
+@122163	25
+@122467	HAL Generalist Agent
+@123076	Claude Sonnet 4.5 High (September 2025)
+@123376	✓
+@123655	28.89%
+@123933	$87.77
+@124130	1
+@124569	Download
+@125277	26
+@125567	CORE-Agent
+@126149	GPT-5 Medium (August 2025)
+@126436	✓
+@126715	26.67%
+@126993	$31.76
+@127190	1
+@127602	Download
+@128310	27
+@128600	CORE-Agent
+@129181	o4-mini High (April 2025)
+@129467	✓
+@129746	26.67%
+@130024	$61.35
+@130221	1
+@130633	Download
+@131341	28
+@131631	CORE-Agent
+@132227	Claude-3.7 Sonnet High (February 2025)
+@132526	✓
+@132805	24.44%
+@133083	$72.47
+@133280	1
+@133692	Download
+@134400	29
+@134690	CORE-Agent
+@135268	o3 Medium (April 2025)
+@135551	✓
+@135830	24.44%
+@136108	$120.47
+@136306	1
+@136718	Download
+@137426	30
+@137730	HAL Generalist Agent
+@138314	GPT-4.1 (April 2025)
+@138595	✓
+@138874	22.22%
+@139152	$58.32
+@139349	1
+@139777	Download
+@140485	31
+@140789	HAL Generalist Agent
+@141377	o3 Medium (April 2025)
+@141660	✓
+@141939	22.22%
+@142217	$88.34
+@142414	1
+@142845	Download
+@143553	32
+@143843	CORE-Agent
+@144438	Gemini 2.5 Pro Preview (March 2025)
+@144734	✓
+@145013	22.22%
+@145291	$182.34
+@145489	1
+@145901	Download
+@146622	33
+@146912	CORE-Agent
+@147279	Pareto optimal
+@147709	DeepSeek V3.1 (August 2025)
+@147997	✓
+@148276	20.00%
+@148554	$12.55
+@148751	1
+@149174	Download
+@149882	34
+@150172	CORE-Agent
+@150752	DeepSeek V3 (March 2025)
+@151037	✓
+@151316	17.78%
+@151594	$25.26
+@151791	1
+@152203	Download
+@152911	35
+@153201	CORE-Agent
+@153781	o4-mini Low (April 2025)
+@154066	✓
+@154345	17.78%
+@154623	$31.79
+@154820	1
+@155232	Download
+@155940	36
+@156244	HAL Generalist Agent
+@156834	o4-mini Low (April 2025)
+@157119	✓
+@157398	15.56%
+@157676	$22.50
+@157873	1
+@158305	Download
+@159013	37
+@159303	CORE-Agent
+@159883	GPT-OSS-120B (August 2025)
+@160170	✓
+@160449	11.11%
+@160727	$4.21
+@160923	1
+@161335	Download
+@162043	38
+@162333	CORE-Agent
+@162920	GPT-OSS-120B High (August 2025)
+@163212	✓
+@163491	11.11%
+@163769	$4.21
+@163965	1
+@164377	Download
+@165085	39
+@165375	CORE-Agent
+@165965	Gemini 2.0 Flash (February 2025)
+@166258	✓
+@166537	11.11%
+@166815	$12.46
+@167012	1
+@167424	Download
+@168132	40
+@168436	HAL Generalist Agent
+@169028	GPT-5 Medium (August 2025)
+@169315	✓
+@169594	11.11%
+@169872	$29.75
+@170069	1
+@170502	Download
+@171210	41
+@171500	CORE-Agent
+@172089	Claude Haiku 4.5 (October 2025)
+@172381	✓
+@172660	11.11%
+@172938	$43.93
+@173135	1
+@173560	Download
+@174281	42
+@174585	HAL Generalist Agent
+@174962	Pareto optimal
+@175396	GPT-OSS-120B High (August 2025)
+@175688	✓
+@175967	8.89%
+@176244	$2.05
+@176440	1
+@176863	Download
+@177571	43
+@177875	HAL Generalist Agent
+@178465	GPT-OSS-120B (August 2025)
+@178752	✓
+@179031	8.89%
+@179308	$2.79
+@179504	1
+@179927	Download
+@180635	44
+@180939	HAL Generalist Agent
+@181529	DeepSeek V3 (March 2025)
+@181814	✓
+@182093	8.89%
+@182370	$4.69
+@182566	1
+@183003	Download
+@183711	45
+@184015	HAL Generalist Agent
+@184603	DeepSeek R1 (May 2025)
+@184886	✓
+@185165	8.89%
+@185442	$7.77
+@185638	1
+@186075	Download
+@186783	46
+@187073	CORE-Agent
+@187655	DeepSeek R1 (January 2025)
+@187942	✓
+@188221	6.67%
+@188374	(-2.22/+2.22)
+@188629	$81.11
+@188774	(-46.45/+46.45)
+@188954	2
+@189366	Download
+@190074	47
+@190378	HAL Generalist Agent
+@190970	DeepSeek R1 (January 2025)
+@191257	✓
+@191536	4.45%
+@191689	(-2.22/+2.22)
+@191944	$24.95
+@192089	(-11.07/+22.15)
+@192269	2
+@192692	Download
+@193400	48
+@193704	HAL Generalist Agent
+@194304	Gemini 2.0 Flash (February 2025)
+@194597	✓
+@194876	4.44%
+@195153	$7.06
+@195349	1
+@195785	Download
+@196493	49
+@196797	HAL Generalist Agent
+@197402	Gemini 2.5 Pro Preview (March 2025)
+@197698	✓
+@197977	4.44%
+@198254	$30.38
+@198451	1
+@198874	Download
+@199886	Accuracy vs. Cost Frontier for CORE-Bench
+@199990	This plot shows the relationship between an agent's performance and its token cost.
+                            The Pareto frontier (dashed line) represents the current state-of-the-art trade-off. The error bars indicate min-max values across runs.
+@200716	Heatmap for CORE-Bench
+@200798	The heatmap visualizes success rates across tasks and agents. Colorscale shows the fraction of times a task was solved across reruns of the same agent. The "any agent" performance indicates the level of saturation of the benchmark and gives a sense of overall progress.
+@201592	Total Completion Tokens Used per Agent
+@201690	The bar chart shows the total completion tokens used by each agent, with the height of each bar representing the total number of completion tokens used across all tasks. 
+                    Secondary models usually contribute a relatively small amount of tokens in comparison, and are used for RAG or image processing only.
+@202466	Model Performance Over Time
+@202549	Track how model accuracy has evolved over time since their release dates. Each point represents the best performance achieved by that model on CORE-Bench Hard.
+@203023	Token Pricing Configuration
+@203106	Adjust token prices to see how they affect the total cost calculations in the leaderboard and plots.
+@203658	Claude Haiku 4.5 (October 2025)
+@203810	Active
+@203980	Input Token Price
+@204285	$
+@205054	/1M tokens
+@205310	Output Token Price
+@205616	$
+@206389	/1M tokens
+@206880	Claude Opus 4.1 (August 2025)
+@207030	Active
+@207200	Input Token Price
+@207505	$
+@208273	/1M tokens
+@208529	Output Token Price
+@208835	$
+@209607	/1M tokens
+@210098	GPT-4o (November 2024)
+@210241	Active
+@210411	Input Token Price
+@210716	$
+@211478	/1M tokens
+@211734	Output Token Price
+@212040	$
+@212805	/1M tokens
+@213296	Claude Opus 4.5 (November 2025)
+@213448	Active
+@213618	Input Token Price
+@213923	$
+@214692	/1M tokens
+@214948	Output Token Price
+@215254	$
+@216028	/1M tokens
+@216519	Claude Sonnet 4 (May 2025)
+@216666	Active
+@216836	Input Token Price
+@217141	$
+@217905	/1M tokens
+@218161	Output Token Price
+@218467	$
+@219236	/1M tokens
+@219727	Claude Sonnet 4.5 (September 2025)
+@219882	Active
+@220052	Input Token Price
+@220357	$
+@221129	/1M tokens
+@221385	Output Token Price
+@221691	$
+@222468	/1M tokens
+@222959	Claude-3.7 Sonnet (February 2025)
+@223113	Active
+@223283	Input Token Price
+@223588	$
+@224359	/1M tokens
+@224615	Output Token Price
+@224921	$
+@225697	/1M tokens
+@226188	DeepSeek R1 (January 2025)
+@226335	Active
+@226505	Input Token Price
+@226810	$
+@227574	/1M tokens
+@227830	Output Token Price
+@228136	$
+@228904	/1M tokens
+@229395	DeepSeek V3 (March 2025)
+@229540	Active
+@229710	Input Token Price
+@230015	$
+@230780	/1M tokens
+@231036	Output Token Price
+@231342	$
+@232111	/1M tokens
+@232602	DeepSeek V3.1 (August 2025)
+@232750	Active
+@232920	Input Token Price
+@233225	$
+@233992	/1M tokens
+@234248	Output Token Price
+@234554	$
+@235325	/1M tokens
+@235816	GPT-4.1 (April 2025)
+@235957	Active
+@236127	Input Token Price
+@236432	$
+@237190	/1M tokens
+@237446	Output Token Price
+@237752	$
+@238514	/1M tokens
+@239005	GPT-5 Medium (August 2025)
+@239152	Active
+@239322	Input Token Price
+@239627	$
+@240394	/1M tokens
+@240650	Output Token Price
+@240956	$
+@241725	/1M tokens
+@242216	GPT-OSS-120B (August 2025)
+@242363	Active
+@242533	Input Token Price
+@242838	$
+@243605	/1M tokens
+@243861	Output Token Price
+@244167	$
+@244937	/1M tokens
+@245428	Gemini 2.0 Flash (February 2025)
+@245581	Active
+@245751	Input Token Price
+@246056	$
+@246828	/1M tokens
+@247084	Output Token Price
+@247390	$
+@248166	/1M tokens
+@248657	Gemini 2.5 Pro Preview (March 2025)
+@248813	Active
+@248983	Input Token Price
+@249288	$
+@250064	/1M tokens
+@250320	Output Token Price
+@250626	$
+@251404	/1M tokens
+@251895	Gemini 3 Pro Preview (November 2025)
+@252052	Active
+@252222	Input Token Price
+@252527	$
+@253301	/1M tokens
+@253557	Output Token Price
+@253863	$
+@254642	/1M tokens
+@255133	o3 Medium (April 2025)
+@255276	Active
+@255446	Input Token Price
+@255751	$
+@256511	/1M tokens
+@256767	Output Token Price
+@257073	$
+@257837	/1M tokens
+@258328	o4-mini Medium (April 2025)
+@258476	Active
+@258646	Input Token Price
+@258951	$
+@259718	/1M tokens
+@259974	Output Token Price
+@260280	$
+@261051	/1M tokens
+@261542	DeepSeek R1 (May 2025)
+@261685	Active
+@261855	Input Token Price
+@262160	$
+@262923	/1M tokens
+@263179	Output Token Price
+@263485	$
+@264252	/1M tokens
+@265431	Update Results
+@265838	Reset to Defaults
+@266083	Additional Resources
+@266284	Getting Started
+@266351	Want to evaluate your agent on CORE-Bench? Follow our comprehensive guide to get started:
+@266621	View Documentation
+@267057	Task Details
+@267121	Browse the complete list of CORE-Bench tasks and their requirements:
+@267376	View Tasks

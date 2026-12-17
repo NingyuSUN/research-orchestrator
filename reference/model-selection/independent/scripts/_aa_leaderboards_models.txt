@@ -1,0 +1,1787 @@
+@4515	LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others | Artificial Analysis
+@7684	Artificial Analysis
+@9587	K
+@11138	Artificial Analysis
+@12035	Models
+@12661	Coding Agents
+@13315	Image, Speech, Video
+@13943	Inference
+@14569	Leaderboards
+@15177	About
+@15966	AI Trends
+@18086	K
+@19424	LLM Leaderboard - Comparison of AI models from OpenAI, Anthropic, Google, Meta & others
+@19711	Comparison and ranking the performance of over 250 AI models (LLMs) across key metrics including intelligence, price, performance and speed (time per task in minutes & latency as time to first answer token), context window & others.
+@19958	For more details including relating to our methodology, see our
+@20037	FAQs.
+@20607	LLM API Providers Leaderboard
+@21387	Try it out
+@22011	Intelligence
+@22086	Claude Fable 5.2 (max) and Claude Fable 5.2 (xhigh) are the highest intelligence models, followed by GPT-6.2 Astra (max) and Claude Fable 5.2 (high).
+@23117	Time per Task
+@23193	GPT-6 Luna (low) and GPT-6.1 Terra (low) have the lowest time per task, followed by Gemini 4 Hydrogen (low) and GPT-6.2 Sol (low).
+@24196	Time to First Answer Token
+@24285	Tiny Aya Global and Phi-4 Multimodal have the lowest time to first answer token, followed by NVIDIA Nemotron Nano 9B V2 and Nemotron 3 Nano (non-reasoning).
+@25317	Cost per Task
+@25393	K2 Horizon 375B A23B and Command A+ have the lowest cost per task, followed by North Mini Code and GPT-6 Luna (low).
+@26379	Context Window
+@26456	Llama 4 Scout and GPT-6 Sol (Daybreak Blue, max) support the largest context windows, followed by Muse Wonder (max) and Muse Wonder (high).
+@28270	Expand columns
+@29294	Weights
+@29309	:
+@29366	All
+@30289	Size
+@30301	:
+@30358	All
+@31281	Price
+@31294	:
+@31351	All
+@32274	Reasoning
+@32291	:
+@32348	All
+@33271	Status
+@33285	:
+@33342	Current
+@34708	Intelligence
+@35532	Price
+@36349	Speed
+@37166	Latency
+@37985	Features
+@39585	Model
+@40827	Artificial Analysis Intelligence Index
+@42045	Cost per Task
+@42151	USD
+@43391	Time per Task
+@43497	Minutes
+@44741	First Answer
+@44846	Token (s)
+@46091	Context Window
+@46924	Further Analysis
+@47905	Claude Fable 5.2
+@47973	Max, Default Fallback
+@48770	65
+@49062	$26.54
+@49358	41.8
+@49652	244.84
+@49947	1M
+@50315	Model
+@50796	Providers
+@51999	GPT-6.2 Astra
+@52064	Max
+@52843	62
+@53135	$4.00
+@53430	13.9
+@53724	209.80
+@54019	1M
+@54384	Model
+@54862	Providers
+@56065	Gemini 4 Neon
+@56130	Xhigh
+@56911	61
+@57203	$6.44
+@57498	21.5
+@57792	56.51
+@58086	1M
+@58451	Model
+@58929	Providers
+@60132	Gemini 4 Carbon
+@60199	High
+@60979	60
+@61271	$7.76
+@61566	37.1
+@61860	73.19
+@62154	1M
+@62521	Model
+@63001	Providers
+@64210	Claude Opus 5.5
+@64277	Max, Default Fallback
+@65074	59
+@65366	$10.04
+@65662	25.2
+@65956	333.73
+@66251	1M
+@66618	Model
+@67098	Providers
+@68301	GPT-6.2 Sol
+@68364	Max
+@69143	57
+@69435	$1.01
+@69730	8.7
+@70023	76.14
+@70317	1M
+@70680	Model
+@71156	Providers
+@72365	Claude Sonnet 5.5
+@72434	Max, Default Fallback
+@73231	55
+@73523	$10.02
+@73819	32.7
+@74113	262.64
+@74408	1M
+@74777	Model
+@75259	Providers
+@76462	Gemini 4 Hydrogen
+@76531	Xhigh
+@77312	54
+@77604	$3.16
+@77899	15.3
+@78193	45.71
+@78487	1M
+@78856	Model
+@79338	Providers
+@80541	GPT-6.1 Terra
+@80606	Max
+@81385	51
+@81677	$0.96
+@81972	15.3
+@82266	154.30
+@82561	1M
+@82926	Model
+@83404	Providers
+@84607	Gemini 4 Argon
+@84673	High
+@85453	50
+@85745	$4.97
+@86040	29.7
+@86334	49.73
+@86628	1M
+@86994	Model
+@87473	Providers
+@88552	Muse Wonder Full
+@88620	Max
+@88920	50
+@89212	--
+@89504	--
+@89796	--
+@90087	1M
+@90455	Model
+@90936	Providers
+@92194	Kimi K3.1 Pro
+@92497	46
+@92789	$3.68
+@93084	39.3
+@93378	158.70
+@93673	1M
+@94038	Model
+@94516	Providers
+@95715	Muse Wonder
+@95778	Max
+@96557	44
+@96849	$6.95
+@97144	13.8
+@97438	20.49
+@97732	1M
+@98095	Model
+@98571	Providers
+@99656	Qwen4 Max
+@99955	43
+@100247	$3.27
+@100542	31.4
+@100836	147.97
+@101131	984k
+@101494	Model
+@101968	Providers
+@103177	Claude Haiku 5.5
+@103245	Max
+@104024	36
+@104316	$0.41
+@104611	14.8
+@104905	176.58
+@105200	1M
+@105568	Model
+@106049	Providers
+@107248	Muse Ember
+@107310	Max
+@108089	36
+@108381	$0.14
+@108676	3.0
+@108969	5.24
+@109262	1M
+@109624	Model
+@110099	Providers
+@111306	Grok 4.7
+@111366	Xhigh
+@112147	35
+@112439	$7.77
+@112734	24.8
+@113028	50.78
+@113322	500k
+@113684	Model
+@114157	Providers
+@115245	Tencent Hy4
+@115546	35
+@115838	$1.03
+@116133	13.6
+@116427	108.42
+@116722	1M
+@117085	Model
+@117561	Providers
+@118768	DeepSeek V4.1 Flash 1017
+@118844	Max
+@119623	33
+@119915	$0.60
+@120210	14.0
+@120504	43.59
+@120798	1M
+@121174	Model
+@121663	Providers
+@122861	GLM-5.3
+@122920	Max
+@123699	32
+@123991	$5.01
+@124286	24.2
+@124580	71.92
+@124874	1M
+@125233	Model
+@125705	Providers
+@126810	Inkling 2 Small
+@127115	31
+@127407	$1.18
+@127702	21.0
+@127996	39.78
+@128290	1M
+@128657	Model
+@129137	Providers
+@130220	MiMo-V2.6-Pro
+@130523	30
+@130815	$0.26
+@131110	36.0
+@131404	42.88
+@131698	1M
+@132063	Model
+@132541	Providers
+@133827	Ling 3.1 Flash 1019
+@134136	30
+@134428	$3.19
+@134723	--
+@135015	--
+@135306	1M
+@135672	Model
+@136151	Providers
+@137236	MiniMax-M3.1-Flash
+@137544	29
+@137836	$0.49
+@138131	17.9
+@138425	52.59
+@138719	1M
+@139089	Model
+@139572	Providers
+@140657	Qwen3.8-Flash-Next
+@140965	29
+@141257	$0.57
+@141552	31.9
+@141846	79.52
+@142140	256k
+@142512	Model
+@142995	Providers
+@144080	Step 5 Preview
+@144384	29
+@144676	$2.35
+@144971	12.1
+@145265	20.44
+@145559	1M
+@145925	Model
+@146404	Providers
+@147499	JoyAI-VL-Preview
+@147805	28
+@148097	--
+@148389	--
+@148681	--
+@148972	1M
+@149334	Model
+@149809	Providers
+@151012	GPT-6 Luna
+@151074	Max
+@151853	28
+@152145	$0.15
+@152440	12.0
+@152734	64.26
+@153028	1M
+@153390	Model
+@153865	Providers
+@154943	GLM-5.3-Flash
+@155246	28
+@155538	$0.58
+@155833	39.4
+@156127	90.59
+@156421	1M
+@156786	Model
+@157264	Providers
+@158347	MiMo-V2.6-Flash
+@158652	27
+@158944	$0.13
+@159239	53.1
+@159533	34.31
+@159827	1M
+@160194	Model
+@160674	Providers
+@161879	Mistral Large 4
+@161946	High
+@162726	26
+@163018	$2.06
+@163313	22.8
+@163607	80.31
+@163901	1M
+@164268	Model
+@164748	Providers
+@165827	Muse Spark Open
+@165894	Xhigh
+@166196	25
+@166488	$2.02
+@166783	6.0
+@167076	9.99
+@167369	1M
+@167736	Model
+@168216	Providers
+@169304	Agnes 2.5 Pro Theta
+@169613	24
+@169905	$0.57
+@170200	24.1
+@170494	8.39
+@170787	1M
+@171158	Model
+@171642	Providers
+@172849	DeepSeek V4 Pro 0813
+@172921	Max
+@173700	23
+@173992	$1.77
+@174287	18.9
+@174581	56.67
+@174875	1M
+@175242	Model
+@175722	Providers
+@176996	Nanbeige4.3-33B
+@177301	20
+@177593	--
+@177885	--
+@178177	--
+@178468	524k
+@178837	Model
+@179317	Providers
+@180522	Qwen3.8 27B
+@180585	Xhigh
+@181366	20
+@181658	$3.53
+@181953	39.0
+@182247	132.75
+@182542	256k
+@182907	Model
+@183383	Providers
+@184673	JT-4.1 Flash 236B A21B
+@184985	19
+@185277	--
+@185569	--
+@185861	--
+@186152	262k
+@186528	Model
+@187015	Providers
+@188100	MiniMax-M3
+@188400	19
+@188692	$1.29
+@188987	16.7
+@189281	90.97
+@189575	1M
+@189937	Model
+@190412	Providers
+@191516	K2 Horizon 375B A23B
+@191826	18
+@192118	$0.00
+@192413	4.4
+@192706	14.73
+@193000	524k
+@193374	Model
+@193859	Providers
+@194950	Beam 1.0
+@195248	18
+@195540	$0.28
+@195835	2.1
+@196128	7.31
+@196421	1M
+@196788	Model
+@197268	Providers
+@198353	Solar Pro 4
+@198654	14
+@198946	$0.96
+@199241	72.3
+@199535	31.79
+@199829	512k
+@200194	Model
+@200670	Providers
+@201774	K2 Horizon 32B
+@202078	14
+@202370	--
+@202662	--
+@202954	--
+@203245	524k
+@203613	Model
+@204092	Providers
+@205196	K2 Horizon MoVA 36B A4B
+@205509	14
+@205801	--
+@206093	--
+@206385	--
+@206676	524k
+@207053	Model
+@207541	Providers
+@208624	Apodex 1.1
+@208924	14
+@209216	$0.76
+@209511	--
+@209803	--
+@210094	256k
+@210458	Model
+@210933	Providers
+@212016	Nemotron 3.5 Super VL
+@212327	14
+@212619	$0.48
+@212914	4.4
+@213207	12.73
+@213501	1M
+@213874	Model
+@214360	Providers
+@215585	Inkling
+@215644	Xhigh
+@216425	12
+@216717	$1.35
+@217012	8.0
+@217305	14.66
+@217599	1M
+@217958	Model
+@218430	Providers
+@219513	Nemotron 3 Ultra 550B A55B
+@219591	Reasoning
+@219897	12
+@220189	$2.21
+@220484	4.4
+@220777	7.45
+@221070	262k
+@221450	Model
+@221941	Providers
+@223024	Gemini 3.5 Flash-Lite
+@223335	12
+@223627	$0.69
+@223922	1.6
+@224215	4.76
+@224508	1M
+@224881	Model
+@225367	Providers
+@226471	K2 Horizon 7B
+@226774	11
+@227066	--
+@227358	--
+@227650	--
+@227941	524k
+@228308	Model
+@228786	Providers
+@229876	A.X-K2
+@230172	9
+@230463	--
+@230755	--
+@231047	--
+@231338	262k
+@231698	Model
+@232169	Providers
+@233273	K2 Horizon 3.7B
+@233578	8
+@233869	--
+@234161	--
+@234453	--
+@234744	524k
+@235113	Model
+@235593	Providers
+@236855	K-EXAONE 2.0
+@237157	8
+@237448	--
+@237740	--
+@238032	--
+@238323	262k
+@238689	Model
+@239166	Providers
+@240245	Muse Glimmer
+@240309	High
+@240610	6
+@240901	$0.18
+@241196	5.0
+@241489	19.50
+@241783	131k
+@242149	Model
+@242626	Providers
+@243709	Command A+
+@244009	6
+@244300	$0.00
+@244595	3.3
+@244888	22.83
+@245182	192k
+@245550	Model
+@246029	Providers
+@247117	LFM3-1.7B
+@247416	6
+@247707	$0.17
+@248002	11.2
+@248296	15.10
+@248590	262k
+@248953	Model
+@249427	Providers
+@250504	Granite 4.2 30B
+@250809	6
+@251100	--
+@251392	--
+@251684	--
+@251975	131k
+@252344	Model
+@252824	Providers
+@253907	Nemotron 3.5 Lightning
+@254219	6
+@254510	$0.31
+@254805	3.8
+@255098	15.07
+@255392	1M
+@255766	Model
+@256253	Providers
+@257330	Granite 4.2 8B
+@257634	5
+@257925	$0.0405
+@258222	9.7
+@258515	40.18
+@258809	131k
+@259177	Model
+@259656	Providers
+@260859	Gemma 4 E4B
+@260922	Reasoning
+@261707	5
+@261998	$0.0083
+@262295	4.3
+@262588	38.77
+@262882	128k
+@263247	Model
+@263723	Providers
+@264800	Granite 4.2 3B
+@265104	5
+@265395	--
+@265687	--
+@265979	--
+@266270	131k
+@266638	Model
+@267117	Providers
+@268202	Mistral Medium 3.5
+@268510	5
+@268801	$1.04
+@269096	4.6
+@269389	25.15
+@269683	256k
+@270055	Model
+@270538	Providers
+@271741	Gemma 4 31B
+@271804	Reasoning
+@272589	4
+@272880	--
+@273172	--
+@273464	78.89
+@273758	256k
+@274123	Model
+@274599	Providers
+@275804	Mistral Small 4
+@275871	Reasoning
+@276656	4
+@276947	$0.0399
+@277244	1.7
+@277537	13.27
+@277831	256k
+@278200	Model
+@278680	Providers
+@279883	gpt-oss-120b
+@279947	High
+@280727	4
+@281018	$0.35
+@281313	6.3
+@281606	9.92
+@281899	131k
+@282265	Model
+@282742	Providers
+@283825	North Mini Code
+@284130	3
+@284421	$0.00
+@284716	2.8
+@285009	5.49
+@285302	256k
+@285671	Model
+@286151	Providers
+@287255	K2 Horizon 0.9B
+@287560	3
+@287851	--
+@288143	--
+@288435	--
+@288726	131k
+@289095	Model
+@289575	Providers
+@290658	NVIDIA Nemotron 3 Nano 4B
+@290973	2
+@291264	--
+@291556	--
+@291848	--
+@292139	262k
+@292518	Model
+@293008	Providers
+@294096	LFM3-VL-2B
+@294396	2
+@294687	$0.12
+@294982	1.9
+@295275	6.09
+@295568	128k
+@295932	Model
+@296407	Providers
+@297697	JT-35B-Flash
+@297999	--
+@298291	--
+@298583	--
+@298875	--
+@299166	256k
+@299532	Model
+@300009	Providers
+@301094	Qwen3.5 Omni Plus
+@301401	--
+@301693	--
+@301985	--
+@302277	2.75
+@302570	256k
+@302941	Model
+@303423	Providers
+@304623	Nova 2.0 Omni
+@304688	Medium
+@305470	--
+@305762	--
+@306054	--
+@306346	--
+@306637	1M
+@307002	Model
+@307480	Providers
+@308685	Qwen3.5 122B A10B
+@308754	Non-reasoning
+@309543	--
+@309835	--
+@310127	--
+@310419	4.52
+@310712	262k
+@311083	Model
+@311565	Providers
+@312768	Gemma 4 12B
+@312831	Non-reasoning
+@313620	--
+@313912	--
+@314204	--
+@314496	--
+@314787	262k
+@315152	Model
+@315628	Providers
+@316711	Gemma 3 270M
+@317013	--
+@317305	--
+@317597	--
+@317889	--
+@318180	32k
+@318545	Model
+@319022	Providers
+@320227	Qwen3.5 2B
+@320289	Non-reasoning
+@321078	--
+@321370	--
+@321662	--
+@321954	--
+@322245	262k
+@322609	Model
+@323084	Providers
+@324169	Qwen3 Omni 30B A3B Instruct
+@324486	--
+@324778	--
+@325070	--
+@325362	1.15
+@325655	66k
+@326035	Model
+@326527	Providers
+@327727	Nova 2.0 Pro Preview
+@327799	Medium
+@328581	--
+@328873	--
+@329165	--
+@329457	16.81
+@329751	256k
+@330125	Model
+@330610	Providers
+@331815	Qwen3.5 397B A17B
+@331884	Reasoning
+@332669	--
+@332961	--
+@333253	--
+@333545	40.18
+@333839	262k
+@334210	Model
+@334692	Providers
+@335895	gpt-oss-20b
+@335958	Low
+@336737	--
+@337029	--
+@337321	--
+@337613	2.24
+@337906	131k
+@338271	Model
+@338747	Providers
+@339830	o3
+@340122	--
+@340414	--
+@340706	--
+@340998	5.55
+@341291	200k
+@341647	Model
+@342114	Providers
+@343191	Granite 4.0 Micro
+@343498	--
+@343790	--
+@344082	--
+@344374	--
+@344665	128k
+@345036	Model
+@345518	Providers
+@346723	Qwen3.5 9B
+@346785	Non-reasoning
+@347574	--
+@347866	--
+@348158	--
+@348450	2.07
+@348743	262k
+@349107	Model
+@349582	Providers
+@350993	Hermes 4 - Llama-3.1 70B
+@351069	Non-reasoning
+@351858	--
+@352150	--
+@352442	--
+@352734	--
+@353025	128k
+@353401	Model
+@353888	Providers
+@355091	NVIDIA Nemotron 3 Nano 30B A3B
+@355173	Non-reasoning
+@355962	--
+@356254	--
+@356546	--
+@356838	0.87
+@357131	1M
+@357513	Model
+@358008	Providers
+@359093	Qwen3 Next 80B A3B Instruct
+@359410	--
+@359702	--
+@359994	--
+@360286	1.20
+@360579	262k
+@360960	Model
+@361452	Providers
+@362541	Phi-4 Multimodal Instruct
+@362856	--
+@363148	--
+@363440	--
+@363732	0.63
+@364025	128k
+@364395	Model
+@364876	Providers
+@366079	NVIDIA Nemotron Nano 9B V2
+@366157	Non-reasoning
+@366946	--
+@367238	--
+@367530	--
+@367822	1.12
+@368115	131k
+@368495	Model
+@368986	Providers
+@370073	G9v3-3B
+@370370	--
+@370662	--
+@370954	--
+@371246	--
+@371537	131k
+@371898	Model
+@372370	Providers
+@373575	Qwen3.5 4B
+@373637	Non-reasoning
+@374426	--
+@374718	--
+@375010	--
+@375302	1.55
+@375595	262k
+@375959	Model
+@376434	Providers
+@377530	Olmo 3 7B Think
+@377835	--
+@378127	--
+@378419	--
+@378711	--
+@379002	66k
+@379370	Model
+@379850	Providers
+@381115	HyperCLOVA X SEED Think (32B)
+@381434	--
+@381726	--
+@382018	--
+@382310	--
+@382601	128k
+@382982	Model
+@383474	Providers
+@384584	HyperNova 60B 2605
+@384654	High, Based on gpt-oss-120b
+@384978	--
+@385270	--
+@385562	--
+@385854	--
+@386145	131k
+@386512	Model
+@386990	Providers
+@388070	Nova Micro
+@388370	--
+@388662	--
+@388954	--
+@389246	1.26
+@389539	130k
+@389903	Model
+@390378	Providers
+@391760	EXAONE 4.5 33B
+@391826	Non-reasoning
+@392615	--
+@392907	--
+@393199	--
+@393491	--
+@393782	262k
+@394150	Model
+@394629	Providers
+@395730	INTELLECT-3
+@395793	Based on GLM-4.5-Air
+@396110	--
+@396402	--
+@396694	--
+@396986	--
+@397277	131k
+@397642	Model
+@398118	Providers
+@399214	Olmo 3.1 32B Think
+@399522	--
+@399814	--
+@400106	--
+@400398	--
+@400689	66k
+@401060	Model
+@401543	Providers
+@402624	Nex-N2-Pro
+@402686	Based on Qwen3.5-397B-A17B
+@403009	--
+@403301	--
+@403593	--
+@403885	--
+@404176	262k
+@404540	Model
+@405015	Providers
+@406103	LFM2.5-VL-1.6B
+@406407	--
+@406699	--
+@406991	--
+@407283	--
+@407574	32k
+@407941	Model
+@408420	Providers
+@409710	JT-MINI
+@410007	--
+@410299	--
+@410591	--
+@410883	--
+@411174	128k
+@411535	Model
+@412007	Providers
+@413103	Molmo2-8B
+@413402	--
+@413694	--
+@413986	--
+@414278	--
+@414569	37k
+@414931	Model
+@415405	Providers
+@416610	Qwen3.5 0.8B
+@416674	Non-reasoning
+@417463	--
+@417755	--
+@418047	--
+@418339	--
+@418630	262k
+@418996	Model
+@419473	Providers
+@420759	Ling-3.0-flash-VL
+@421066	--
+@421358	--
+@421650	--
+@421942	--
+@422233	262k
+@422604	Model
+@423086	Providers
+@424171	MiniCPM-V 4.6 1.3B
+@424479	--
+@424771	--
+@425063	--
+@425355	--
+@425646	262k
+@426018	Model
+@426501	Providers
+@427584	Sarvam 105B
+@427647	High
+@427948	--
+@428240	--
+@428532	--
+@428824	9.58
+@429117	128k
+@429482	Model
+@429958	Providers
+@431037	Llama 3.1 Instruct 405B
+@431350	--
+@431642	--
+@431934	--
+@432226	--
+@432517	128k
+@432894	Model
+@433382	Providers
+@434668	Ring-flash-2.0
+@434972	--
+@435264	--
+@435556	--
+@435848	--
+@436139	128k
+@436507	Model
+@436986	Providers
+@438074	LFM2.5-1.2B-Instruct
+@438384	--
+@438676	--
+@438968	--
+@439260	--
+@439551	32k
+@439924	Model
+@440409	Providers
+@441727	Apertus 70B Instruct
+@442037	--
+@442329	--
+@442621	--
+@442913	--
+@443204	66k
+@443577	Model
+@444062	Providers
+@445156	Doubao Seed Code
+@445462	--
+@445754	--
+@446046	--
+@446338	--
+@446629	256k
+@446999	Model
+@447480	Providers
+@448557	Granite 4.0 350M
+@448863	--
+@449155	--
+@449447	--
+@449739	--
+@450030	33k
+@450399	Model
+@450880	Providers
+@451963	Astra for Law 6.2
+@452032	Max
+@452332	--
+@452624	--
+@452916	--
+@453208	--
+@453499	1M
+@453868	Model
+@454350	Providers
+@455608	Kimi Linear 48B A3B Instruct
+@455926	--
+@456218	--
+@456510	--
+@456802	--
+@457093	1M
+@457473	Model
+@457966	Providers
+@459051	Solar Open 100B
+@459118	Reasoning
+@459424	--
+@459716	--
+@460008	--
+@460300	--
+@460591	128k
+@460960	Model
+@461440	Providers
+@462523	GPT-5.3 Codex
+@462588	Xhigh
+@462890	--
+@463182	--
+@463474	--
+@463766	37.78
+@464060	400k
+@464427	Model
+@464905	Providers
+@465993	LFM2.5-1.2B-Thinking
+@466303	--
+@466595	--
+@466887	--
+@467179	--
+@467470	32k
+@467843	Model
+@468328	Providers
+@469413	LongCat 2.0
+@469714	--
+@470006	--
+@470298	--
+@470590	49.34
+@470884	1M
+@471247	Model
+@471723	Providers
+@472819	Tri-21B-Think
+@473122	--
+@473414	--
+@473706	--
+@473998	--
+@474289	32k
+@474660	Model
+@475143	Providers
+@476220	Granite 4.0 H Small
+@476529	--
+@476821	--
+@477113	--
+@477405	--
+@477696	128k
+@478069	Model
+@478553	Providers
+@479632	Llama 3.2 Instruct 11B (Vision)
+@479953	--
+@480245	--
+@480537	--
+@480829	5.65
+@481122	128k
+@481505	Model
+@481999	Providers
+@483084	LongCat Flash Lite
+@483392	--
+@483684	--
+@483976	--
+@484268	--
+@484559	256k
+@484931	Model
+@485414	Providers
+@486497	Nemotron 3.5 Bolt E4B 4GB
+@486574	Reasoning
+@486880	--
+@487172	--
+@487464	--
+@487756	--
+@488047	131k
+@488426	Model
+@488916	Providers
+@490116	Nova 2.0 Lite
+@490181	High
+@490961	--
+@491253	--
+@491545	--
+@491837	26.75
+@492131	1M
+@492496	Model
+@492974	Providers
+@494059	Solar Mini 4
+@494361	--
+@494653	--
+@494945	--
+@495237	33.29
+@495531	1M
+@495894	Model
+@496370	Providers
+@497455	MiniCPM5-2B
+@497756	--
+@498048	--
+@498340	--
+@498632	--
+@498923	131k
+@499288	Model
+@499764	Providers
+@500858	Motif-2-12.7B-Reasoning
+@501171	--
+@501463	--
+@501755	--
+@502047	--
+@502338	128k
+@502715	Model
+@503203	Providers
+@504408	Qwen3.6 35B A3B
+@504475	Non-reasoning
+@505264	--
+@505556	--
+@505848	--
+@506140	3.23
+@506433	262k
+@506802	Model
+@507282	Providers
+@508367	Ministral 3 3B
+@508671	--
+@508963	--
+@509255	--
+@509547	1.83
+@509840	256k
+@510208	Model
+@510687	Providers
+@511973	Ling-3.0-flash-Fin
+@512281	--
+@512573	--
+@512865	--
+@513157	--
+@513448	262k
+@513820	Model
+@514303	Providers
+@515506	Gemma 4 26B A4B
+@515573	Reasoning
+@516358	--
+@516650	--
+@516942	--
+@517234	31.91
+@517528	256k
+@517897	Model
+@518377	Providers
+@519580	NVIDIA Nemotron Nano 12B v2 VL
+@519662	Reasoning
+@520447	--
+@520739	--
+@521031	--
+@521323	--
+@521614	128k
+@521998	Model
+@522493	Providers
+@523578	Qwen3.5 Omni Flash
+@523886	--
+@524178	--
+@524470	--
+@524762	2.92
+@525055	256k
+@525427	Model
+@525910	Providers
+@526995	Magistral Small 1.2
+@527304	--
+@527596	--
+@527888	--
+@528180	4.12
+@528473	128k
+@528847	Model
+@529332	Providers
+@530417	Ministral 3 14B
+@530722	--
+@531014	--
+@531306	--
+@531598	2.35
+@531891	256k
+@532260	Model
+@532740	Providers
+@533943	Gemma 4 E2B
+@534006	Non-reasoning
+@534795	--
+@535087	--
+@535379	--
+@535671	--
+@535962	128k
+@536327	Model
+@536803	Providers
+@537886	Sarvam 30B
+@537948	High
+@538249	--
+@538541	--
+@538833	--
+@539125	--
+@539416	66k
+@539779	Model
+@540254	Providers
+@541347	Mercury 2.5
+@541648	--
+@541940	--
+@542232	--
+@542524	2.32
+@542817	260k
+@543182	Model
+@543658	Providers
+@544745	DeepSeek V4 Flash Vision
+@544821	Max
+@545121	--
+@545413	--
+@545705	--
+@545997	40.46
+@546291	1M
+@546667	Model
+@547156	Providers
+@548361	MiniCPM5-1B
+@548424	Reasoning
+@549209	--
+@549501	--
+@549793	--
+@550085	--
+@550376	128k
+@550741	Model
+@551217	Providers
+@552301	Jamba 1.7 Large
+@552606	--
+@552898	--
+@553190	--
+@553482	--
+@553773	256k
+@554142	Model
+@554622	Providers
+@555705	Nemotron 3.5 Bolt 74B-A9B
+@556020	--
+@556312	--
+@556604	--
+@556896	--
+@557187	262k
+@557566	Model
+@558056	Providers
+@559330	Nanbeige4.1-3B
+@559634	--
+@559926	--
+@560218	--
+@560510	--
+@560801	256k
+@561169	Model
+@561648	Providers
+@562733	Solar Open2 250B
+@563039	--
+@563331	--
+@563623	--
+@563915	--
+@564206	1M
+@564574	Model
+@565055	Providers
+@566341	Ling 3.0 Tiny
+@566644	--
+@566936	--
+@567228	--
+@567520	14.66
+@567814	262k
+@568181	Model
+@568659	Providers
+@569744	Celeris-1
+@570043	--
+@570335	--
+@570627	--
+@570919	1.27
+@571212	131k
+@571575	Model
+@572049	Providers
+@573132	Tiny Aya Global
+@573437	--
+@573729	--
+@574021	--
+@574313	0.19
+@574606	8k
+@574973	Model
+@575453	Providers
+@576835	Exaone 4.0 1.2B
+@576902	Non-reasoning
+@577691	--
+@577983	--
+@578275	--
+@578567	--
+@578858	64k
+@579226	Model
+@579706	Providers
+@581117	Hermes 4 - Llama-3.1 405B
+@581194	Reasoning
+@581979	--
+@582271	--
+@582563	--
+@582855	24.75
+@583149	128k
+@583526	Model
+@584014	Providers
+@585099	Magistral Medium 1.2
+@585409	--
+@585701	--
+@585993	--
+@586285	--
+@586576	128k
+@586951	Model
+@587437	Providers
+@588755	Apertus 8B Instruct
+@589064	--
+@589356	--
+@589648	--
+@589940	--
+@590231	66k
+@590603	Model
+@591087	Providers
+@592170	Nemotron 3 Nano Omni 30B A3B Reasoning
+@592498	--
+@592790	--
+@593082	--
+@593374	--
+@593665	256k
+@594047	Model
+@594540	Providers
+@595798	Kimi K2.7 Code
+@596102	--
+@596394	--
+@596686	--
+@596978	34.19
+@597272	256k
+@597640	Model
+@598119	Providers
+@599204	Qwen3.8 2.4T A95B
+@599511	--
+@599803	--
+@600095	--
+@600387	115.13
+@600682	262k
+@601053	Model
+@601535	Providers
+@602631	Olmo 3 7B Instruct
+@602939	--
+@603231	--
+@603523	--
+@603815	--
+@604106	66k
+@604477	Model
+@604960	Providers
+@606039	Llama 4 Maverick
+@606345	--
+@606637	--
+@606929	--
+@607221	1.28
+@607514	1M
+@607882	Model
+@608363	Providers
+@609446	GPT-6 Sol
+@609507	Daybreak Blue, max
+@609822	--
+@610114	--
+@610406	--
+@610698	--
+@610989	1M
+@611364	Model
+@611852	Providers
+@612948	Olmo 3.1 32B Instruct
+@613259	--
+@613551	--
+@613843	--
+@614135	--
+@614426	66k
+@614800	Model
+@615286	Providers
+@616371	Ministral 3 8B
+@616675	--
+@616967	--
+@617259	--
+@617551	1.94
+@617844	256k
+@618212	Model
+@618691	Providers
+@619770	Llama 3.3 Instruct 70B
+@620082	--
+@620374	--
+@620666	--
+@620958	2.19
+@621251	128k
+@621627	Model
+@622114	Providers
+@623197	Nemotron Cascade 2 30B A3B
+@623513	--
+@623805	--
+@624097	--
+@624389	--
+@624680	1M
+@625058	Model
+@625549	Providers
+@626640	R1 1776
+@626937	--
+@627229	--
+@627521	--
+@627813	--
+@628104	128k
+@628465	Model
+@628937	Providers
+@630016	Llama 3.2 Instruct 90B (Vision)
+@630337	--
+@630629	--
+@630921	--
+@631213	--
+@631504	128k
+@631887	Model
+@632381	Providers
+@633470	Phi-4 Mini Instruct
+@633779	--
+@634071	--
+@634363	--
+@634655	4.68
+@634948	128k
+@635312	Model
+@635787	Providers
+@636870	Gemini 3 Deep Think
+@637179	--
+@637471	--
+@637763	--
+@638055	--
+@638346	128k
+@638719	Model
+@639203	Providers
+@640284	ERNIE 5.0 Thinking Preview
+@640600	--
+@640892	--
+@641184	--
+@641476	--
+@641767	128k
+@642147	Model
+@642638	Providers
+@643715	Granite 4.0 H 350M
+@644023	--
+@644315	--
+@644607	--
+@644899	--
+@645190	33k
+@645561	Model
+@646044	Providers
+@647135	Apriel-v1.6-15B-Thinker
+@647448	--
+@647740	--
+@648032	--
+@648324	--
+@648615	128k
+@648992	Model
+@649480	Providers
+@650565	Qwen3.7 Plus
+@650867	--
+@651159	--
+@651451	--
+@651743	46.91
+@652037	1M
+@652401	Model
+@652878	Providers
+@654169	DeepHermes 3 - Mistral 24B Preview
+@654255	Non-reasoning
+@654565	--
+@654857	--
+@655149	--
+@655441	--
+@655732	32k
+@656117	Model
+@656614	Providers
+@657699	Step3 VL 10B
+@658001	--
+@658293	--
+@658585	--
+@658877	--
+@659168	66k
+@659533	Model
+@660010	Providers
+@661089	Llama 4 Scout
+@661392	--
+@661684	--
+@661976	--
+@662268	1.13
+@662561	10M
+@662927	Model
+@663405	Providers
+@664486	ERNIE 4.5 300B A47B
+@664795	--
+@665087	--
+@665379	--
+@665671	--
+@665962	131k
+@666335	Model
+@666819	Providers
+@667915	Molmo 7B-D
+@668215	--
+@668507	--
+@668799	--
+@669091	--
+@669382	4k
+@669744	Model
+@670219	Providers
+@671313	Motif 3
+@671610	--
+@671902	--
+@672194	--
+@672486	--
+@672777	262k
+@673138	Model
+@673610	Providers
+@674694	Jamba 1.7 Mini
+@674998	--
+@675290	--
+@675582	--
+@675874	--
+@676165	258k
+@676533	Model
+@677012	Providers
+@678096	Trinity Large Thinking
+@678408	--
+@678700	--
+@678992	--
+@679284	--
+@679575	512k
+@679951	Model
+@680438	Providers
+@681729	DeepHermes 3 - Llama-3.1 8B Preview
+@681816	Non-reasoning
+@682126	--
+@682418	--
+@682710	--
+@683002	--
+@683293	128k
+@683680	Model
+@684178	Providers
+@685263	Qwen3 Omni 30B A3B (Reasoning)
+@685583	--
+@685875	--
+@686167	--
+@686459	28.44
+@686753	66k
+@687124	Model
+@687607	Providers
+@688690	Gemini 3.1 Pro Preview
+@689002	--
+@689294	--
+@689586	--
+@689878	15.04
+@690172	1M
+@690546	Model
+@691033	Providers
+@692120	G9v3-39A5B
+@692420	--
+@692712	--
+@693004	--
+@693296	--
+@693587	131k
+@693951	Model
+@694426	Providers
+@695509	DiffusionGemma 26B A4B
+@695821	--
+@696113	--
+@696405	--
+@696697	--
+@696988	256k
+@697364	Model
+@697851	Providers
+@698934	GPT-5.5 Instant (June 2026)
+@699251	--
+@699543	--
+@699835	--
+@700127	1.76
+@700420	400k
+@700795	Model
+@701281	Providers
+@702362	Falcon-H1R-7B
+@702665	--
+@702957	--
+@703249	--
+@703541	--
+@703832	256k
+@704199	Model
+@704677	Providers
+@705762	Qwen3 Next 80B A3B (Reasoning)
+@706082	--
+@706374	--
+@706666	--
+@706958	--
+@707249	262k
+@707621	Model
+@708104	Providers
+@709187	Llama 3.1 Nemotron Ultra 253B v1
+@709271	Reasoning
+@709577	--
+@709869	--
+@710161	--
+@710453	--
+@710744	128k
+@711130	Model
+@711627	Providers
+@712704	Granite 4.0 H 1B
+@713010	--
+@713302	--
+@713594	--
+@713886	--
+@714177	128k
+@714552	Model
+@715038	Providers
+@716120	Reka Flash 3
+@716422	--
+@716714	--
+@717006	--
+@717298	9.39
+@717591	128k
+@717957	Model
+@718434	Providers
+@719726	Mi:dm K 2.5 Pro
+@720031	--
+@720323	--
+@720615	--
+@720907	--
+@721198	128k
+@721573	Model
+@722059	Providers
+@723147	LFM2.5-2.6B
+@723448	--
+@723740	--
+@724032	--
+@724324	--
+@724615	128k
+@724980	Model
+@725456	Providers
+@726544	LFM2.5-8B-A1B
+@726847	--
+@727139	--
+@727431	--
+@727723	--
+@728014	33k
+@728380	Model
+@728858	Providers
+@729941	GPT-5.5 Pro
+@730004	Xhigh
+@730306	--
+@730598	--
+@730890	--
+@731182	--
+@731473	922k
+@731838	Model
+@732314	Providers
+@733394	Nova Premier
+@733696	--
+@733988	--
+@734280	--
+@734572	--
+@734863	1M
+@735227	Model
+@735704	Providers
+@736987	Cogito v2.1
+@737050	Reasoning
+@737356	--
+@737648	--
+@737940	--
+@738232	--
+@738523	128k
+@738888	Model
+@739364	Providers
+@740650	Ring-2.6-1T
+@740951	--
+@741243	--
+@741535	--
+@741827	--
+@742118	262k
+@742483	Model
+@742959	Providers
+@744048	Phi-4
+@744343	--
+@744635	--
+@744927	--
+@745219	7.23
+@745512	16k
+@745870	Model
+@746340	Providers
+@747428	Agnes 2.5 Pro Beta
+@747736	--
+@748028	--
+@748320	--
+@748612	--
+@748903	1M
+@749273	Model
+@749756	Providers
+@750840	Jamba Reasoning 3B
+@751148	--
+@751440	--
+@751732	--
+@752024	--
+@752315	262k
+@752687	Model
+@753170	Providers
+@754280	Quasar 438B
+@754343	Max, Based on GLM-5.2
+@754661	--
+@754953	--
+@755245	--
+@755537	--
+@755828	1M
+@756191	Model
+@756667	Providers
+@757755	LFM2 24B A2B
+@758057	--
+@758349	--
+@758641	--
+@758933	--
+@759224	33k
+@759589	Model
+@760066	Providers
+@761151	KAT Coder Pro V2
+@761457	--
+@761749	--
+@762041	--
+@762333	--
+@762624	256k
+@762994	Model
+@763475	Providers
+@764560	Qwen3 Coder Next
+@764866	--
+@765158	--
+@765450	--
+@765742	1.55
+@766035	256k
+@766405	Model
+@766886	Providers
+@767295	Key definitions
+@769072	Context Window
+@770310	Maximum number of combined input & output tokens. Output tokens commonly have a significantly lower limit (varied by model).
+@770923	11
+@770933	more notes
+@771031	Frequently Asked Questions
+@771651	Which AI model ranks #1 on the LLM Leaderboard?
+@772853	Claude Fable 5.2 (Max, Default Fallback) currently ranks #1 on the Artificial Analysis LLM Leaderboard with an Intelligence Index score of 65, out of 125 models ranked.
+@773546	What are the top models on the LLM Leaderboard?
+@774748	The top models by Intelligence Index are: 1. Claude Fable 5.2 (Max, Default Fallback) (65), 2. Claude Fable 5.2 (Xhigh, Default Fallback) (62), 3. GPT-6.2 Astra (Max) (62), 4. Claude Fable 5.2 (High, Default Fallback) (62), 5. GPT-6.2 Astra (Xhigh) (62).
+@775527	Which is the fastest AI model?
+@776712	GPT-6 Luna (Low) is the fastest, with the lowest time per task at 0.6 minutes per Intelligence Index task, followed by GPT-6.1 Terra (Low) (1.3 min) and Gemini 4 Hydrogen (Low) (1.5 min). Lower is better.
+@777441	Which AI model is the most affordable?
+@778634	K2 Horizon 375B A23B has the lowest cost per Intelligence Index task at $0.00, followed by Command A+ ($0.00) and North Mini Code ($0.00).
+@779297	Which is the best open weights model on the leaderboard?
+@780508	Kimi K3.1 Pro is the highest-ranked open weights model with an Intelligence Index score of 46. There are 54 open weights models out of 125 total on the leaderboard.
+@781197	What are the top open weights models on the leaderboard?
+@782408	The top open weights models by Intelligence Index are: 1. Kimi K3.1 Pro (46), 2. DeepSeek V4.1 Flash 1017 (Max) (33), 3. GLM-5.3 (Max) (32).
+@783073	Which is the best reasoning model on the leaderboard?
+@784281	Claude Fable 5.2 (Max, Default Fallback) leads among 120 reasoning models with an Intelligence Index score of 65. Reasoning models use extended thinking to solve complex problems before responding.
+@785003	How do I filter models on the leaderboard?
+@786200	The leaderboard includes filters to narrow results by model type (reasoning vs non-reasoning), openness (open weights vs proprietary), and other criteria.
+@786879	Where can I see more detailed metrics for a model?
+@788084	Click on any model name in the leaderboard to visit its dedicated comparison page with detailed charts covering intelligence, pricing, speed, latency, and more. You can also compare API providers for each model.
+@788362	View all models
+@793230	Artificial Analysis
+@793387	Get notified about new articles
+@793737	Email address
+@794539	Subscribe
+@794831	Artificial Analysis
+@795034	Explore
+@795150	LLM Leaderboard
+@795249	Image Arena
+@795344	Video Arena
+@795448	AI Agents
+@795541	Evaluations
+@795687	Products
+@795791	Optima
+@795880	MicroEvals
+@795979	Model Recommender
+@796084	Data Playground
+@796187	Image Lab
+@796331	Company
+@796433	About
+@796522	Methodology
+@796613	Contact
+@796701	Articles
+@796789	Careers
+@797523	X
+@798569	LinkedIn
+@799293	YouTube
+@803380	Rednote
+@808152	Discord
+@808281	©
+@808291	2026
+@808312	Artificial Analysis
+@808432	Terms of Use
+@808638	Data Platform Terms
+@808760	Privacy Policy
+@811481	English

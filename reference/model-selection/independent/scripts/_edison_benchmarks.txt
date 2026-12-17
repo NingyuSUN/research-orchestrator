@@ -1,0 +1,30 @@
+@227	Benchmarks — Edison Advances
+@1817	Research
+@1898	Benchmarks
+@2020	Models
+@3137	Benchmarks
+@3221	One of Edison Scientific’s continued objectives is to meaningfully measure progress toward automating scientific discovery. We do this to measure the frontier of capabilities - not only to inform development  of our own agents like Kosmos, but also to provide the field at large with better instruments to make progress. We do this by building and releasing benchmarks that reflect how science is actually done. You’ll find those benchmarks and performance on frontier models published here.
+@4162	BixBench3
+@4287	→
+@4396	Benchmarking AI agents on research-study-scale computational biology tasks
+@4642	1
+@4650	sub-benchmarks
+@4742	20
+@4751	models
+@4835	20
+@4844	runs
+@4880	updated
+@4951	2026-10-16
+@5323	LABBench2
+@5448	→
+@5557	Real-world capabilities of AI systems on scientific research tasks.
+@5796	15
+@5805	sub-benchmarks
+@5897	9
+@5905	models
+@5989	201
+@5999	runs
+@6035	updated
+@6106	2026-03-23
+@6343	Edison Scientific
+@6464	edisonscientific.com →

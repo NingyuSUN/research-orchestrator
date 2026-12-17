@@ -1,0 +1,26 @@
+{
+  "goal": "Review the example project-memory implementation in the working directory and write a phased plan. Trace how decisions, artifacts, and evidence references flow from ingestion to a manager brief. Assess isolated fixtures for a second host and compare a shared store with decision-layer export and import. Identify gaps using file and function references. Keep the assessment read-only.",
+  "acceptance": [
+    "Every statement about what exists names the file and function or the document section it comes from",
+    "Each element of the target (every source, every node type, handoffs, shared tools) is marked as present, partly present or absent, with the evidence",
+    "The plan does not modify the live database schema or the installed hooks in its first phase, or says explicitly why it must",
+    "Each phase states how it is tested in isolation from the live state directory",
+    "The second-host plan states its assumptions and identifies what needs testing",
+    "Decisions for the owner are listed separately from recommendations",
+    "It says plainly what could not be established"
+  ],
+  "inputs": [
+    "README.md",
+    "PROJECT_INDEX.md",
+    "ROUND_RECORD.md",
+    "network_update.py",
+    "test_network_update.py",
+    "hooks/HOOK_CONTRACT.md",
+    "hooks/hook_adapter.py",
+    "hooks/projects.json",
+    "guard/README.md",
+    "collectors/README.md"
+  ],
+  "difficulty": "hard",
+  "tier": "deep"
+}

@@ -1,0 +1,423 @@
+@2250	AI Model Leaderboards & Benchmarks | Scale Labs
+@7917	[PAPERS]
+@8068	[BLOG]
+@8195	[LEADERBOARDS]
+@8713	⌘K
+@9281	⌘K
+@9979	[LEADERBOARDS]
+@10187	Testing the limits of AI.
+@10291	Benchmarks for frontier, agentic, and safety capabilities
+@10815	Start Exploring
+@11303	Benchmarks
+@11378	20+
+@11453	Including benchmarks on agentic coding, frontier reasoning, and safety alignment.
+@11711	Models evaluated
+@11792	100+
+@11868	From leading AI labs including OpenAI, Anthropic, Google, Meta, and open-source contributors.
+@13080	All
+@13747	Agentic
+@14416	Safety
+@15088	Frontier
+@15950	Humanity's Sixth Sense
+@16050	HSS, in partnership with Elorian, is a benchmark for intuitive visual reasoning across diverse image and video inputs.
+@16506	1
+@16820	Gemini 4 Carbon (high)
+@17152	NEW
+@17282	71.10
+@17325	±
+@17334	3.60
+@18322	2
+@18636	Claude Fable 5.2 (max)
+@18968	NEW
+@19098	59.50
+@19141	±
+@19150	3.80
+@20138	3
+@20452	Gemini-4-Argon (high)
+@20783	NEW
+@20913	55.40
+@20956	±
+@20965	4.20
+@21801	View Full Ranking
+@21846	→
+@22221	DistressBench
+@22307	We introduce DistressBench, designed to measure the quality of crisis support a model delivers.
+@22740	1
+@23054	muse-spark-1.2
+@23192	88.39
+@23235	±
+@23244	0.93
+@24232	2
+@24546	muse-spark-open
+@24871	NEW
+@25001	87.74
+@25044	±
+@25053	1.03
+@26041	3
+@26355	muse-wonder-1.0
+@26680	NEW
+@26810	85.89
+@26853	±
+@26862	1.05
+@27697	View Full Ranking
+@27742	→
+@28115	Humanity's Last Exam (Diamond)
+@28223	Challenging LLMs at the frontier of human knowledge
+@28612	1
+@28926	claude-fable-5-2
+@29252	NEW
+@29382	72.40
+@29425	±
+@29434	2.80
+@30422	2
+@30908	gpt-6-astra
+@31449	60.60
+@31492	±
+@31501	3.00
+@32489	3
+@32979	claude-opus-5-5
+@33524	55.00
+@33567	±
+@33576	3.10
+@34411	View Full Ranking
+@34456	→
+@34836	DrugDiscoveryBench
+@34927	DrugDiscoveryBench: 82 expert-curated tasks evaluating how reliably frontier coding agents perform the computational work of early-stage drug discovery.
+@35417	1
+@35731	Gemini 4 Carbon (mini-swe-agent) high
+@36078	NEW
+@36208	71.50
+@36251	±
+@36260	2.10
+@37248	2
+@37562	Gemini 4 Hydrogen (mini-swe-agent) high
+@37911	NEW
+@38041	69.10
+@38084	±
+@38093	3.50
+@39081	3
+@39395	GPT 6 Astra (mini-SWE-agent) max
+@39737	NEW
+@39867	68.70
+@39910	±
+@39919	2.50
+@40754	View Full Ranking
+@40799	→
+@41164	HiL-Bench (Human-in-Loop Benchmark)
+@41272	Evaluates whether agents recognize information gaps and ask targeted clarifying questions.
+@41700	1
+@42014	Claude Fable 5.2 (*public set only)
+@42359	NEW
+@42489	80.00
+@42532	±
+@42541	4.95
+@43530	2
+@43844	Muse Wonder 1.0
+@43983	79.67
+@44026	±
+@44035	4.17
+@45023	3
+@45337	GPT 6.1 Terra
+@45474	68.00
+@45517	±
+@45526	5.02
+@46362	View Full Ranking
+@46407	→
+@46778	MCP Atlas
+@46860	Evaluating real-world tool use through the Model Context Protocol (MCP)
+@47269	1
+@47583	Gemini-4-Argon
+@47907	NEW
+@48037	90.70
+@48080	±
+@48089	1.80
+@49077	2
+@49391	Muse Spark 1.1
+@49529	88.10
+@49572	±
+@49581	1.95
+@50569	3
+@50883	Fable 5.1
+@51016	87.20
+@51059	±
+@51068	2.05
+@51903	View Full Ranking
+@51948	→
+@52592	SWE-Bench Pro V2
+@52681	Evaluating long-horizon software engineering tasks in public open source repositories
+@54032	Full
+@54759	HARD
+@55640	1
+@55954	Opus 5 (Claude Code) xhigh
+@56104	99.40
+@56147	±
+@56156	0.40
+@57144	2
+@57458	Gemini 4 Argon (mini-swe-agent) high
+@57804	NEW
+@57934	99.22
+@57977	±
+@57986	0.45
+@58974	2
+@59288	Fable 5.1 (Claude Code) high
+@59440	99.10
+@59483	±
+@59492	0.50
+@60958	1
+@61272	Opus 5 (Claude Code) xhigh
+@61422	98.00
+@62022	2
+@62336	Fable 5.1 (Claude Code) high
+@62488	92.20
+@63088	3
+@63402	Gemini 4 Argon (mini-swe-agent) high
+@63748	NEW
+@63878	92.16
+@64337	View Full Ranking
+@64382	→
+@65013	SWE Atlas
+@65095	SWE Atlas evaluates coding agents on codebase comprehension, test writing and refactoring
+@66447	Overall
+@67178	QnA
+@67921	Test Writing
+@68673	Refactoring
+@69595	1
+@69909	Fable 5.2
+@70228	NEW
+@70358	80.55
+@70401	±
+@70410	4.80
+@71399	2
+@71713	Opus 5.5
+@71845	77.45
+@71888	±
+@71897	5.05
+@72886	3
+@73200	Fable 5.1
+@73333	76.45
+@73376	±
+@73385	5.16
+@74822	1
+@75136	Fable 5.2
+@75455	NEW
+@75585	83.87
+@75628	±
+@75637	6.56
+@76626	2
+@76940	Qwen 3.8 Max
+@77262	NEW
+@77392	81.45
+@77435	±
+@77444	6.94
+@78433	3
+@78747	Fable 5.1
+@78880	79.03
+@78923	±
+@78932	7.27
+@80385	1
+@80699	Fable 5.1
+@80832	78.89
+@80875	±
+@80884	8.60
+@81873	2
+@82187	Gemini 4 Argon
+@82325	77.78
+@82368	±
+@82377	8.76
+@83366	3
+@83680	Opus 5.5
+@83812	77.78
+@83855	±
+@83864	8.76
+@85317	1
+@85631	Fable 5.2
+@85950	NEW
+@86080	80.00
+@86123	±
+@86132	9.61
+@87121	2
+@87435	Opus 5.5
+@87567	77.14
+@87610	±
+@87619	10.08
+@88609	3
+@88923	GPT-6 Astra
+@89058	71.43
+@89101	±
+@89110	10.85
+@89959	View Full Ranking
+@90004	→
+@90644	AudioMultiChallenge
+@90736	Evaluating spoken dialogue systems in multi-turn interaction
+@92062	Text Output
+@92801	Audio Output
+@93718	1
+@94032	gemini-3.8-flash (high)
+@94365	NEW
+@94495	60.40
+@94538	±
+@94547	4.49
+@95536	2
+@95850	salesforce-sov-omni-1
+@96181	NEW
+@96311	59.69
+@96354	±
+@96363	4.13
+@97352	3
+@97666	gemini-4-argon (high)
+@97997	NEW
+@98127	58.41
+@98170	±
+@98179	4.53
+@99620	1
+@99934	gpt-realtime-2 (xHigh)
+@100080	48.45
+@100123	±
+@100132	4.59
+@101121	2
+@101435	tml-interaction-small
+@101580	43.36
+@101623	±
+@101632	4.55
+@102621	3
+@102935	gpt-realtime-2
+@103073	37.61
+@103116	±
+@103125	4.45
+@103973	View Full Ranking
+@104018	→
+@104670	Professional Reasoning Benchmark
+@104775	Evaluating Professional Reasoning in Finance and Legal Practice
+@106123	Finance
+@106858	Legal
+@107774	1
+@108088	Muse Spark 1.3
+@108412	NEW
+@108542	59.54
+@108585	±
+@108594	1.66
+@109582	2
+@109896	Muse Wonder 1.0
+@110221	NEW
+@110351	58.67
+@110394	±
+@110403	1.69
+@111391	3
+@111705	Muse Ember 1.0
+@112029	NEW
+@112159	55.97
+@112202	±
+@112211	0.99
+@113651	1
+@113965	Muse Spark 1.3
+@114289	NEW
+@114419	61.56
+@114462	±
+@114471	1.72
+@115459	2
+@115773	Muse Spark Open
+@116098	NEW
+@116228	59.76
+@116271	±
+@116280	0.88
+@117268	3
+@117582	Muse Wonder 1.0
+@117907	NEW
+@118037	58.40
+@118080	±
+@118089	1.76
+@118936	View Full Ranking
+@118981	→
+@119348	Remote Labor Index (RLI)
+@119445	Evaluating AI agents ability to perform real-world, economically valuable remote work
+@119868	1
+@120182	Fable 5.2
+@120502	NEW
+@120632	41.25
+@121232	2
+@121546	Opus 5.5
+@121678	21.25
+@122278	3
+@122592	GPT 6 Astra
+@122727	20.83
+@123174	View Full Ranking
+@123219	→
+@123854	MultiChallenge
+@123941	Assessing models across diverse, interdisciplinary challenges
+@125265	Large
+@125998	Small
+@126910	1
+@127224	gpt 6.1 Sol
+@127545	NEW
+@127675	81.95
+@127718	±
+@127727	4.16
+@128715	2
+@129029	Gemini 4 Argon
+@129353	NEW
+@129483	78.70
+@129526	±
+@129535	5.30
+@130524	3
+@130838	Muse Spark
+@130972	75.52
+@131015	±
+@131024	4.05
+@132464	1
+@132778	Nemotron 3.5 Bolt E4B (Thinking)
+@133120	NEW
+@133250	56.03
+@133293	±
+@133302	6.20
+@134291	2
+@134605	Gemma 4 E4B (Thinking)
+@134751	43.23
+@134794	±
+@134803	6.13
+@135792	3
+@136106	Nemotron 3 Nano 4B (Thinking)
+@136259	38.67
+@136302	±
+@136311	6.27
+@137159	View Full Ranking
+@137204	→
+@137576	Fortress
+@137657	Frontier Risk Evaluation for National Security and Public Safety
+@138059	1
+@138553	claude-opus-5-5-max
+@139102	5.78
+@139144	±
+@139153	1.26
+@140137	2
+@140627	muse-spark-open
+@141172	7.64
+@141214	±
+@141223	1.15
+@142208	3
+@142695	gpt-oss-120b
+@143237	8.24
+@143279	±
+@143288	1.93
+@144121	View Full Ranking
+@144166	→
+@145737	Frontier AI Model Evaluations & Benchmarks
+@145850	We conduct high-complexity evaluations to expose model failures, prevent benchmark saturation, and push model capabilities--while continuously evaluating the latest frontier models.
+@146773	Scaling with Human Expertise
+@146868	Humans design complex evaluations and define precise criteria to assess models, while LLMs scale evaluations--ensuring efficiency and alignment with human judgment.
+@147543	Robust Datasets for Reliable AI Benchmarks
+@147652	Our leaderboards are built on carefully curated evaluation sets, combining private datasets to prevent overfitting and open-source datasets for broad benchmarking and comparability.
+@149054	Show Deprecated Leaderboards
+@149834	[EVALUATE YOUR MODEL]
+@149957	If you'd like to add your model to this leaderboard or a future version, please contact
+@150300	[email protected]
+@150333	. To ensure leaderboard integrity, we require that models can only be featured the FIRST TIME when an organization encounters the prompts.
+@150974	Evaluate your Model
+@151419	Scale Labs Newsletter
+@151490	Research, benchmarks, and insights — delivered to your inbox.
+@152072	Subscribe to newsletter
+@152283	Copyright
+@152301	2026
+@152488	Scale Inc.
+@152511	All rights reserved.
+@152730	Terms
+@152899	Privacy

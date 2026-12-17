@@ -1,0 +1,176 @@
+@224	Summary of METR's predeployment evaluation of Claude Opus 5.5
+@4627	Our Work
+@4911	Research
+@5129	Notes
+@5349	Updates
+@5576	Risk Assessment
+@5806	About
+@5947	Donate
+@6090	Careers
+@6204	Search
+@7294	Our Work
+@7933	Research
+@8291	Notes
+@8651	Updates
+@9018	Risk Assessment
+@9259	About
+@9395	Donate
+@9533	Careers
+@10657	Menu
+@11128	×
+@11221	Summary of METR's predeployment evaluation of Claude Opus 5.5
+@11539	DATE
+@11585	September 22, 2026
+@11730	SHARE
+@11912	Copy Link
+@12152	Citation
+@12426	BibTeX Citation
+@12541	×
+@12757	@misc
+@12785	{
+@12809	metr-2026-claude-opus-5-5
+@12857	,
+@12887	title
+@12916	=
+@12941	{Summary of METR's predeployment evaluation of Claude Opus 5.5}
+@13027	,
+@13057	author
+@13087	=
+@13112	{METR}
+@13141	,
+@13171	howpublished
+@13207	=
+@13232	{\url{https://metr.org/blog/2026-09-22-claude-opus-5-5/}}
+@13312	,
+@13342	year
+@13370	=
+@13395	{2026}
+@13424	,
+@13454	month
+@13483	=
+@13508	{09}
+@13535	,
+@13560	}
+@13715	Copy
+@14611	Subscribe
+@14707	Note on independence:
+@14737	This evaluation was conducted under an unpaid agreement for AI R&D assessment.
+@14905	1
+@14916	We drafted the initial summary, and then Anthropic had the opportunity to review and edit the text. We signed off on this final text from the
+@15180	Claude Opus 5.5 system card
+@15211	.
+@15221	Our preliminary evaluation focused on how Claude Opus 5.5 might impact AI R&D, mainly based on its capabilities on difficult, long-horizon tasks. The main claims we attempt to assess in this report are: (A) would AI R&D at Anthropic now be dramatically accelerated by using Claude Opus 5.5; and (B) was AI R&D at Anthropic already dramatically accelerated due to AI during the development of Claude Opus 5.5.
+@15650	Note that our work was oriented around collecting evidence related to AI R&D capabilities but was not meant to verify claims about compliance with any specific threshold from Anthropic’s policies. This report summary also does not attempt to assess whether Claude Opus 5.5 has or does not have particular alignment properties.
+@16015	Summary of evidence
+@16044	We conducted a preliminary evaluation of Claude Opus 5.5 informed by:
+@16130	Capability testing, conducted via API access granted over a period of 10 business days. We used five tasks for this testing:
+@16282	Budget NanoGPT Speedrun
+@16314	, a constrained version of the popular
+@16410	NanoGPT Speedrun
+@16430	competition for AI R&D.
+@16482	Language Model Conceptual Argumentation (LMCA)
+@16537	, a conceptual reasoning dataset described in
+@16587	A dataset of rated conceptual arguments
+@16631	(Cooper et al., 2026).
+@16678	Train a Program
+@16702	, a task measuring an agent’s ability to train a machine learning model that replicates the behavior of a piece of software;
+@16850	Gaming Bot
+@16869	, a task where an agent has to write a Python program capable of playing a video game, given a non-visual API to control the game.
+@17023	Sunlight
+@17040	, a task measuring an agent’s ability to conduct open-ended research and write a corresponding report.
+@17172	Background information about trends and capabilities of previous models, especially as reported in our recent
+@17389	Frontier Risk Report
+@17413	.
+@17426	Additional information from Anthropic about Claude Opus 5.5’s capabilities, including responses to a questionnaire inquiring about model capabilities and control factors, and an interview with an Anthropic researcher.
+@17655	A highly experimental and preliminary report from a separate METR assessment of AI R&D acceleration inside Anthropic. This report was written by a separate METR team with elevated access compared to the team that wrote this content. As a result of this difference in access, the separate METR team shared its conclusions with us, but was not able to share the supporting evidence or details of their reasoning.
+@18089	Thus we use the evidence in the provided AI R&D report as an input to our assessment but do not argue directly in defense of its claims.
+@18245	We consider its inclusion here a trial version of a more holistic assessment process. We expect further public outputs from this separate investigation in the coming weeks.
+@18469	Conclusions
+@18490	We divide our conclusions into two categories: those that relate to (A) the level of acceleration of AI R&D of which Claude Opus 5.5 is capable, and (B) the level of acceleration of AI R&D due to AI that went into the development of Claude Opus 5.5. Based on the available evidence, we arrive at the following conclusions:
+@18837	(A) We believe that acceleration from this model would be slightly higher than for Fable 5.1, but that this model is unlikely to be able to fully automate AI R&D.
+@19012	This is because:
+@19046	We are reasonably confident that Claude Opus 5.5 does not represent a huge leap in AI R&D capability above Fable 5.1, but it likely represents a modest improvement upon Fable 5.1.
+@19249	Claude Opus 5.5 improves upon Fable 5.1 across both verifiable tasks (Budget NanoGPT, Gaming Bot) and harder-to-verify tasks (LMCA, Sunlight), but:
+@19424	In the questionnaire and researcher interview, Anthropic claims that Claude Opus 5.5 continues the Mythos-level trend on Anthropic ECI.
+@19579	Claude Opus 5.5 is an incremental improvement above Fable 5.1 on our quantitative evaluations, rather than a discontinuous jump.
+@19727	Claude Opus 5.5 still has qualitative weaknesses that an expert human is unlikely to exhibit when solving hard, long-horizon tasks or doing open-ended reasoning.
+@19944	This is highly uncertain, but we expect that full automation of AI R&D will require large improvements in foresight, prediction, creating one’s own feedback loops, and generally other skills that might typically be referred to as researcher “judgement” or “taste”.
+@20232	The evidence we have does not suggest that Claude Opus 5.5 represents a large improvement over Fable 5.1 in these “judgement” skills.
+@20395	At the same time, we believe that Claude Opus 5.5 is still likely to noticeably accelerate researchers and automate limited aspects of R&D. For instance, we expect that Claude Opus 5.5 likely provides slightly higher productivity uplift than Fable 5.1.
+@20663	Furthermore, frequent, incremental improvements on AI R&D ability are still consistent with a rapid overall rate of progress on AI R&D ability, but the data we have is insufficient for distinguishing consistent, accelerating, or decelerating rates of improvement. It is unclear how many continued incremental quantitative improvements of this size need to be made before qualitative changes in the AI R&D process can occur.
+@21114	We also made use of an additional source of information which we are not able to disclose at this time. We used this source to understand AI R&D at Anthropic, but it did not relate to METR’s understanding of this particular model.
+@21365	(B) We believe that the development of this model was at least somewhat accelerated by AI but is unlikely to have been dramatically accelerated by AI.
+@21524	This is because:
+@21558	The estimate provided by the preliminary AI R&D report is “~1.5X overall acceleration in capabilities due to AI (i.e. 1.5 years in 1 year), with perhaps 30% chance of 2X acceleration.”
+@21766	Note that because the preliminary report did not specify the time period for this estimate, it is unclear whether this estimate applies to the development of Claude Opus 5.5 or another period.
+@21988	Our understanding of Claude Opus 5.5’s capabilities suggests it is an on-trend improvement over Fable 5.1.
+@22114	This is based on our internal capability evaluations suggesting an incremental improvement over Fable 5.1, as well as information provided by Anthropic in the questionnaire and researcher interview, which indicates that Claude Opus 5.5 continues the AECI trend from Mythos Preview onward.
+@22523	Footnotes
+@22573	Our AI R&D assessment agreement with Anthropic includes a transparency provision that lets us disclose certain facts publicly without Anthropic’s consent: the existence and general terms of the review and redaction process, whether Anthropic exercised its redaction rights, whether any of our findings depended significantly on redacted information, the level of access we were given, and the confidentiality framework that applied to the evaluation.
+@23091	↩︎
+@23226	Cite
+@23406	@misc
+@23434	{
+@23458	metr-2026-claude-opus-5-5
+@23506	,
+@23536	title
+@23565	=
+@23590	{Summary of METR's predeployment evaluation of Claude Opus 5.5}
+@23676	,
+@23706	author
+@23736	=
+@23761	{METR}
+@23790	,
+@23820	howpublished
+@23856	=
+@23881	{\url{https://metr.org/blog/2026-09-22-claude-opus-5-5/}}
+@23961	,
+@23991	year
+@24019	=
+@24044	{2026}
+@24073	,
+@24103	month
+@24132	=
+@24157	{09}
+@24184	,
+@24209	}
+@25478	METR
+@25491	studies the most advanced AI agents to understand whether their developers are on track to lose control of them. Subscribe to our newsletter for updates.
+@26054	Subscribe
+@26114	Want to contribute to this work? METR is hiring:
+@26182	View open roles
+@26402	Featured research
+@26494	METR's research measures what AI agents can do on a computer, and whether they might take actions no human intended.
+@27185	Measuring the Self-Reported Impact of Early-2026 AI on Technical Worker Productivity
+@27323	A survey of 349 technical workers finds a median 1.4–2x self-reported change in value of work due to AI tools, expected to grow over time, though there are reasons to be skeptical of the magnitude.
+@27641	Read more
+@28044	Early Work on Monitorability Evaluations
+@28138	We show preliminary results on a prototype evaluation that tests monitors' ability to catch AI agents doing side tasks, and AI agents' ability to bypass this monitoring.
+@28453	Read more
+@28843	How Does Time Horizon Vary Across Domains?
+@28939	We build on our time-horizon work and analyze 9 benchmarks for scientific reasoning, math, robotics, computer use, and self-driving in terms of time-horizon trends; we observe generally similar rates of improvement to the 7-month doubling time in our original time-horizon work.
+@29364	Read more
+@30008	METR (pronounced “meter”) is a nonprofit that studies the most advanced AI agents to understand whether their developers are on track to lose control of them.
+@30449	Subscribe
+@30655	Resources
+@30725	Research
+@30778	Notes
+@30827	Updates
+@30877	Frontier AI Safety Policies
+@31021	Follow METR
+@31283	Substack
+@31495	Substack
+@31725	twitter
+@31945	X (Twitter)
+@32207	Bluesky
+@32737	Bluesky
+@34245	LinkedIn
+@35411	GitHub
+@35543	Company
+@35608	About Us
+@35663	Careers
+@35716	Donate
+@35769	Privacy
+@35835	info@metr.org
+@35908	press@metr.org
+@36086	© 2026 METR. All rights reserved.

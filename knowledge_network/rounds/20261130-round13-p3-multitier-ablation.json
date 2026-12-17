@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "project": "research-orchestrator",
+  "round_id": "20261130-round13-p3-multitier-ablation",
+  "date": "2026-11-30T01:33:21.187171+00:00",
+  "question": "How do reviewer accuracy, Stage-4 deterministic marginal lift, 2/3 panel quorum gains, and end-to-end authoring/rework scale across Tier-1, Tier-2, Tier-3, and Tier-4 models at fixed high effort?",
+  "summary": "Completed and independently verified the 10-model x 4-tier P3 extension (`P3 multi-tier study` @ `4f1ca79`, `931` new bwrap-isolated LLM calls + `370` Round-11 evaluations = `1,301` physical receipts; `P3 baseline study` untouched at seal `efd49ebc...`; `12/12` pytest passed) across `N=48` blind reviews, `N=24` 4-step authoring+repair, and paired rework.",
+  "decisions": [
+    {
+      "title": "Always prepend Stage-4 deterministic gating before lower-tier reviewers or budget panels",
+      "summary": "Stage-4 ($0.00, 1.59s median, 0/24 FP) rescues +2 missed provenance defects in both `flash38` (`22/24 -> 24/24`, `FP=1/24`, `J=+0.958`, McNemar `p=0.0312` vs Tier-1 Arm 4) and `haiku55` (`22/24 -> 24/24`, `FP=5/24`, `J=+0.792`, `$0.12` total = 95x cheaper than `fable`), and rescues their shared blind spot in `Budget Panel (2/3 Quorum)` (`22/24 -> 24/24`, `J=+0.792`).",
+      "status": "PROPOSED",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_multitier_results.json",
+          "locator": "table1_reviewer_ladder",
+          "sha256": "925aaff33e0370d6743d91972bfa08182898ba1708ad6b3b9bda60e520ca2659"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/P3_MULTITIER_REPORT.md",
+          "locator": "Executive Summary",
+          "sha256": "51ebee4c2996b8ac5b42ac91e81521f64b63c472388903cc0cc07e03b1a823ff"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_results.json",
+          "locator": "fixed_panel",
+          "sha256": "f20a12445654ea622a4a7b019c4292c22a9baed107588a70c1594e73c0a2bf2d"
+        },
+        {
+          "kind": "file",
+          "path": "PROJECT_INDEX.md",
+          "locator": "2026-11-30 P3 多梯队扩展对照评测",
+          "sha256": "4446a07ef006ac8825e0b2572accd2d0f0c8df0a3ccfdbc1ee8d03ee9aac4230"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    },
+    {
+      "title": "Use `Stage-4 + 2/3 Quorum` (`max_dissent=1`) for multi-vendor panels and cost-Pareto single-reviewer options (`Stage-4 + flash38` / `opus55` / `haiku55` / `neon4`)",
+      "summary": "Unanimous panels (`max_dissent=0`) inflate false blocks from 41.7% (Tier-1) to 58.3% (Tier-3) and trigger 30-50% right-to-wrong regressions on clean work during rework across all tiers (`astra` 40.0%, `sol62` 36.4-40.0%, `terra61` 30.0-50.0%), whereas `Stage-4 + 2/3 Quorum` preserves 24/24 recall and lifts `J` by +0.083 to +0.333.",
+      "status": "PROPOSED",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_multitier_results.json",
+          "locator": "table1_reviewer_ladder",
+          "sha256": "925aaff33e0370d6743d91972bfa08182898ba1708ad6b3b9bda60e520ca2659"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/P3_MULTITIER_REPORT.md",
+          "locator": "Executive Summary",
+          "sha256": "51ebee4c2996b8ac5b42ac91e81521f64b63c472388903cc0cc07e03b1a823ff"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_results.json",
+          "locator": "fixed_panel",
+          "sha256": "f20a12445654ea622a4a7b019c4292c22a9baed107588a70c1594e73c0a2bf2d"
+        },
+        {
+          "kind": "file",
+          "path": "PROJECT_INDEX.md",
+          "locator": "2026-11-30 P3 多梯队扩展对照评测",
+          "sha256": "4446a07ef006ac8825e0b2572accd2d0f0c8df0a3ccfdbc1ee8d03ee9aac4230"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    }
+  ],
+  "results": [
+    {
+      "title": "Complete 10-model `N=48` reviewer & panel matrix (`480` blind reviews, `100%` complete)",
+      "summary": "`Stage-4 + flash38` (`J=+0.958`, `1/24` FP), `Stage-4 + opus55` (`J=+0.792`, `5/24` FP, `$3.18`, `20.4s`), `Stage-4 + haiku55` (`J=+0.792`, `5/24` FP, `$0.12`, `17.1s`), and `Stage-4 + neon4` (`J=+0.708`, `7/24` FP, `87.8s` vs `307.4s` on `carbon`); within-vendor cross-tier error correlation remains high on Codex (`astra vs sol62` phi=0.941) and Gemini (`carbon vs neon4` phi=0.833) vs cross-vendor `terra61 vs flash38` phi=0.050.",
+      "status": "PROPOSED",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_multitier_results.json",
+          "locator": "table1_reviewer_ladder",
+          "sha256": "925aaff33e0370d6743d91972bfa08182898ba1708ad6b3b9bda60e520ca2659"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/P3_MULTITIER_REPORT.md",
+          "locator": "Executive Summary",
+          "sha256": "51ebee4c2996b8ac5b42ac91e81521f64b63c472388903cc0cc07e03b1a823ff"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_results.json",
+          "locator": "fixed_panel",
+          "sha256": "f20a12445654ea622a4a7b019c4292c22a9baed107588a70c1594e73c0a2bf2d"
+        },
+        {
+          "kind": "file",
+          "path": "PROJECT_INDEX.md",
+          "locator": "2026-11-30 P3 多梯队扩展对照评测",
+          "sha256": "4446a07ef006ac8825e0b2572accd2d0f0c8df0a3ccfdbc1ee8d03ee9aac4230"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    },
+    {
+      "title": "Complete 8-model `N=24` authoring+repair ladder (`456` calls) & `N=48` paired rework (`139` calls)",
+      "summary": "Deterministic `$0`-reviewer `Stage-4` repair (`Pass 2A`) lifted `neon4` `1/24 -> 4/24` (`4x`) and `flash38` `2/24 -> 4/24` (`2x`), while `Pass 2B` (`+Self-Review`) reached `5/24` on `astra`, `neon4`, and `terra61` (`4/24` on `sol62`, `0-1/24` on no-shell Claude models); all `346` Claude receipts passed `modelUsage`, `safety_stops==0`, and `is_error==false` checks.",
+      "status": "PROPOSED",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_multitier_results.json",
+          "locator": "table1_reviewer_ladder",
+          "sha256": "925aaff33e0370d6743d91972bfa08182898ba1708ad6b3b9bda60e520ca2659"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/P3_MULTITIER_REPORT.md",
+          "locator": "Executive Summary",
+          "sha256": "51ebee4c2996b8ac5b42ac91e81521f64b63c472388903cc0cc07e03b1a823ff"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_results.json",
+          "locator": "fixed_panel",
+          "sha256": "f20a12445654ea622a4a7b019c4292c22a9baed107588a70c1594e73c0a2bf2d"
+        },
+        {
+          "kind": "file",
+          "path": "PROJECT_INDEX.md",
+          "locator": "2026-11-30 P3 多梯队扩展对照评测",
+          "sha256": "4446a07ef006ac8825e0b2572accd2d0f0c8df0a3ccfdbc1ee8d03ee9aac4230"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    }
+  ],
+  "unresolved": []
+}

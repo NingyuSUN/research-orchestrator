@@ -1,0 +1,4 @@
+# Used only by the P3 benchmark scripts and tests. The orchestrator has no dependencies.
+matplotlib>=3.9,<4
+numpy>=1.26,<3
+pillow

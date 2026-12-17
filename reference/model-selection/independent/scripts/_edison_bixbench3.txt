@@ -1,0 +1,182 @@
+@227	BixBench3 — Benchmarks — Edison Advances
+@2021	Research
+@2102	Benchmarks
+@2224	Models
+@3425	← Benchmarks
+@3526	BixBench3
+@3606	Benchmarking AI agents on research-study-scale computational biology tasks
+@3763	BixBench3 evaluates the ability of AI agents to carry out analyses on the scale of complete research studies. Each of the 20 tasks mirrors how scientists often use agents today: the scientist sets the research objective and a general methodological plan, then delegates implementation to the agent. Each task is based on a published computational biology paper. The agent must build a working analysis pipeline that analyzes the paper's raw data and produce structured artifacts supporting its findings. Those 138 artifacts – such as protein abundance matrices or tables of differentially expressed genes – are graded programmatically against reference artifacts from the published study, measuring how well the agent executed the required analyses.
+@4651	Released
+@4701	2026-08-26
+@4733	Last updated
+@4787	2026-10-16
+@5201	Paper
+@5301	arXiv
+@5415	↗
+@5703	Code
+@5802	GitHub
+@5917	↗
+@6218	Dataset
+@6320	Hugging Face
+@6441	↗
+@6664	Results
+@6826	Sub-benchmark
+@7109	All sub-benchmarks (mean)
+@7167	Overall (20-task cohort)
+@7317	Mode
+@7578	All modes
+@7616	max
+@7745	Min coverage
+@8160	Complete (1/1)
+@8212	≥ 1/1
+@8255	Any (1+)
+@8391	Top N
+@8647	5
+@8677	10
+@8717	20
+@10874	No data for this slice.
+@77815	Leaderboard
+@78295	#
+@78334	Model
+@78379	Average score
+@78431	Average cost (USD)
+@78488	Average output tokens
+@78550	Published
+@78742	1
+@78781	gemini-4-argon
+@78847	0.523
+@78924	$59.27
+@79002	250.5k
+@79203	New
+@79221	2026-10-16
+@79412	2
+@79451	claude-fable-5.1 (with fallback)
+@79535	0.515
+@79612	$65.07
+@79690	163.9k
+@79853	2026-09-21
+@80044	3
+@80083	claude-opus-5.5
+@80150	0.502
+@80227	$42.33
+@80305	224.6k
+@80468	2026-09-30
+@80659	4
+@80698	gpt-6-astra
+@80761	0.492
+@80838	$44.23
+@80916	207.5k
+@81079	2026-09-21
+@81270	5
+@81309	grok-4.6
+@81369	0.488
+@81446	$64.94
+@81524	101.6k
+@81687	2026-09-21
+@81878	6
+@81917	gpt-5.6-sol
+@81980	0.480
+@82057	$33.88
+@82135	141.6k
+@82298	2026-08-26
+@82489	7
+@82528	kimi-k3
+@82587	0.470
+@82664	$15.34
+@82742	195.7k
+@82905	2026-08-26
+@83096	8
+@83135	gpt-6-sol
+@83196	0.470
+@83273	$13.46
+@83351	217.6k
+@83514	2026-09-30
+@83705	9
+@83744	glm-5.2
+@83803	0.463
+@83880	$27.01
+@83958	234.5k
+@84121	2026-08-26
+@84312	10
+@84352	claude-opus-4.8
+@84419	0.460
+@84496	$52.52
+@84574	286.9k
+@84737	2026-08-26
+@84928	11
+@84968	gpt-5.5
+@85027	0.431
+@85104	$25.17
+@85182	73.8k
+@85344	2026-08-26
+@85535	12
+@85575	gemini-3.5-flash
+@85643	0.421
+@85720	$43.83
+@85798	358.8k
+@85961	2026-08-26
+@86152	13
+@86192	claude-opus-5
+@86257	0.406
+@86334	$41.17
+@86412	206.9k
+@86575	2026-08-26
+@86766	14
+@86806	gpt-6-luna
+@86868	0.369
+@86945	$1.18
+@87022	413.2k
+@87185	2026-09-30
+@87376	15
+@87416	gpt-5.4-mini
+@87480	0.364
+@87557	$8.47
+@87634	421.8k
+@87797	2026-08-26
+@87988	16
+@88028	gpt-5.4-nano
+@88092	0.275
+@88169	$3.39
+@88246	552.7k
+@88409	2026-08-26
+@88600	17
+@88640	gemini-3.1-pro-preview
+@88714	0.248
+@88791	$129.14
+@88870	87.5k
+@89032	2026-08-26
+@89223	18
+@89263	claude-sonnet-4.6
+@89332	0.153
+@89409	$88.26
+@89487	131.2k
+@89650	2026-08-26
+@89841	19
+@89881	claude-haiku-4.5
+@89949	0.015
+@90026	$2.20
+@90103	69.9k
+@90265	2026-08-26
+@90456	20
+@90496	gemini-3.1-flash-lite
+@90569	0.000
+@90646	$0.35
+@90723	17.5k
+@90885	2026-08-26
+@91077	Sub-benchmarks
+@91150	Click any row for the per-sub-benchmark leaderboard.
+@91492	Sub-benchmark
+@91555	Modes
+@91610	Models
+@91666	Runs
+@91701	Current leader · mean score
+@92026	Overall (20-task cohort)
+@92119	overall
+@92236	1
+@92339	20
+@92443	20
+@92645	Leader
+@92685	gemini-4-argon
+@92768	0.523
+@93012	Edison Scientific
+@93133	edisonscientific.com →

@@ -1,0 +1,20 @@
+{
+  "goal": "Design how this orchestrator (the program in the working directory) should choose the model and the reasoning effort for each piece of work so that a run finishes as fast as possible without losing accuracy. The owner's priorities are, in order: accuracy first, then speed; token cost does not matter. Base the design on what is in this repository: how routing works now (src/research_orchestrator/routing.py, src/research_orchestrator/engine.py, configs/recommended.toml, skills/manage.md), the collected evidence on model accuracy (reference/model-selection/RECOMMENDATION.md and the findings.tsv files beside it), and the measured call durations of earlier real runs (state/runs/*/summary.json: each entry under \"attempts\" has role, channel, model_requested, effort_requested, status and seconds). Deliver four things. (1) Where the time of a run goes today, from the measured durations. (2) A concrete selection policy: which signals decide model and effort, what is decided by a fixed rule and what by measurement, and how a wrong choice is detected and corrected. (3) The specific changes to make in this code base, in order, smallest useful step first. (4) How to verify that a faster choice did not cost accuracy, including which data would have to be collected because it does not exist yet. Write the deliverable in Simplified Chinese.",
+  "acceptance": [
+    "Every statement about current behaviour names the file and the function it comes from",
+    "Timing figures come from state/runs/*/summary.json and say how many calls they rest on",
+    "Claims about model accuracy cite files under reference/model-selection; anything not supported there is marked as an assumption",
+    "The policy is specific enough to implement: its inputs, the decision rule and the fallback are stated",
+    "It says plainly what cannot be concluded from the data that exists"
+  ],
+  "inputs": [
+    "src/research_orchestrator/routing.py",
+    "src/research_orchestrator/engine.py",
+    "configs/recommended.toml",
+    "skills/manage.md",
+    "reference/model-selection/RECOMMENDATION.md",
+    "state/runs/*/summary.json"
+  ],
+  "difficulty": "hard",
+  "tier": "standard"
+}

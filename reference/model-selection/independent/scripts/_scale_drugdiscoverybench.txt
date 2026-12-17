@@ -1,0 +1,258 @@
+@2307	DrugDiscoveryBench
+@6019	[PAPERS]
+@6170	[BLOG]
+@6297	[LEADERBOARDS]
+@6815	⌘K
+@7383	⌘K
+@8297	Agentic
+@9051	DrugDiscoveryBench
+@9477	HiL-Bench (Human-in-Loop Benchmark)
+@9926	MCP Atlas
+@10363	SWE-Bench Pro V2
+@10793	SWE Atlas
+@11210	Remote Labor Index (RLI)
+@11481	Safety
+@11992	Frontier
+@12505	Legacy
+@12896	2026
+@12908	Scale AI. All rights reserved.
+@14557	DrugDiscoveryBench
+@15522	Paper
+@16259	What DrugDiscoveryBench Measures
+@16380	DrugDiscoveryBench evaluates how reliably frontier coding agents perform the multi-step, computational, and information-retrieval work of early-stage drug discovery. The 82 tasks span the early-discovery pipeline: target identification and validation, hit identification across patents, databases, and literature, hit-to-lead and structure-activity analysis, and lead optimization. The benchmark stops before candidate selection; DMPK, toxicology, formulation, and clinical work are out of scope.
+@17049	Release Artifacts
+@17155	DrugDiscoveryBench is released as a set of public artifacts so that results can be reproduced and extended.
+@17592	Research paper
+@17619	: the full benchmark description, methodology, per-setting results, and failure analysis.
+@17968	DrugDiscoveryBench environment and evaluation harness
+@18034	: the adapted Biomni build the agents run inside, the container definition, and the Harbor task format and LLM-judge grading setup.
+@18445	Task set and rubrics
+@18478	: 82 tasks, each with its prompt, ground truth answer, and weighted rubric.
+@18652	Reproducibility caveats, including temporal drift on date-stamped tasks, are detailed in the paper.
+@18925	Key Takeaways
+@19027	Even the best-performing models successfully completed only a little over half of the benchmark’s tasks. Pass rate (our primary metric) scales cleanly with test-time compute within each model family, with GPT-5.5 in Codex climbing from 27.6 at low effort to 45.1 at xhigh and Opus 4.8 in Claude Code climbing from 29.3 to 47.2 max, each gaining roughly 18 points for four to five times the output tokens. One generation of frontier development is worth 8 to 20 points on this benchmark, comparable to the spread across the three current frontier models.
+@19668	The frontier is tight. GPT-5.5 in mini-SWE-agent leads at 51.6, with Gemini 3.5 Flash (50.0 in Gemini CLI) and Opus 4.8 (47.2 in Claude Code) close behind. The bottom of the field sits roughly 25 points lower: MiniMax M3 at 22.8, Sonnet 4.6 at 24.0, Opus 4.6 at 27.7.
+@21054	Harness choice can move scores within a model family. GPT-5.5 scores 6.5 points higher in the open-source mini-SWE-agent harness (51.6) than in its native Codex (45.1). The effect is smaller for other models (Opus 4.8 is essentially flat between Claude Code and mini-SWE-agent), but the GPT-5.5 swing shows the read-edit-run loop and context management are a real lever distinct from the underlying model.
+@21547	What separates models is unguided high-level planning. The expert-method recovery experiment supplies agents with the step sequence and tools (never the answer) and flips 76 of 82 tasks to solved, locating the gap in planning rather than execution.
+@21883	When agents fail, it is usually because they drop a critical constraint mid-trajectory (for example, forgetting to filter for a specific disease) or misinterpret which data representation to use. See the paper for trajectory-level analysis.
+@22290	Key Metrics
+@22404	82 tasks across 7 capabilities and 4 lifecycle stages
+@22523	920 total rubric criteria
+@22614	226 Biomni functions across 22 domains, plus a 76-file data lake and 117 preinstalled scientific packages
+@22785	12 model×effort settings on the leaderboard
+@22894	Scoring is calculated by averaging three runs per model, not best-of-n, with a 120-minute agent timeout
+@23063	64 of 82 tasks solved by at least one setting; 18 solved by none
+@23316	How to Read the Leaderboard
+@23509	Metrics
+@23605	Each task is graded by an LLM judge against an expert-written weighted rubric, producing an outcome score from 0 to 100 (see Scoring and Judging for how the rubric is scored). We summarize agent performance two ways.
+@23917	Pass rate
+@23935	is the share of tasks a setting solves, where a task counts as solved when its outcome score is 100. It treats each task as a clean success or failure, which reflects how a practitioner would actually use the result: a partially correct answer to a single-answer task is still a wrong answer. Non-completions (refusals, timeouts, errors, or missing answer files) score 0, so they count against the pass rate rather than being excluded.
+@24467	Mean outcome score
+@24494	is the average outcome score across all tasks. Unlike pass rate, it credits partial progress, so a setting that gets most of a rubric right without fully solving the task still earns credit. We report it in the paper rather than on the leaderboard, as a finer-grained companion to the headline pass rate.
+@24975	Measuring Settings
+@25082	The leaderboard reports 16 settings (paper has more settings tested). Each closed-source frontier model appears in its native harness and in mini-SWE-agent (the universal fallback); open-source models appear in mini-SWE-agent only. Token cost is reported alongside pass rates as mean output tokens per task. Compute is a first-class axis.
+@25597	Coverage Signatures
+@25705	Coverage signatures differ by model. GPT-5.5 in Codex never fails to finish a task across all three effort settings. Opus 4.8 loses 5 to 6 tasks per setting to false-positive refusals on routine structural and patent analysis of already-published data.
+@26045	Harness is listed per run (Codex, Claude Code, Gemini CLI, mini-SWE-agent). The read-edit-run loop and context management are part of what is being measured alongside the model itself, and the same model in different harnesses can score 18 or more points apart.
+@26476	Dataset Design
+@26666	Tasks and Answers
+@26772	The 82 tasks are authored, reviewed, and graded by domain experts in pharmaceutical and biomedical research. Each is grounded in a real artifact, either attached or should be found online: a PDB structure, a granted patent, a research paper, or a database record. Each resolves to a single verifiable answer (an integer, a float, a SMILES or InChIKey string, a ranking, or a short table) at the end of a multi-step retrieve, parse, filter, and compute workflow.
+@27412	A Representative Task
+@27522	A representative target-identification task asks the agent to name the top-ranked protein drug target for basal cell carcinoma that has at least one pathogenic or likely-pathogenic variant for the disease in a clinical variant database, is localized to the cell membrane or secreted, is not annotated as a tumor suppressor, and wins a ranking by UniProt isoform count with ties broken by pathogenic-variant count. The output is constrained to a gene symbol and full protein name (ground truth: SMO, protein smoothened).
+@28213	Two Taxonomies
+@28316	Tasks are organized along two axes. The capability axis sorts the work into seven categories: structural reasoning, database screening, patent mining, target ID and genetics, cheminformatics, molecular biology, and SAR/affinity ranking. The lifecycle axis maps each task onto the early-discovery pipeline; hit-to-lead is densest at 34 tasks, lead optimization thinnest at 10. Eight additional tasks cover adjacent biomedical work: protein engineering, proteomics, and cancer genomics.
+@28888	Workflow length is measured in expert-defined steps, not agent tool calls: 3 to 12 per task, mean 6.3, with a bimodal distribution. Compact lookup-and-compute tasks cluster at the low end; longer pipelines tail out, where a slip at any one dependent step sinks the whole result.
+@29342	Authoring Pipeline
+@29449	Every task passes through a curated authoring pipeline: expert authoring, second-expert review, BenchGuard automated robustness checks, a solvability assessment against the author's playbook, SME or senior-annotator fixes, and independent QC sign-off before release. Tasks that can't be made robust are dropped.
+@30948	Evaluation Methodology
+@31140	Environment
+@31240	Agents work inside Scale-Biomni, an adapted Biomni build that exposes 226 functions across 22 domains alongside a 76-file data lake and 117 preinstalled scientific packages. Tools are made available as an ordinary Python library: the agent imports and chains functions natively, with no MCP wrapper between the model and the tool surface. General-purpose coding agents are evaluated as-is, with no bespoke biomedical scaffolding. The interface is general; the work is biomedical.
+@31894	Task Presentation
+@32000	Tasks are presented in Harbor format. The agent receives a task-specific prompt followed by a shared footer pointing at the on-container references, the data lake, and the requirement to write only the final answer to /workspace/answer.md. Native harnesses are used where available (Codex, Claude Code, Gemini CLI), with mini-SWE-agent as the cross-model fallback. The harness handles the read-edit-run loop, tool invocation, and context management.
+@32623	Reasoning Effort
+@32728	Reasoning effort is the second axis. Each frontier family is run at
+@32804	three
+@32818	settings (low, medium, ceiling), where ceiling is the model's highest available level: xhigh for GPT, max for Opus, high for Gemini. Every cell is three runs averaged under a 120-minute agent timeout. Runs that fail for transient reasons (e.g., network errors) are retried.
+@33277	Expert-Method Recovery
+@33388	A separate expert-method recovery experiment isolates planning from execution. Three frontier agents (Opus 4.8, GPT-5.5, Gemini 3.5 Flash) are given expert-authored playbooks alongside the original task prompt; the playbooks describe the sequence of steps and which tools to use, but never the answer. At least one agent solves 76 of the 82 tasks under this setup, locating the primary gap in unguided high-level planning rather than tool execution.
+@34012	Scoring and Judging
+@34120	An LLM judge (GPT-5.4) grades the agent's final answer.md against an expert-written rubric in a single pass. Because the rubric is a fixed list of atomic checks and most tasks resolve to a single value or short structured object, the judge's job is closer to checking discrete claims than to open-ended assessment, which keeps grading stable across reruns. Cross-checking GPT-5.4 against Gemini 3.5 Flash and Sonnet 4.6 as alternate judges shows near-perfect agreement, since the rubrics are terse and leave little room for interpretation.
+@34757	Each task carries two rubric types. Outcome criteria verify the final answer; process criteria check the methodology path (did the agent retrieve the right structure, query at the right pH, apply the stated filter). Process criteria are collected and released for research purposes but do not enter the primary score.
+@35162	Given mostly short-form answers hence a terse list of corresponding rubrics, a task counts solved if the agent gets 100%. The judge's numeric tolerance is tight: it forgives last-digit rounding on computed floats but not on identifiers, accession IDs, integer counts, or categorical answers, which must match exactly.
+@35689	Performance Comparison
+@35964	1
+@36278	Gemini 4 Carbon (mini-swe-agent) high
+@36625	NEW
+@36755	71.50
+@36798	±
+@36807	2.10
+@37728	2
+@38042	Gemini 4 Hydrogen (mini-swe-agent) high
+@38391	NEW
+@38521	69.10
+@38564	±
+@38573	3.50
+@39494	3
+@39808	GPT 6 Astra (mini-SWE-agent) max
+@40150	NEW
+@40280	68.70
+@40323	±
+@40332	2.50
+@41184	4
+@41498	GPT 6.2 Astra (Codex) xhigh
+@41835	NEW
+@41965	65.45
+@42008	±
+@42017	2.87
+@42869	5
+@43183	GPT 6 Astra (Codex) max
+@43516	NEW
+@43646	65.40
+@43689	±
+@43698	1.90
+@44550	6
+@44864	Gemini 4 Argon (mini-swe-agent) high
+@45210	NEW
+@45340	65.40
+@45383	±
+@45392	2.90
+@46244	7
+@46558	Kimi K3p1 Pro (mini-swe-agent) xhigh
+@46904	NEW
+@47034	63.40
+@47077	±
+@47086	2.40
+@47938	8
+@48252	Muse-Spark 1.3 (mini-SWE-agent) high
+@48598	NEW
+@48728	62.20
+@48771	±
+@48780	2.10
+@49632	9
+@49946	GPT 6.2 Sol (Codex) xhigh
+@50281	NEW
+@50411	62.20
+@50454	±
+@50463	4.98
+@51316	10
+@51631	Deepseek V4p1 Flash 1017 (mini-swe-agent) xhigh
+@51988	NEW
+@52118	60.60
+@52161	±
+@52170	4.80
+@53023	11
+@53338	GPT 6.1 Terra (Codex) xhigh
+@53675	NEW
+@53805	58.13
+@53848	±
+@53857	1.59
+@54709	12
+@55024	GPT 5.6 Sol (Codex) max
+@55357	NEW
+@55487	56.50
+@55530	±
+@55539	0.70
+@56391	13
+@56706	Claude Opus 5 (Claude Code) max
+@57047	NEW
+@57177	53.70
+@57220	±
+@57229	2.40
+@58081	14
+@58396	Muse Ember 1.0 (mini-swe-agent) xhigh
+@58743	NEW
+@58873	52.44
+@58916	±
+@58925	2.39
+@59777	15
+@60092	GPT-5.5 (mini-SWE-agent) xhigh
+@60246	51.60
+@60289	±
+@60298	4.30
+@61151	16
+@61466	Claude Sonnet 5 (mini-swe-agent) max
+@61626	50.04
+@61669	±
+@61678	0.70
+@62530	17
+@62845	Gemini 3.5 Flash (Gemini CLI) high
+@63003	50.00
+@63046	±
+@63055	2.40
+@63907	18
+@64222	Gemini 3.5 Flash (mini-SWE-agent) high
+@64384	48.80
+@64427	±
+@64436	2.10
+@65288	19
+@65603	Claude Opus 4.8 (mini-SWE-agent) max
+@65763	46.80
+@65806	±
+@65815	1.40
+@66667	20
+@66982	Claude Opus 4.8 (Claude Code) max
+@67139	45.10
+@67182	±
+@67191	4.38
+@68044	21
+@68359	GPT-5.5 (Codex) xhigh
+@68504	45.10
+@68547	±
+@68556	4.90
+@69409	22
+@69724	Claude Sonnet 5.0 (Claude Code) max
+@69883	44.70
+@69926	±
+@69935	1.90
+@70787	23
+@71102	Gemini 3.1 Pro (Gemini CLI) high
+@71258	41.90
+@71301	±
+@71310	4.60
+@72163	24
+@72478	GLM 5.2 (mini-SWE-agent) xhigh
+@72632	36.20
+@72675	±
+@72684	3.70
+@73536	25
+@73851	Kimi K2.7 Code (mini-SWE-agent) xhigh
+@74012	35.30
+@74055	±
+@74064	2.10
+@74916	26
+@75231	DeepSeek V4 Pro (mini-SWE-agent) xhigh
+@75393	31.70
+@75436	±
+@75445	3.20
+@76297	27
+@76612	Claude Sonnet 4.6 (mini-SWE-agent) max
+@76774	31.30
+@76817	±
+@76826	0.70
+@77678	28
+@77993	Qwen 3.7 Max (mini-SWE-agent) xhigh
+@78152	29.30
+@78195	±
+@78204	2.50
+@79056	29
+@79371	GPT-5.2 (Codex) xhigh
+@79516	29.30
+@79559	±
+@79568	3.20
+@80420	30
+@80735	Claude Opus 4.6 (Claude Code) max
+@80892	27.70
+@80935	±
+@80944	6.70
+@81797	31
+@82112	Claude Sonnet 4.6 (Claude Code) max
+@82271	24.00
+@82314	±
+@82323	0.70
+@83175	32
+@83490	MiniMax M3 (mini-SWE-agent) xhigh
+@83647	22.80
+@83690	±
+@83699	4.60
+@85219	Legend
+@86141	All leaderboards

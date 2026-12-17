@@ -1,0 +1,400 @@
+@153	HAL: Scienceagentbench Leaderboard
+@5212	HOLISTIC
+@5369	AGENT
+@5523	LEADERBOARD
+@5747	/ scienceagentbench
+@6157	Leaderboards
+@6867	AssistantBench
+@7012	CORE-Bench Hard
+@7148	GAIA
+@7284	Online Mind2Web
+@7423	Scicode
+@7564	ScienceAgentBench
+@7720	SWE-bench Verified Mini
+@7876	TAU-bench Airline
+@8015	USACO
+@8296	Add Agent
+@8484	Add Benchmark
+@8641	GitHub
+@8759	Reliability
+@8876	About
+@8990	Insights
+@9104	Press
+@9219	Creators
+@10869	Leaderboards
+@11464	AssistantBench
+@11590	CORE-Bench Hard
+@11707	GAIA
+@11824	Online Mind2Web
+@11944	Scicode
+@12066	ScienceAgentBench
+@12203	SWE-bench Verified Mini
+@12340	TAU-bench Airline
+@12460	USACO
+@12720	Add Agent
+@12934	Add Benchmark
+@13117	GitHub
+@13261	Reliability
+@13404	About
+@13544	Insights
+@13684	Press
+@13800	Creators
+@14083	ScienceAgentBench
+@14162	ScienceAgentBench is a benchmark for rigourously evaluating the ability of language agents to conduct data-driven scientific discovery.
+@14384	Paper:
+@14489	ScienceAgentBench: Toward Rigorous Assessment of Language Agents for Data-Driven Scientific Discovery (Chen et al., 2025)
+@14832	102
+@14885	Tasks
+@15043	42
+@15095	Peer reviewed publications
+@19271	23
+@19323	Evaluations (2 scaffolds, 16 models)
+@19568	Key Features of ScienceAgentBench
+@19797	Real-World Scientific Tasks
+@19871	All tasks are sourced from 44 peer-reviewed publications.
+@20105	Expert Validation
+@20169	Each of the 102 tasks was validated by nine subject matter experts (senior PhD students and professors) to ensure quality.
+@20468	Rigourous and Fair Evaluation
+@20544	Evaluation metrics are diverse and effective strategies are employed to mitigate data contamination, ensure annotation quality and scientific plausibility.
+@21063	ScienceAgentBench Leaderboard
+@21253	Note:
+@21267	We have paused updating HAL leaderboard with new models and are currently focusing on measuring
+@21441	reliability
+@21456	in AI agents.
+@21606	Costs are currently calculated without accounting for caching benefits.
+@21803	Known issue (October 5, 2026):
+@21842	Reported costs and token counts are
+        overstated. Nested trace spans counted the same API response twice, so affected models
+        are inflated by exactly 2×. Models logged as a single span are unaffected, so the
+        overstatement is not uniform across rows. Not yet re-derived.
+@22262	Downloaded traces are encrypted. To decrypt, install
+@22375	cryptography
+@22394	(
+@22435	pip install cryptography
+@22466	) and use
+@22515	hal-decrypt.sh
+@22536	. See
+@22613	full decryption instructions
+@22645	.
+@22967	Rank
+@23096	Scaffold
+@23229	Models
+@23459	Verified
+@24775	Verified Results
+@24919	Results have been reproduced by the HAL team
+@25259	Accuracy
+@26657	Accuracy
+@26793	Confidence intervals show the min-max values across runs for those agents where multiple runs are available
+@27196	Cost (USD)
+@28640	Total Cost
+@28778	Total API cost for running the agent on all tasks. Confidence intervals show the min-max values across runs for those agents where multiple runs are available
+@29232	Runs
+@30606	Number of Runs
+@30748	The number of runs for this agent submitted to the leaderboard. To submit multiple evaluations, rerun the same agent and set the same agent name
+@31188	Traces
+@32557	Encrypted Traces
+@32706	Downloaded traces are encrypted. Install
+@32794	cryptography
+@32813	(
+@32862	pip install cryptography
+@32893	), then decrypt with
+@32961	hal-decrypt.sh
+@32982	.
+@33105	Full instructions →
+@33505	1
+@33826	SAB Self-Debug
+@34160	Pareto optimal
+@34585	o3 Medium (April 2025)
+@34868	✓
+@35147	33.33%
+@35392	$11.69
+@35589	1
+@36018	Download
+@36739	2
+@37060	SAB Self-Debug
+@37394	Pareto optimal
+@37840	Claude Sonnet 4.5 High (September 2025)
+@38140	✓
+@38419	30.39%
+@38664	$7.47
+@38860	1
+@39299	Download
+@40007	3
+@40328	SAB Self-Debug
+@40891	Claude-3.7 Sonnet High (February 2025)
+@41190	✓
+@41469	30.39%
+@41714	$11.74
+@41911	1
+@42344	Download
+@43052	4
+@43373	SAB Self-Debug
+@43922	GPT-5 Medium (August 2025)
+@44209	✓
+@44488	30.39%
+@44733	$18.26
+@44930	1
+@45360	Download
+@46068	5
+@46389	SAB Self-Debug
+@46948	Claude Sonnet 4.5 (September 2025)
+@47243	✓
+@47522	29.41%
+@47767	$7.39
+@47963	1
+@48397	Download
+@49118	6
+@49439	SAB Self-Debug
+@49773	Pareto optimal
+@50200	o4-mini Low (April 2025)
+@50485	✓
+@50764	27.45%
+@51009	$3.95
+@51205	1
+@51635	Download
+@52343	7
+@52664	SAB Self-Debug
+@53212	o4-mini High (April 2025)
+@53498	✓
+@53777	27.45%
+@54022	$11.18
+@54219	1
+@54650	Download
+@55358	8
+@55679	SAB Self-Debug
+@56233	Claude Opus 4.1 (August 2025)
+@56523	✓
+@56802	27.45%
+@57047	$33.37
+@57244	1
+@57676	Download
+@58384	9
+@58705	SAB Self-Debug
+@59266	Claude Opus 4.1 High (August 2025)
+@59561	✓
+@59840	26.47%
+@60085	$33.75
+@60282	1
+@60718	Download
+@61426	10
+@61748	SAB Self-Debug
+@62289	GPT-4.1 (April 2025)
+@62570	✓
+@62849	24.51%
+@63094	$7.42
+@63290	1
+@63716	Download
+@64424	11
+@64746	SAB Self-Debug
+@65309	Claude Haiku 4.5 High (October 2025)
+@65606	✓
+@65885	23.53%
+@66130	$3.41
+@66326	1
+@66764	Download
+@67472	12
+@67794	SAB Self-Debug
+@68343	DeepSeek R1 (January 2025)
+@68630	✓
+@68909	23.53%
+@69154	$18.24
+@69351	1
+@69775	Download
+@70483	13
+@70805	SAB Self-Debug
+@71361	Claude-3.7 Sonnet (February 2025)
+@71655	✓
+@71934	22.55%
+@72179	$7.12
+@72375	1
+@72803	Download
+@73511	14
+@73841	HAL Generalist Agent
+@74395	o4-mini High (April 2025)
+@74681	✓
+@74960	21.57%
+@75205	$76.30
+@75402	1
+@75848	Download
+@76556	15
+@76886	HAL Generalist Agent
+@77439	o4-mini Low (April 2025)
+@77724	✓
+@78003	19.61%
+@78248	$77.32
+@78445	1
+@78890	Download
+@79598	16
+@79920	SAB Self-Debug
+@80476	Claude Haiku 4.5 (October 2025)
+@80768	✓
+@81047	18.63%
+@81292	$2.66
+@81488	1
+@81921	Download
+@82629	17
+@82959	HAL Generalist Agent
+@83528	Claude-3.7 Sonnet High (February 2025)
+@83827	✓
+@84106	17.65%
+@84351	$48.28
+@84548	1
+@85002	Download
+@85710	18
+@86032	SAB Self-Debug
+@86579	DeepSeek V3 (March 2025)
+@86864	✓
+@87143	15.69%
+@87388	$2.09
+@87584	1
+@88008	Download
+@88729	19
+@89051	SAB Self-Debug
+@89385	Pareto optimal
+@89822	Gemini 2.0 Flash (February 2025)
+@90115	✓
+@90394	12.75%
+@90639	$0.19
+@90835	1
+@91268	Download
+@91976	20
+@92306	HAL Generalist Agent
+@92868	Claude-3.7 Sonnet (February 2025)
+@93162	✓
+@93441	10.78%
+@93686	$41.22
+@93883	1
+@94332	Download
+@95040	21
+@95370	HAL Generalist Agent
+@95921	o3 Medium (April 2025)
+@96204	✓
+@96483	9.80%
+@96727	$31.08
+@96924	1
+@97361	Download
+@98069	22
+@98399	HAL Generalist Agent
+@98946	GPT-4.1 (April 2025)
+@99227	✓
+@99506	6.86%
+@99750	$68.95
+@99947	1
+@100387	Download
+@101095	23
+@101425	HAL Generalist Agent
+@101978	DeepSeek V3 (March 2025)
+@102263	✓
+@102542	0.98%
+@102786	$55.73
+@102983	1
+@103430	Download
+@104442	Accuracy vs. Cost Frontier for ScienceAgentBench
+@104553	This plot shows the relationship between an agent's performance and its token cost.
+                            The Pareto frontier (dashed line) represents the current state-of-the-art trade-off. The error bars indicate min-max values across runs.
+@105284	Heatmap for CORE-Bench
+@105366	The heatmap visualizes success rates across tasks and agents. Colorscale shows the fraction of times a task was solved across reruns of the same agent. The "any agent" performance indicates the level of saturation of the benchmark and gives a sense of overall progress.
+@106079	Total Completion Tokens Used per Agent
+@106177	The bar chart shows the total completion tokens used by each agent, with the height of each bar representing the total number of completion tokens used across all tasks. 
+                    Secondary models usually contribute a relatively small amount of tokens in comparison, and are used for RAG or image processing only.
+@106953	Model Performance Over Time
+@107040	Track how model accuracy has evolved over time since their release dates. Each point represents the best performance achieved by that model on ScienceAgentBench.
+@107555	Token Pricing Configuration
+@107638	Adjust token prices to see how they affect the total cost calculations in the leaderboard and plots.
+@108190	Claude-3.7 Sonnet (February 2025)
+@108344	Active
+@108514	Input Token Price
+@108819	$
+@109590	/1M tokens
+@109846	Output Token Price
+@110152	$
+@110928	/1M tokens
+@111419	DeepSeek V3 (March 2025)
+@111564	Active
+@111734	Input Token Price
+@112039	$
+@112804	/1M tokens
+@113060	Output Token Price
+@113366	$
+@114135	/1M tokens
+@114626	GPT-4.1 (April 2025)
+@114767	Active
+@114937	Input Token Price
+@115242	$
+@116000	/1M tokens
+@116256	Output Token Price
+@116562	$
+@117324	/1M tokens
+@117815	o3 Medium (April 2025)
+@117958	Active
+@118128	Input Token Price
+@118433	$
+@119193	/1M tokens
+@119449	Output Token Price
+@119755	$
+@120519	/1M tokens
+@121010	o4-mini Medium (April 2025)
+@121158	Active
+@121328	Input Token Price
+@121633	$
+@122400	/1M tokens
+@122656	Output Token Price
+@122962	$
+@123733	/1M tokens
+@124224	Claude Haiku 4.5 (October 2025)
+@124376	Active
+@124546	Input Token Price
+@124851	$
+@125620	/1M tokens
+@125876	Output Token Price
+@126182	$
+@126955	/1M tokens
+@127446	Claude Opus 4.1 (August 2025)
+@127596	Active
+@127766	Input Token Price
+@128071	$
+@128839	/1M tokens
+@129095	Output Token Price
+@129401	$
+@130173	/1M tokens
+@130664	Claude Sonnet 4.5 (September 2025)
+@130819	Active
+@130989	Input Token Price
+@131294	$
+@132066	/1M tokens
+@132322	Output Token Price
+@132628	$
+@133405	/1M tokens
+@133896	DeepSeek R1 (January 2025)
+@134043	Active
+@134213	Input Token Price
+@134518	$
+@135282	/1M tokens
+@135538	Output Token Price
+@135844	$
+@136612	/1M tokens
+@137103	GPT-5 Medium (August 2025)
+@137250	Active
+@137420	Input Token Price
+@137725	$
+@138492	/1M tokens
+@138748	Output Token Price
+@139054	$
+@139823	/1M tokens
+@140314	Gemini 2.0 Flash (February 2025)
+@140467	Active
+@140637	Input Token Price
+@140942	$
+@141714	/1M tokens
+@141970	Output Token Price
+@142276	$
+@143052	/1M tokens
+@144231	Update Results
+@144638	Reset to Defaults
+@144883	Additional Resources
+@145084	Getting Started
+@145151	Want to evaluate your agent on ScienceAgentBench ? Follow our comprehensive guide to get started:
+@145429	View Documentation
+@145865	Task Details
+@145929	Browse the complete list of ScienceAgentBench tasks, including problem descriptions and test cases:
+@146221	View Tasks

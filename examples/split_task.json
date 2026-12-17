@@ -1,0 +1,10 @@
+{
+  "goal": "Check whether README.md in the working directory describes this program correctly. Compare three README statements with the source under src/research_orchestrator/: (1) the depth and width limits on delegation, (2) that 'medium' is the lowest effort ever sent, (3) what happens to an interrupted call on resume. For each, say whether the code does what the README says and name the file and function that shows it. Then give one overall verdict.",
+  "acceptance": [
+    "Each of the three statements has a verdict backed by a named file and function",
+    "Any mismatch between README and code is stated explicitly",
+    "Nothing is asserted that was not read in the files"
+  ],
+  "delegate": "require",
+  "review": "always"
+}

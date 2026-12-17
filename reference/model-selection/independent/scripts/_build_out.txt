@@ -1,0 +1,700 @@
+rows 1094 problems 0
+candidate coverage: {'GPT-6.2 Astra': 69, 'GPT-6.2 Sol': 59, 'GPT-6.1 Terra': 99, 'GPT-6.1 Sol': 42, 'GPT-6 Astra': 78, 'Claude Fable 5.2': 106, 'Claude Opus 5.5': 117, 'Claude Sonnet 5.5': 106, 'Claude Haiku 5.5': 102, 'Gemini 4 Neon': 44, 'Gemini 4 Carbon': 57, 'Gemini 4 Argon': 74, 'Gemini 4 Hydrogen': 58, 'Gemini 3.8 Flash': 49}
+
+## [literature-faithfulness] SimpleQA Verified (Epoch run)  <epoch_benchmark_data/simpleqa_verified.csv>
+   Claude Fable 5.2   claude-fable-5-2_max               94.00%                         | 1 of 105 | effort (from id suffix): max
+   GPT-6.2 Astra      gpt-6.2-astra_max                  78.50%                         | 2 of 105 | effort (from id suffix): max
+   Gemini 4 Carbon    gemini-4-carbon_high               77.70%                         | 3 of 105 | effort (from id suffix): high
+   Gemini 4 Argon     gemini-4-argon_high                76.00%                         | 4 of 105 | effort (from id suffix): high
+   GPT-6 Astra        gpt-6-astra_max                    75.60%                         | 5 of 105 | effort (from id suffix): max
+   GPT-6.1 Sol        gpt-6.1-sol_max                    73.90%                         | 6 of 105 | effort (from id suffix): max
+   Claude Opus 5.5    claude-opus-5-5_max                72.20%                         | 8 of 105 | effort (from id suffix): max
+   Gemini 4 Hydrogen  gemini-4-hydrogen_xhigh            70.90%                         | 9 of 105 | effort (from id suffix): xhigh
+   Gemini 3.8 Flash   gemini-3.8-flash_high              69.70%                         | 12 of 105 | effort (from id suffix): high
+   GPT-6.1 Terra      gpt-6.1-terra_max                  57.30%                         | 24 of 105 | effort (from id suffix): max
+   Claude Sonnet 5.5  claude-sonnet-5-5_max              46.50%                         | 43 of 105 | effort (from id suffix): max
+   Claude Haiku 5.5   claude-haiku-5-5_max               23.80%                         | 85 of 105 | effort (from id suffix): max
+
+## [literature-faithfulness] Vectara hallucination leaderboard (HHEM, document summarisation)  <vectara_hallucination_README.md>
+   TOP:antgroup/finix antgroup/finix_s1_32b              1.8% hallucination rate (lower | 1 of 111 | reasoning/effort setting not stated in table
+   GPT-6 Astra        openai/gpt-6-astra                 8.7% hallucination rate (lower | 46 of 111 | reasoning/effort setting not stated in table
+   Claude Opus 5.5    anthropic/claude-opus-5-5          9.9% hallucination rate (lower | 60 of 111 | reasoning/effort setting not stated in table
+   Gemini 4 Argon     google/gemini-4-argon              12.1% hallucination rate (lowe | 83 of 111 | reasoning/effort setting not stated in table
+
+## [literature-faithfulness] AA-Omniscience Index  <aa_leaderboards_models.html>
+   Claude Fable 5.2   Claude Fable 5.2 (Max, Default Fal 66.8 index points              | 1 of 130 | effort/variant as in model name: "Max, Default Fallback"
+   Gemini 4 Neon      Gemini 4 Neon (Xhigh)              54.8 index points              | 6 of 130 | effort/variant as in model name: "Xhigh"
+   Gemini 4 Carbon    Gemini 4 Carbon (High)             53.5 index points              | 8 of 130 | effort/variant as in model name: "High"
+   GPT-6.2 Astra      GPT-6.2 Astra (Max)                50.0 index points              | 10 of 130 | effort/variant as in model name: "Max"
+   Claude Opus 5.5    Claude Opus 5.5 (Max, Default Fall 48.1 index points              | 13 of 130 | effort/variant as in model name: "Max, Default Fallback"
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen (Xhigh)          46.3 index points              | 16 of 130 | effort/variant as in model name: "Xhigh"
+   Gemini 4 Argon     Gemini 4 Argon (High)              46.1 index points              | 17 of 130 | effort/variant as in model name: "High"
+   GPT-6.2 Sol        GPT-6.2 Sol (Max)                  40.4 index points              | 24 of 130 | effort/variant as in model name: "Max"
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (Max, Default Fa 30.5 index points              | 35 of 130 | effort/variant as in model name: "Max, Default Fallback"
+   GPT-6.1 Terra      GPT-6.1 Terra (Max)                29.6 index points              | 38 of 130 | effort/variant as in model name: "Max"
+   Claude Haiku 5.5   Claude Haiku 5.5 (Max)             12.3 index points              | 55 of 130 | effort/variant as in model name: "Max"
+
+## [literature-faithfulness] AA-Omniscience non-hallucination rate  <aa_leaderboards_models.html>
+   Gemini 4 Carbon    Gemini 4 Carbon (Medium)           95.76%                         | 1 of 130 | effort/variant as in model name: "Medium"
+   Gemini 4 Argon     Gemini 4 Argon (High)              95.74%                         | 2 of 130 | effort/variant as in model name: "High"
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen (Xhigh)          91.52%                         | 4 of 130 | effort/variant as in model name: "Xhigh"
+   Gemini 4 Neon      Gemini 4 Neon (High)               86.12%                         | 9 of 130 | effort/variant as in model name: "High"
+   Claude Haiku 5.5   Claude Haiku 5.5 (Max)             65.77%                         | 47 of 130 | effort/variant as in model name: "Max"
+   GPT-6.1 Terra      GPT-6.1 Terra (Max)                65.50%                         | 49 of 130 | effort/variant as in model name: "Max"
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (Max, Default Fa 56.73%                         | 68 of 130 | effort/variant as in model name: "Max, Default Fallback"
+   Claude Opus 5.5    Claude Opus 5.5 (Max, Default Fall 49.66%                         | 73 of 130 | effort/variant as in model name: "Max, Default Fallback"
+   GPT-6.2 Astra      GPT-6.2 Astra (Medium)             45.86%                         | 75 of 130 | effort/variant as in model name: "Medium"
+   GPT-6.2 Sol        GPT-6.2 Sol (Max)                  44.57%                         | 76 of 130 | effort/variant as in model name: "Max"
+   Claude Fable 5.2   Claude Fable 5.2 (Low, Default Fal 43.60%                         | 79 of 130 | effort/variant as in model name: "Low, Default Fallback"
+
+## [literature-faithfulness] AA-Omniscience accuracy  <aa_leaderboards_models.html>
+   Claude Fable 5.2   Claude Fable 5.2 (Max, Default Fal 79.13%                         | 1 of 130 | effort/variant as in model name: "Max, Default Fallback"
+   GPT-6.2 Astra      GPT-6.2 Astra (Max)                68.57%                         | 6 of 130 | effort/variant as in model name: "Max"
+   Claude Opus 5.5    Claude Opus 5.5 (Xhigh, Default Fa 65.53%                         | 9 of 130 | effort/variant as in model name: "Xhigh, Default Fallback"
+   GPT-6.2 Sol        GPT-6.2 Sol (Max)                  61.63%                         | 15 of 130 | effort/variant as in model name: "Max"
+   Gemini 4 Neon      Gemini 4 Neon (Xhigh)              60.47%                         | 19 of 130 | effort/variant as in model name: "Xhigh"
+   Gemini 4 Carbon    Gemini 4 Carbon (High)             58.27%                         | 22 of 130 | effort/variant as in model name: "High"
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (Max, Default Fa 51.47%                         | 26 of 130 | effort/variant as in model name: "Max, Default Fallback"
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen (Xhigh)          50.47%                         | 28 of 130 | effort/variant as in model name: "Xhigh"
+   Gemini 4 Argon     Gemini 4 Argon (Medium)            48.97%                         | 32 of 130 | effort/variant as in model name: "Medium"
+   GPT-6.1 Terra      GPT-6.1 Terra (Xhigh)              48.03%                         | 38 of 130 | effort/variant as in model name: "Xhigh"
+   Claude Haiku 5.5   Claude Haiku 5.5 (Max)             34.67%                         | 73 of 130 | effort/variant as in model name: "Max"
+
+## [literature-faithfulness] AA-LCR (long context reasoning over documents)  <aa_leaderboards_models.html>
+   TOP:Step 5 Preview Step 5 Preview                     88.33%                         | 1 of 237 | effort/variant as in model name: "none"
+   Claude Opus 5.5    Claude Opus 5.5 (Max, Default Fall 84.67%                         | 4 of 237 | effort/variant as in model name: "Max, Default Fallback"
+   Claude Fable 5.2   Claude Fable 5.2 (Max, Default Fal 83.33%                         | 9 of 237 | effort/variant as in model name: "Max, Default Fallback"
+   Claude Haiku 5.5   Claude Haiku 5.5 (Max)             82.67%                         | 18 of 237 | effort/variant as in model name: "Max"
+   GPT-6.1 Terra      GPT-6.1 Terra (Max)                82.67%                         | 18 of 237 | effort/variant as in model name: "Max"
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (Max, Default Fa 82.67%                         | 18 of 237 | effort/variant as in model name: "Max, Default Fallback"
+   Gemini 4 Argon     Gemini 4 Argon (High)              79.67%                         | 43 of 237 | effort/variant as in model name: "High"
+   Gemini 4 Carbon    Gemini 4 Carbon (High)             79.33%                         | 49 of 237 | effort/variant as in model name: "High"
+
+## [literature-faithfulness] LABBench2 incl. LitQA3 (all sub-benchmarks mean)  <edison_labbench2.html>
+   TOP:gpt-5-2        gpt-5-2                            0.609 average score (0-1)      | 1 of 10 | variant: Tools + high
+
+## [science-analysis] GPQA Diamond (Epoch run)  <epoch_benchmark_data/gpqa_diamond.csv>
+   GPT-6.2 Astra      gpt-6.2-astra_max                  96.84%                         | 1 of 341 | effort (from id suffix): max
+   Gemini 4 Hydrogen  gemini-4-hydrogen_xhigh            96.78%                         | 2 of 341 | effort (from id suffix): xhigh
+   Gemini 4 Carbon    gemini-4-carbon_high               96.53%                         | 3 of 341 | effort (from id suffix): high
+   Gemini 4 Argon     gemini-4-argon_high                96.40%                         | 4 of 341 | effort (from id suffix): high
+   Claude Fable 5.2   claude-fable-5-2-fallback_max      96.02%                         | 5 of 341 | effort (from id suffix): max
+   GPT-6 Astra        gpt-6-astra_max                    95.77%                         | 6 of 341 | effort (from id suffix): max
+   Claude Sonnet 5.5  claude-sonnet-5-5_max              95.58%                         | 7 of 341 | effort (from id suffix): max
+   GPT-6.1 Sol        gpt-6.1-sol_max                    95.39%                         | 8 of 341 | effort (from id suffix): max
+   Gemini 3.8 Flash   gemini-3.8-flash_high              95.39%                         | 8 of 341 | effort (from id suffix): high
+   GPT-6.1 Terra      gpt-6.1-terra_max                  94.32%                         | 13 of 341 | effort (from id suffix): max
+   Claude Opus 5.5    claude-opus-5-5-fallback_max       94.07%                         | 18 of 341 | effort (from id suffix): max
+   Claude Haiku 5.5   claude-haiku-5-5_max               89.65%                         | 64 of 341 | effort (from id suffix): max
+
+## [science-analysis] FrontierMath Tiers 1-3 v2 (private)  <epoch_benchmark_data/frontiermath_tiers_1_3_v2.csv>
+   Claude Fable 5.2   claude-fable-5-2_max               95.09%                         | 1 of 127 | effort (from id suffix): max
+   GPT-6.1 Sol        gpt-6.1-sol_max                    93.68%                         | 2 of 127 | effort (from id suffix): max
+   GPT-6 Astra        gpt-6-astra_max                    93.68%                         | 2 of 127 | effort (from id suffix): max
+   GPT-6.2 Astra      gpt-6.2-astra_max                  92.63%                         | 4 of 127 | effort (from id suffix): max
+   Claude Opus 5.5    claude-opus-5-5_max                91.23%                         | 5 of 127 | effort (from id suffix): max
+   GPT-6.1 Terra      gpt-6.1-terra_max                  90.88%                         | 6 of 127 | effort (from id suffix): max
+   Gemini 4 Carbon    gemini-4-carbon_high               90.53%                         | 7 of 127 | effort (from id suffix): high
+   Claude Sonnet 5.5  claude-sonnet-5-5_max              88.77%                         | 11 of 127 | effort (from id suffix): max
+   Gemini 4 Hydrogen  gemini-4-hydrogen_xhigh            88.07%                         | 12 of 127 | effort (from id suffix): xhigh
+   Gemini 4 Argon     gemini-4-argon_high                85.96%                         | 15 of 127 | effort (from id suffix): high
+   Claude Haiku 5.5   claude-haiku-5-5_max               75.09%                         | 26 of 127 | effort (from id suffix): max
+   Gemini 3.8 Flash   gemini-3.8-flash_high              68.42%                         | 37 of 127 | effort (from id suffix): high
+
+## [science-analysis] FrontierMath Tier 4 v2 (private)  <epoch_benchmark_data/frontiermath_tier_4_v2.csv>
+   Claude Fable 5.2   claude-fable-5-2_max               100.00%                        | 1 of 83 | effort (from id suffix): max
+   GPT-6.2 Astra      gpt-6.2-astra_max                  100.00%                        | 1 of 83 | effort (from id suffix): max
+   GPT-6.1 Sol        gpt-6.1-sol_max                    100.00%                        | 1 of 83 | effort (from id suffix): max
+   GPT-6 Astra        gpt-6-astra_high                   97.60%                         | 4 of 83 | effort (from id suffix): high
+   Gemini 4 Carbon    gemini-4-carbon_high               95.12%                         | 8 of 83 | effort (from id suffix): high
+   Claude Opus 5.5    claude-opus-5-5_max                95.00%                         | 9 of 83 | effort (from id suffix): max
+   GPT-6.1 Terra      gpt-6.1-terra_max                  92.68%                         | 10 of 83 | effort (from id suffix): max
+   Gemini 4 Hydrogen  gemini-4-hydrogen_xhigh            87.80%                         | 13 of 83 | effort (from id suffix): xhigh
+   Claude Sonnet 5.5  claude-sonnet-5-5_max              80.49%                         | 18 of 83 | effort (from id suffix): max
+   Gemini 4 Argon     gemini-4-argon_high                78.05%                         | 20 of 83 | effort (from id suffix): high
+   Claude Haiku 5.5   claude-haiku-5-5_max               46.34%                         | 33 of 83 | effort (from id suffix): max
+   Gemini 3.8 Flash   gemini-3.8-flash_high              21.95%                         | 59 of 83 | effort (from id suffix): high
+
+## [science-analysis] Humanity's Last Exam (Epoch mirror)  <epoch_benchmark_data/hle_external.csv>
+   GPT-6 Astra        gpt-6-astra_unknown                54.80%                         | 1 of 56 | effort (from id suffix): not stated
+   Claude Sonnet 5.5  claude-sonnet-5-5_xhigh            46.12%                         | 4 of 56 | effort (from id suffix): xhigh
+   Gemini 3.8 Flash   gemini-3.8-flash_unknown           44.52%                         | 5 of 56 | effort (from id suffix): not stated
+   Claude Haiku 5.5   claude-haiku-5-5_unknown           30.12%                         | 13 of 56 | effort (from id suffix): not stated
+
+## [science-analysis] CritPt (physics research problems; Epoch mirror)  <epoch_benchmark_data/critpt_external.csv>
+   Gemini 4 Carbon    gemini-4-carbon_high               36.00%                         | 1 of 271 | effort (from id suffix): high
+   Claude Fable 5.2   claude-fable-5-2_xhigh             35.71%                         | 2 of 271 | effort (from id suffix): xhigh
+   GPT-6 Astra        gpt-6-astra_max                    31.71%                         | 6 of 271 | effort (from id suffix): max
+   Claude Opus 5.5    claude-opus-5-5_max                31.71%                         | 6 of 271 | effort (from id suffix): max
+   GPT-6.1 Sol        gpt-6.1-sol_max                    31.71%                         | 6 of 271 | effort (from id suffix): max
+   Claude Sonnet 5.5  claude-sonnet-5-5_max              31.43%                         | 11 of 271 | effort (from id suffix): max
+   GPT-6.1 Terra      gpt-6.1-terra_max                  28.00%                         | 33 of 271 | effort (from id suffix): max
+   Gemini 4 Argon     gemini-4-argon_high                27.14%                         | 39 of 271 | effort (from id suffix): high
+   Claude Haiku 5.5   claude-haiku-5-5_xhigh             22.57%                         | 64 of 271 | effort (from id suffix): xhigh
+   Gemini 3.8 Flash   gemini-3.8-flash_high              18.29%                         | 80 of 271 | effort (from id suffix): high
+
+## [science-analysis] SciCode (Epoch mirror of Artificial Analysis)  <epoch_benchmark_data/scicode_external.csv>
+   Claude Fable 5.2   claude-fable-5-2_max               67.71%                         | 1 of 245 | effort (from id suffix): max
+   Claude Opus 5.5    claude-opus-5-5_max                66.90%                         | 2 of 245 | effort (from id suffix): max
+   Gemini 4 Carbon    gemini-4-carbon_high               64.24%                         | 5 of 245 | effort (from id suffix): high
+   Gemini 4 Argon     gemini-4-argon_high                61.81%                         | 7 of 245 | effort (from id suffix): high
+   Claude Sonnet 5.5  claude-sonnet-5-5_max              61.00%                         | 8 of 245 | effort (from id suffix): max
+   Gemini 3.8 Flash   gemini-3.8-flash_high              56.60%                         | 44 of 245 | effort (from id suffix): high
+   GPT-6 Astra        gpt-6-astra_max                    56.48%                         | 46 of 245 | effort (from id suffix): max
+   GPT-6.1 Sol        gpt-6.1-sol_high                   55.79%                         | 54 of 245 | effort (from id suffix): high
+   GPT-6.1 Terra      gpt-6.1-terra_max                  55.09%                         | 59 of 245 | effort (from id suffix): max
+   Claude Haiku 5.5   claude-haiku-5-5_max               54.98%                         | 62 of 245 | effort (from id suffix): max
+
+## [science-analysis] WeirdML v3  <epoch_benchmark_data/weirdml_v3_external.csv>
+   Claude Fable 5.2   claude-fable-5-2_xhigh             43.09%                         | 1 of 27 | effort (from id suffix): xhigh
+   GPT-6 Astra        gpt-6-astra_xhigh                  42.22%                         | 2 of 27 | effort (from id suffix): xhigh
+   GPT-6.1 Sol        gpt-6.1-sol_xhigh                  38.25%                         | 3 of 27 | effort (from id suffix): xhigh
+   Claude Opus 5.5    claude-opus-5-5_xhigh              31.20%                         | 4 of 27 | effort (from id suffix): xhigh
+   GPT-6.1 Terra      gpt-6.1-terra_xhigh                28.09%                         | 5 of 27 | effort (from id suffix): xhigh
+   Gemini 4 Argon     gemini-4-argon_high                20.26%                         | 7 of 27 | effort (from id suffix): high
+   Claude Sonnet 5.5  claude-sonnet-5-5_xhigh            19.94%                         | 8 of 27 | effort (from id suffix): xhigh
+   Claude Haiku 5.5   claude-haiku-5-5_xhigh             11.70%                         | 14 of 27 | effort (from id suffix): xhigh
+   Gemini 3.8 Flash   gemini-3.8-flash_high              7.38%                          | 20 of 27 | effort (from id suffix): high
+
+## [science-analysis] HLE-Diamond (as run by Artificial Analysis)  <aa_leaderboards_models.html>
+   Claude Fable 5.2   Claude Fable 5.2 (Max, Default Fal 80.20%                         | 1 of 150 | effort/variant as in model name: "Max, Default Fallback"
+   GPT-6.2 Astra      GPT-6.2 Astra (Max)                72.20%                         | 4 of 150 | effort/variant as in model name: "Max"
+   Gemini 4 Neon      Gemini 4 Neon (Xhigh)              71.30%                         | 5 of 150 | effort/variant as in model name: "Xhigh"
+   Gemini 4 Carbon    Gemini 4 Carbon (High)             69.10%                         | 6 of 150 | effort/variant as in model name: "High"
+   Claude Opus 5.5    Claude Opus 5.5 (Max, Default Fall 67.90%                         | 8 of 150 | effort/variant as in model name: "Max, Default Fallback"
+   GPT-6.2 Sol        GPT-6.2 Sol (Max)                  64.00%                         | 13 of 150 | effort/variant as in model name: "Max"
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen (Xhigh)          58.80%                         | 19 of 150 | effort/variant as in model name: "Xhigh"
+   Gemini 4 Argon     Gemini 4 Argon (High)              56.70%                         | 21 of 150 | effort/variant as in model name: "High"
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (Max, Default Fa 53.30%                         | 26 of 150 | effort/variant as in model name: "Max, Default Fallback"
+   GPT-6.1 Terra      GPT-6.1 Terra (Max)                47.30%                         | 32 of 150 | effort/variant as in model name: "Max"
+   Claude Haiku 5.5   Claude Haiku 5.5 (Max)             29.60%                         | 48 of 150 | effort/variant as in model name: "Max"
+
+## [science-analysis] CritPt v2 hard (Artificial Analysis)  <aa_leaderboards_models.html>
+   Claude Fable 5.2   Claude Fable 5.2 (Max, Default Fal 76.50%                         | 1 of 125 | effort/variant as in model name: "Max, Default Fallback"
+   GPT-6.2 Astra      GPT-6.2 Astra (Max)                71.50%                         | 4 of 125 | effort/variant as in model name: "Max"
+   Gemini 4 Carbon    Gemini 4 Carbon (Medium)           69.00%                         | 7 of 125 | effort/variant as in model name: "Medium"
+   Claude Opus 5.5    Claude Opus 5.5 (Max, Default Fall 68.00%                         | 9 of 125 | effort/variant as in model name: "Max, Default Fallback"
+   GPT-6.1 Terra      GPT-6.1 Terra (Max)                68.00%                         | 9 of 125 | effort/variant as in model name: "Max"
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen (Xhigh)          66.00%                         | 13 of 125 | effort/variant as in model name: "Xhigh"
+   GPT-6.2 Sol        GPT-6.2 Sol (Medium)               64.00%                         | 15 of 125 | effort/variant as in model name: "Medium"
+   Gemini 4 Neon      Gemini 4 Neon (Low)                62.00%                         | 18 of 125 | effort/variant as in model name: "Low"
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (Max, Default Fa 59.00%                         | 30 of 125 | effort/variant as in model name: "Max, Default Fallback"
+   Gemini 4 Argon     Gemini 4 Argon (Medium)            53.50%                         | 37 of 125 | effort/variant as in model name: "Medium"
+   Claude Haiku 5.5   Claude Haiku 5.5 (Xhigh)           47.50%                         | 45 of 125 | effort/variant as in model name: "Xhigh"
+
+## [science-analysis] Terminal-Bench Science (Artificial Analysis)  <aa_leaderboards_models.html>
+   GPT-6.2 Astra      GPT-6.2 Astra (Xhigh)              78.57%                         | 1 of 125 | effort/variant as in model name: "Xhigh"
+   Claude Fable 5.2   Claude Fable 5.2 (Max, Default Fal 73.33%                         | 5 of 125 | effort/variant as in model name: "Max, Default Fallback"
+   Gemini 4 Neon      Gemini 4 Neon (Xhigh)              70.00%                         | 6 of 125 | effort/variant as in model name: "Xhigh"
+   GPT-6.2 Sol        GPT-6.2 Sol (Max)                  67.62%                         | 8 of 125 | effort/variant as in model name: "Max"
+   Gemini 4 Carbon    Gemini 4 Carbon (High)             64.76%                         | 13 of 125 | effort/variant as in model name: "High"
+   Claude Opus 5.5    Claude Opus 5.5 (Xhigh, Default Fa 61.90%                         | 15 of 125 | effort/variant as in model name: "Xhigh, Default Fallback"
+   GPT-6.1 Terra      GPT-6.1 Terra (Max)                57.62%                         | 20 of 125 | effort/variant as in model name: "Max"
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (Max, Default Fa 53.33%                         | 23 of 125 | effort/variant as in model name: "Max, Default Fallback"
+   Gemini 4 Argon     Gemini 4 Argon (High)              52.86%                         | 24 of 125 | effort/variant as in model name: "High"
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen (Xhigh)          49.52%                         | 27 of 125 | effort/variant as in model name: "Xhigh"
+   Claude Haiku 5.5   Claude Haiku 5.5 (Max)             20.00%                         | 45 of 125 | effort/variant as in model name: "Max"
+
+## [science-analysis] SciCode (Artificial Analysis)  <aa_leaderboards_models.html>
+   Claude Fable 5.2   Claude Fable 5.2 (Max, Default Fal 67.71%                         | 1 of 126 | effort/variant as in model name: "Max, Default Fallback"
+   Claude Opus 5.5    Claude Opus 5.5 (Max, Default Fall 66.90%                         | 2 of 126 | effort/variant as in model name: "Max, Default Fallback"
+   Gemini 4 Argon     Gemini 4 Argon (High)              61.81%                         | 6 of 126 | effort/variant as in model name: "High"
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (Max, Default Fa 61.00%                         | 7 of 126 | effort/variant as in model name: "Max, Default Fallback"
+   GPT-6.1 Terra      GPT-6.1 Terra (Max)                55.09%                         | 28 of 126 | effort/variant as in model name: "Max"
+   Claude Haiku 5.5   Claude Haiku 5.5 (Max)             54.98%                         | 29 of 126 | effort/variant as in model name: "Max"
+
+## [science-analysis] Humanity's Last Exam Diamond (Scale/CAIS, 1000 questions, closed-book)  <scale_hle_diamond.html>
+   Claude Fable 5.2   claude-fable-5-2                   72.40%                         | 1 of 22 (r | settings as written in model name
+   GPT-6 Astra        gpt-6-astra                        60.60%                         | 2 of 22 (r | settings as written in model name
+   Claude Opus 5.5    claude-opus-5-5                    55.00%                         | 3 of 22 (r | settings as written in model name
+   Gemini 4 Argon     gemini-4-argon                     53.20%                         | 4 of 22 (r | settings as written in model name
+   Claude Sonnet 5.5  claude-sonnet-5-5                  37.50%                         | 7 of 22 (r | settings as written in model name
+   GPT-6.1 Terra      gpt-6.1-terra                      35.70%                         | 9 of 22 (r | settings as written in model name
+   Gemini 3.8 Flash   gemini-3.8-flash                   34.30%                         | 10 of 22 ( | settings as written in model name
+
+## [science-analysis] DrugDiscoveryBench (82 tasks, pass rate, mean of 3 runs)  <scale_drugdiscoverybench.html>
+   Gemini 4 Carbon    Gemini 4 Carbon (mini-swe-agent) h 71.50%                         | 1 of 32 (r | settings as written in model name
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen (mini-swe-agent) 69.10%                         | 2 of 32 (r | settings as written in model name
+   GPT-6 Astra        GPT 6 Astra (mini-SWE-agent) max   68.70%                         | 3 of 32 (r | settings as written in model name
+   GPT-6.2 Astra      GPT 6.2 Astra (Codex) xhigh        65.45%                         | 4 of 32 (r | settings as written in model name
+   Gemini 4 Argon     Gemini 4 Argon (mini-swe-agent) hi 65.40%                         | 6 of 32 (r | settings as written in model name
+   GPT-6.2 Sol        GPT 6.2 Sol (Codex) xhigh          62.20%                         | 9 of 32 (r | settings as written in model name
+   GPT-6.1 Terra      GPT 6.1 Terra (Codex) xhigh        58.13%                         | 11 of 32 ( | settings as written in model name
+
+## [science-analysis] Vals Science Index (biology data investigation, mechanism discovery, research workflows)  <vals_science_index.html>
+   GPT-6.2 Astra      GPT-6.2 Astra                      68.44%                         | 1 of 28 | reasoning effort not stated in table
+   GPT-6 Astra        GPT-6 Astra                        65.09%                         | 2 of 28 | reasoning effort not stated in table
+   Claude Fable 5.2   Claude Fable 5.2                   63.74%                         | 3 of 28 | reasoning effort not stated in table
+   Gemini 4 Neon      Gemini 4 Neon                      62.63%                         | 4 of 28 | reasoning effort not stated in table
+   GPT-6.1 Sol        GPT-6.1 Sol                        59.63%                         | 5 of 28 | reasoning effort not stated in table
+   Claude Sonnet 5.5  Claude Sonnet 5.5                  59.12%                         | 6 of 28 | reasoning effort not stated in table
+   Claude Opus 5.5    Claude Opus 5.5                    58.65%                         | 7 of 28 | reasoning effort not stated in table
+   GPT-6.2 Sol        GPT-6.2 Sol                        57.76%                         | 8 of 28 | reasoning effort not stated in table
+   Gemini 4 Argon     Gemini 4 Argon                     55.36%                         | 9 of 28 | reasoning effort not stated in table
+   Claude Haiku 5.5   Claude Haiku 5.5                   38.50%                         | 16 of 28 | reasoning effort not stated in table
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   35.76%                         | 18 of 28 | reasoning effort not stated in table
+
+## [science-analysis] BioMysteryBench (Vals run)  <vals_biomysterybench.html>
+   Claude Fable 5.2   Claude Fable 5.2                   83.70%                         | 1 of 34 | reasoning effort not stated in table
+   Claude Sonnet 5.5  Claude Sonnet 5.5                  81.11%                         | 2 of 34 | reasoning effort not stated in table
+   GPT-6.2 Astra      GPT-6.2 Astra                      80.74%                         | 3 of 34 | reasoning effort not stated in table
+   Gemini 4 Neon      Gemini 4 Neon                      80.00%                         | 4 of 34 | reasoning effort not stated in table
+   GPT-6.1 Sol        GPT-6.1 Sol                        79.63%                         | 5 of 34 | reasoning effort not stated in table
+   GPT-6 Astra        GPT-6 Astra                        79.26%                         | 6 of 34 | reasoning effort not stated in table
+   Claude Opus 5.5    Claude Opus 5.5                    79.26%                         | 7 of 34 | reasoning effort not stated in table
+   GPT-6.2 Sol        GPT-6.2 Sol                        77.78%                         | 9 of 34 | reasoning effort not stated in table
+   Gemini 4 Argon     Gemini 4 Argon                     76.30%                         | 10 of 34 | reasoning effort not stated in table
+   Claude Haiku 5.5   Claude Haiku 5.5                   70.37%                         | 17 of 34 | reasoning effort not stated in table
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   62.22%                         | 29 of 34 | reasoning effort not stated in table
+
+## [science-analysis] MysteryMechanism (Vals run)  <vals_mysterymechanism.html>
+   GPT-6 Astra        GPT-6 Astra                        53.15%                         | 1 of 34 | reasoning effort not stated in table
+   GPT-6.2 Astra      GPT-6.2 Astra                      53.15%                         | 2 of 34 | reasoning effort not stated in table
+   Claude Fable 5.2   Claude Fable 5.2                   51.80%                         | 3 of 34 | reasoning effort not stated in table
+   Claude Opus 5.5    Claude Opus 5.5                    49.55%                         | 4 of 34 | reasoning effort not stated in table
+   Claude Sonnet 5.5  Claude Sonnet 5.5                  49.10%                         | 5 of 34 | reasoning effort not stated in table
+   GPT-6.1 Sol        GPT-6.1 Sol                        46.40%                         | 7 of 34 | reasoning effort not stated in table
+   Gemini 4 Argon     Gemini 4 Argon                     45.49%                         | 8 of 34 | reasoning effort not stated in table
+   Gemini 4 Neon      Gemini 4 Neon                      45.05%                         | 9 of 34 | reasoning effort not stated in table
+   GPT-6.2 Sol        GPT-6.2 Sol                        36.94%                         | 11 of 34 | reasoning effort not stated in table
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   36.49%                         | 12 of 34 | reasoning effort not stated in table
+   Claude Haiku 5.5   Claude Haiku 5.5                   35.13%                         | 14 of 34 | reasoning effort not stated in table
+
+## [science-analysis] Terminal-Bench Science (Vals run)  <vals_terminal-bench-science.html>
+   GPT-6.2 Astra      GPT-6.2 Astra                      71.43%                         | 1 of 48 | reasoning effort not stated in table
+   Gemini 4 Neon      Gemini 4 Neon                      62.86%                         | 2 of 48 | reasoning effort not stated in table
+   GPT-6 Astra        GPT-6 Astra                        62.86%                         | 3 of 48 | reasoning effort not stated in table
+   GPT-6.2 Sol        GPT-6.2 Sol                        58.57%                         | 4 of 48 | reasoning effort not stated in table
+   Claude Fable 5.2   Claude Fable 5.2                   55.71%                         | 5 of 48 | reasoning effort not stated in table
+   GPT-6.1 Sol        GPT-6.1 Sol                        52.86%                         | 6 of 48 | reasoning effort not stated in table
+   Claude Opus 5.5    Claude Opus 5.5                    47.14%                         | 7 of 48 | reasoning effort not stated in table
+   Claude Sonnet 5.5  Claude Sonnet 5.5                  47.14%                         | 8 of 48 | reasoning effort not stated in table
+   Gemini 4 Argon     Gemini 4 Argon                     44.29%                         | 9 of 48 | reasoning effort not stated in table
+   Claude Haiku 5.5   Claude Haiku 5.5                   10.00%                         | 22 of 48 | reasoning effort not stated in table
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   8.57%                          | 24 of 48 | reasoning effort not stated in table
+
+## [science-analysis] GPQA (Vals run)  <vals_gpqa.html>
+   TOP:Gemini 3.1 Pro Gemini 3.1 Pro Preview (02/26)     95.45%                         | 1 of 138 | reasoning effort not stated in table
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   94.44%                         | 4 of 138 | reasoning effort not stated in table
+
+## [science-analysis] LiveBench 2.0 release 20261106: data_analysis  <livebench2_20261106_table.csv>
+   Gemini 4 Carbon    gemini-4-carbon                    86.5 (category score, 0-100)   | 1 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 4 Argon     gemini-4-argon                     85.2 (category score, 0-100)   | 2 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.2 Astra      gpt-6.2-astra                      84.1 (category score, 0-100)   | 3 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 4 Hydrogen  gemini-4-hydrogen                  83.2 (category score, 0-100)   | 5 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6 Astra        gpt-6-astra                        83.0 (category score, 0-100)   | 6 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.1 Sol        gpt-6.1-sol                        82.7 (category score, 0-100)   | 7 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.1 Terra      gpt-6.1-terra                      82.3 (category score, 0-100)   | 8 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Fable 5.2   claude-fable-5.2                   81.5 (category score, 0-100)   | 10 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.2 Sol        gpt-6.2-sol                        81.1 (category score, 0-100)   | 11 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Opus 5.5    claude-opus-5.5                    80.3 (category score, 0-100)   | 12 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Sonnet 5.5  claude-sonnet-5.5                  59.5 (category score, 0-100)   | 35 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 3.8 Flash   gemini-3.8-flash                   54.0 (category score, 0-100)   | 36 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Haiku 5.5   claude-haiku-5.5                   53.1 (category score, 0-100)   | 38 of 38 | reasoning effort/harness not stated in table.csv
+
+## [science-analysis] LiveBench 2.0 release 20261106: research  <livebench2_20261106_table.csv>
+   Claude Fable 5.2   claude-fable-5.2                   94.5 (category score, 0-100)   | 1 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 4 Carbon    gemini-4-carbon                    92.5 (category score, 0-100)   | 3 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.2 Astra      gpt-6.2-astra                      91.5 (category score, 0-100)   | 4 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6 Astra        gpt-6-astra                        90.6 (category score, 0-100)   | 5 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.2 Sol        gpt-6.2-sol                        90.1 (category score, 0-100)   | 6 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.1 Sol        gpt-6.1-sol                        90.0 (category score, 0-100)   | 7 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Opus 5.5    claude-opus-5.5                    88.9 (category score, 0-100)   | 9 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Sonnet 5.5  claude-sonnet-5.5                  88.0 (category score, 0-100)   | 12 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 4 Argon     gemini-4-argon                     86.8 (category score, 0-100)   | 13 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 4 Hydrogen  gemini-4-hydrogen                  86.8 (category score, 0-100)   | 13 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Haiku 5.5   claude-haiku-5.5                   84.3 (category score, 0-100)   | 17 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 3.8 Flash   gemini-3.8-flash                   79.4 (category score, 0-100)   | 24 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.1 Terra      gpt-6.1-terra                      79.1 (category score, 0-100)   | 25 of 38 | reasoning effort/harness not stated in table.csv
+
+## [science-analysis] matplotgym (Tuva AI; scientific figure from data + claim; all fields, 668 tasks)  <tuva_matplotgym.html>
+   GPT-6 Astra        GPT-6 Astra                        58.0 mean score (0-100) ±0.9 S | 1 of 9 | effort setting not stated on page
+
+## [science-analysis] BixBench3 (20 research-study-scale computational biology tasks, 138 graded artifacts)  <edison_bixbench3.html>
+   Gemini 4 Argon     gemini-4-argon                     0.523 average score (0-1)      | 1 of 20 | effort not stated on page
+   Claude Opus 5.5    claude-opus-5.5                    0.502 average score (0-1)      | 3 of 20 | effort not stated on page
+   GPT-6 Astra        gpt-6-astra                        0.492 average score (0-1)      | 4 of 20 | effort not stated on page
+
+## [science-analysis] Epoch Automation Report tasks: Data insight generation  <epoch_pub_real_work_figure1_heatmap.png>
+   Claude Fable 5.2   Claude Fable 5.2                   85% (100% = standard expected  | 1 of 6 | effort/harness not stated in figure
+   Claude Opus 5.5    Claude Opus 5.5                    85% (100% = standard expected  | 1 of 6 | effort/harness not stated in figure
+   Gemini 4 Argon     Gemini 4 Argon                     73% (100% = standard expected  | 4 of 6 | effort/harness not stated in figure
+   GPT-6.2 Astra      GPT-6.2 Astra                      70% (100% = standard expected  | 5 of 6 | effort/harness not stated in figure
+   GPT-6 Astra        GPT-6 Astra                        69% (100% = standard expected  | 6 of 6 | effort/harness not stated in figure
+
+## [science-analysis] Epoch Automation Report tasks: Research design  <epoch_pub_real_work_figure1_heatmap.png>
+   Claude Fable 5.2   Claude Fable 5.2                   72% (100% = standard expected  | 1 of 6 | effort/harness not stated in figure
+   Claude Opus 5.5    Claude Opus 5.5                    69% (100% = standard expected  | 2 of 6 | effort/harness not stated in figure
+   GPT-6 Astra        GPT-6 Astra                        66% (100% = standard expected  | 3 of 6 | effort/harness not stated in figure
+   GPT-6.2 Astra      GPT-6.2 Astra                      63% (100% = standard expected  | 4 of 6 | effort/harness not stated in figure
+   Gemini 4 Argon     Gemini 4 Argon                     53% (100% = standard expected  | 6 of 6 | effort/harness not stated in figure
+
+## [long-task] Vending-Bench 2 (Epoch mirror of Andon Labs)  <epoch_benchmark_data/vending_bench_2_external.csv>
+   Gemini 4 Carbon    gemini-4-carbon_unknown            16484.21 (Score column; unit n | 1 of 74 | effort (from id suffix): not stated
+   GPT-6 Astra        gpt-6-astra_unknown                15514.70 (Score column; unit n | 2 of 74 | effort (from id suffix): not stated
+   Gemini 4 Hydrogen  gemini-4-hydrogen_unknown          14549.49 (Score column; unit n | 3 of 74 | effort (from id suffix): not stated
+   Gemini 4 Argon     gemini-4-argon_unknown             13718.16 (Score column; unit n | 5 of 74 | effort (from id suffix): not stated
+   GPT-6.1 Sol        gpt-6.1-sol_unknown                12860.61 (Score column; unit n | 6 of 74 | effort (from id suffix): not stated
+   Claude Sonnet 5.5  claude-sonnet-5-5_unknown          11165.28 (Score column; unit n | 8 of 74 | effort (from id suffix): not stated
+   Claude Fable 5.2   claude-fable-5-2_unknown           9628.48 (Score column; unit no | 11 of 74 | effort (from id suffix): not stated
+   Claude Opus 5.5    claude-opus-5-5_unknown            9235.25 (Score column; unit no | 14 of 74 | effort (from id suffix): not stated
+   GPT-6.1 Terra      gpt-6.1-terra_unknown              9107.46 (Score column; unit no | 15 of 74 | effort (from id suffix): not stated
+   Gemini 3.8 Flash   gemini-3.8-flash_unknown           5093.79 (Score column; unit no | 36 of 74 | effort (from id suffix): not stated
+   Claude Haiku 5.5   claude-haiku-5-5_unknown           3602.46 (Score column; unit no | 51 of 74 | effort (from id suffix): not stated
+
+## [long-task] OSWorld 2.0  <epoch_benchmark_data/osworld_2_external.csv>
+   TOP:claude-opus-5_ claude-opus-5_max                  31.43%                         | 1 of 16 | effort (from id suffix): max
+
+## [long-task] OSWorld (original)  <epoch_benchmark_data/os_world_external.csv>
+   TOP:claude-sonnet- claude-sonnet-4-6                  72.10%                         | 1 of 20 | effort (from id suffix): not stated
+
+## [long-task] APEX-Agents  <epoch_benchmark_data/apex_agents_external.csv>
+   Gemini 4 Carbon    gemini-4-carbon_unknown            84.20%                         | 1 of 66 | effort (from id suffix): not stated
+   Gemini 4 Argon     gemini-4-argon_unknown             82.40%                         | 2 of 66 | effort (from id suffix): not stated
+   Claude Fable 5.2   claude-fable-5-2_unknown           80.10%                         | 3 of 66 | effort (from id suffix): not stated
+   Gemini 4 Hydrogen  gemini-4-hydrogen_unknown          78.00%                         | 4 of 66 | effort (from id suffix): not stated
+   Claude Sonnet 5.5  claude-sonnet-5-5_max              75.50%                         | 5 of 66 | effort (from id suffix): max
+   Claude Opus 5.5    claude-opus-5-5_max                73.50%                         | 6 of 66 | effort (from id suffix): max
+   GPT-6.1 Terra      gpt-6.1-terra_max                  68.30%                         | 10 of 66 | effort (from id suffix): max
+   GPT-6 Astra        gpt-6-astra_unknown                64.70%                         | 16 of 66 | effort (from id suffix): not stated
+   Gemini 3.8 Flash   gemini-3.8-flash_unknown           64.30%                         | 17 of 66 | effort (from id suffix): not stated
+   GPT-6.1 Sol        gpt-6.1-sol_max                    60.00%                         | 21 of 66 | effort (from id suffix): max
+   Claude Haiku 5.5   claude-haiku-5-5_max               56.10%                         | 27 of 66 | effort (from id suffix): max
+
+## [long-task] Remote Labor Index (Epoch mirror)  <epoch_benchmark_data/rli_external.csv>
+   Claude Fable 5.2   claude-fable-5-2_unknown           41.25%                         | 1 of 20 | effort (from id suffix): not stated
+   Claude Opus 5.5    claude-opus-5-5_unknown            21.25%                         | 2 of 20 | effort (from id suffix): not stated
+   GPT-6 Astra        gpt-6-astra_unknown                20.83%                         | 3 of 20 | effort (from id suffix): not stated
+   Gemini 4 Argon     gemini-4-argon_unknown             17.08%                         | 5 of 20 | effort (from id suffix): not stated
+   Gemini 3.8 Flash   gemini-3.8-flash_unknown           5.83%                          | 11 of 20 | effort (from id suffix): not stated
+
+## [long-task] PostTrainBench  <epoch_benchmark_data/posttrainbench_external.csv>
+   TOP:claude-fable-5 claude-fable-5-1_max               44.65%                         | 1 of 22 | effort (from id suffix): max
+   Claude Fable 5.2   claude-fable-5-2_max               44.64%                         | 2 of 22 | effort (from id suffix): max
+   Claude Opus 5.5    claude-opus-5-5_max                43.80%                         | 3 of 22 | effort (from id suffix): max
+   GPT-6 Astra        gpt-6-astra_max                    41.88%                         | 4 of 22 | effort (from id suffix): max
+   Gemini 4 Carbon    gemini-4-carbon_high               40.98%                         | 5 of 22 | effort (from id suffix): high
+   Gemini 4 Argon     gemini-4-argon_high                40.44%                         | 6 of 22 | effort (from id suffix): high
+   GPT-6.1 Sol        gpt-6.1-sol_max                    38.79%                         | 7 of 22 | effort (from id suffix): max
+
+## [long-task] FrontierSWE  <epoch_benchmark_data/frontierswe_external.csv>
+   Claude Fable 5.2   claude-fable-5-2_max               69.94%                         | 1 of 25 | effort (from id suffix): max
+   GPT-6 Astra        gpt-6-astra_max                    65.51%                         | 2 of 25 | effort (from id suffix): max
+   Claude Opus 5.5    claude-opus-5-5_max                62.33%                         | 3 of 25 | effort (from id suffix): max
+   Claude Sonnet 5.5  claude-sonnet-5-5_max              61.89%                         | 4 of 25 | effort (from id suffix): max
+   Gemini 4 Carbon    gemini-4-carbon_high               61.20%                         | 5 of 25 | effort (from id suffix): high
+   Gemini 4 Argon     gemini-4-argon_high                54.96%                         | 7 of 25 | effort (from id suffix): high
+   Gemini 4 Hydrogen  gemini-4-hydrogen_high             53.11%                         | 8 of 25 | effort (from id suffix): high
+   Claude Haiku 5.5   claude-haiku-5-5_max               43.77%                         | 11 of 25 | effort (from id suffix): max
+   Gemini 3.8 Flash   gemini-3.8-flash_high              19.63%                         | 20 of 25 | effort (from id suffix): high
+
+## [long-task] METR 50% time horizon (Epoch mirror)  <epoch_benchmark_data/metr_time_horizons_external.csv>
+   TOP:claude-mythos- claude-mythos-preview-early        1044.8 minutes                 | 1 of 49 | effort (from id suffix): not stated
+
+## [long-task] Terminal-Bench (Epoch mirror, older version)  <epoch_benchmark_data/terminalbench_external.csv>
+   TOP:gpt-5.5_unknow gpt-5.5_unknown                    84.72%                         | 1 of 202 | effort (from id suffix): not stated
+
+## [long-task] Terminal-Bench 4.0 (Artificial Analysis)  <aa_leaderboards_models.html>
+   TOP:Kimi K3.1 Pro  Kimi K3.1 Pro                      67.17%                         | 1 of 156 | effort/variant as in model name: "none"
+   Gemini 4 Carbon    Gemini 4 Carbon (High)             65.15%                         | 2 of 156 | effort/variant as in model name: "High"
+   GPT-6.2 Astra      GPT-6.2 Astra (Xhigh)              64.14%                         | 3 of 156 | effort/variant as in model name: "Xhigh"
+   Gemini 4 Neon      Gemini 4 Neon (Xhigh)              63.64%                         | 5 of 156 | effort/variant as in model name: "Xhigh"
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (Max, Default Fa 63.64%                         | 5 of 156 | effort/variant as in model name: "Max, Default Fallback"
+   Claude Fable 5.2   Claude Fable 5.2 (Xhigh, Default F 61.62%                         | 8 of 156 | effort/variant as in model name: "Xhigh, Default Fallback"
+   GPT-6.2 Sol        GPT-6.2 Sol (Max)                  60.10%                         | 11 of 156 | effort/variant as in model name: "Max"
+   Claude Opus 5.5    Claude Opus 5.5 (Max, Default Fall 59.60%                         | 13 of 156 | effort/variant as in model name: "Max, Default Fallback"
+   Gemini 4 Argon     Gemini 4 Argon (High)              57.07%                         | 19 of 156 | effort/variant as in model name: "High"
+   GPT-6.1 Terra      GPT-6.1 Terra (Max)                55.56%                         | 25 of 156 | effort/variant as in model name: "Max"
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen (High)           54.04%                         | 30 of 156 | effort/variant as in model name: "High"
+   Claude Haiku 5.5   Claude Haiku 5.5 (Max)             32.83%                         | 49 of 156 | effort/variant as in model name: "Max"
+
+## [long-task] HiL-Bench (asks clarifying questions when information is missing)  <scale_hil.html>
+   Claude Fable 5.2   Claude Fable 5.2 (*public set only 80.00%                         | 1 of 36 (r | settings as written in model name
+   GPT-6.1 Terra      GPT 6.1 Terra                      68.00%                         | 3 of 36 (r | settings as written in model name
+   GPT-6 Astra        GPT 6 Astra                        65.32%                         | 6 of 36 (r | settings as written in model name
+   GPT-6.1 Sol        GPT 6.1 Sol                        62.33%                         | 7 of 36 (r | settings as written in model name
+   Gemini 4 Argon     Gemini 4 Argon                     62.00%                         | 8 of 36 (r | settings as written in model name
+   Claude Opus 5.5    Claude Opus 5.5                    59.00%                         | 13 of 36 ( | settings as written in model name
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen                  55.33%                         | 17 of 36 ( | settings as written in model name
+   Gemini 4 Carbon    Gemini 4 Carbon                    50.33%                         | 18 of 36 ( | settings as written in model name
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   41.47%                         | 23 of 36 ( | settings as written in model name
+
+## [long-task] MCP Atlas (tool use via MCP)  <scale_mcp_atlas.html>
+   Gemini 4 Argon     Gemini-4-Argon                     90.70%                         | 1 of 37 (r | settings as written in model name
+   Claude Opus 5.5    Opus 5.5                           85.40%                         | 5 of 37 (r | settings as written in model name
+
+## [long-task] Terminal-Bench 4 (Vals run)  <vals_terminal-bench-4.html>
+   Claude Fable 5.2   Claude Fable 5.2                   65.15%                         | 1 of 69 | reasoning effort not stated in table
+   Claude Opus 5.5    Claude Opus 5.5                    65.15%                         | 2 of 69 | reasoning effort not stated in table
+   Claude Sonnet 5.5  Claude Sonnet 5.5                  64.14%                         | 3 of 69 | reasoning effort not stated in table
+   GPT-6.2 Astra      GPT-6.2 Astra                      63.13%                         | 5 of 69 | reasoning effort not stated in table
+   Gemini 4 Carbon    Gemini 4 Carbon                    63.13%                         | 6 of 69 | reasoning effort not stated in table
+   Gemini 4 Neon      Gemini 4 Neon                      61.62%                         | 7 of 69 | reasoning effort not stated in table
+   GPT-6.2 Sol        GPT-6.2 Sol                        60.61%                         | 8 of 69 | reasoning effort not stated in table
+   GPT-6 Astra        GPT-6 Astra                        59.60%                         | 9 of 69 | reasoning effort not stated in table
+   Gemini 4 Argon     Gemini 4 Argon                     57.58%                         | 12 of 69 | reasoning effort not stated in table
+   GPT-6.1 Sol        GPT-6.1 Sol                        55.05%                         | 13 of 69 | reasoning effort not stated in table
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen                  54.04%                         | 14 of 69 | reasoning effort not stated in table
+   GPT-6.1 Terra      GPT-6.1 Terra                      49.49%                         | 16 of 69 | reasoning effort not stated in table
+   Claude Haiku 5.5   Claude Haiku 5.5                   36.36%                         | 27 of 69 | reasoning effort not stated in table
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   19.70%                         | 42 of 69 | reasoning effort not stated in table
+
+## [long-task] Vals Time Horizon Index  <vals_time_horizon_index.html>
+   Claude Opus 5.5    Claude Opus 5.5                    91.33%                         | 1 of 13 | reasoning effort not stated in table
+   GPT-6 Astra        GPT-6 Astra                        90.50%                         | 2 of 13 | reasoning effort not stated in table
+   Gemini 4 Argon     Gemini 4 Argon                     52.50%                         | 4 of 13 | reasoning effort not stated in table
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   18.83%                         | 6 of 13 | reasoning effort not stated in table
+
+## [long-task] CUA Bench (computer use; Vals run)  <vals_cua_bench.html>
+   GPT-6 Astra        GPT-6 Astra                        19.17%                         | 1 of 9 | reasoning effort not stated in table
+   Claude Opus 5.5    Claude Opus 5.5                    14.00%                         | 2 of 9 | reasoning effort not stated in table
+   Gemini 4 Argon     Gemini 4 Argon                     4.83%                          | 8 of 9 | reasoning effort not stated in table
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   4.17%                          | 9 of 9 | reasoning effort not stated in table
+
+## [long-task] Terminal-Bench 4.1 (official tbench.ai leaderboard)  <tbench_leaderboard_2.html>
+   TOP:Copilot Fusion Copilot Fusion                     71.21% resolution rate         | 1 of 65 | reasoning_effort=max
+   Claude Opus 5.5    Opus 5.5                           65.76% resolution rate         | 2 of 65 | reasoning_effort=max
+   Claude Fable 5.2   Fable 5.2                          65.76% resolution rate         | 2 of 65 | reasoning_effort=max
+   Gemini 4 Carbon    Gemini 4 Carbon                    64.55% resolution rate         | 4 of 65 | reasoning_effort=high
+   Claude Sonnet 5.5  Sonnet 5.5                         63.94% resolution rate         | 5 of 65 | reasoning_effort=max
+   GPT-6.2 Astra      GPT-6.2 Astra                      62.12% resolution rate         | 6 of 65 | reasoning_effort=max
+   GPT-6.2 Sol        GPT-6.2 Sol                        61.52% resolution rate         | 7 of 65 | reasoning_effort=max
+   GPT-6.1 Sol        GPT-6.1 Sol                        60.91% resolution rate         | 8 of 65 | reasoning_effort=max
+   GPT-6 Astra        GPT-6 Astra                        60.30% resolution rate         | 9 of 65 | reasoning_effort=max
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen                  56.36% resolution rate         | 15 of 65 | reasoning_effort=high
+   Gemini 4 Argon     Gemini 4 Argon                     55.45% resolution rate         | 16 of 65 | reasoning_effort=high
+   GPT-6.1 Terra      GPT-6.1 Terra                      53.33% resolution rate         | 20 of 65 | reasoning_effort=max
+   Claude Haiku 5.5   Haiku 5.5                          40.00% resolution rate         | 31 of 65 | reasoning_effort=max
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   18.18% resolution rate         | 49 of 65 | reasoning_effort=high
+
+## [long-task] LiveBench 2.0 release 20261106: long_agentic  <livebench2_20261106_table.csv>
+   Claude Fable 5.2   claude-fable-5.2                   82.9 (category score, 0-100)   | 1 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6 Astra        gpt-6-astra                        75.6 (category score, 0-100)   | 2 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Opus 5.5    claude-opus-5.5                    72.8 (category score, 0-100)   | 4 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 4 Carbon    gemini-4-carbon                    72.7 (category score, 0-100)   | 5 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.2 Astra      gpt-6.2-astra                      70.8 (category score, 0-100)   | 6 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.1 Sol        gpt-6.1-sol                        65.6 (category score, 0-100)   | 7 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.2 Sol        gpt-6.2-sol                        63.6 (category score, 0-100)   | 8 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Sonnet 5.5  claude-sonnet-5.5                  63.4 (category score, 0-100)   | 9 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 4 Hydrogen  gemini-4-hydrogen                  61.8 (category score, 0-100)   | 10 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 4 Argon     gemini-4-argon                     58.5 (category score, 0-100)   | 11 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.1 Terra      gpt-6.1-terra                      56.2 (category score, 0-100)   | 12 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Haiku 5.5   claude-haiku-5.5                   47.9 (category score, 0-100)   | 13 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 3.8 Flash   gemini-3.8-flash                   16.5 (category score, 0-100)   | 30 of 38 | reasoning effort/harness not stated in table.csv
+
+## [long-task] Epoch Automation Report tasks: AI data center research  <epoch_pub_real_work_figure1_heatmap.png>
+   Claude Fable 5.2   Claude Fable 5.2                   98% (100% = standard expected  | 1 of 6 | effort/harness not stated in figure
+   Claude Opus 5.5    Claude Opus 5.5                    88% (100% = standard expected  | 2 of 6 | effort/harness not stated in figure
+   Gemini 4 Argon     Gemini 4 Argon                     82% (100% = standard expected  | 3 of 6 | effort/harness not stated in figure
+   GPT-6.2 Astra      GPT-6.2 Astra                      65% (100% = standard expected  | 4 of 6 | effort/harness not stated in figure
+   GPT-6 Astra        GPT-6 Astra                        40% (100% = standard expected  | 6 of 6 | effort/harness not stated in figure
+
+## [long-task] Epoch Automation Report tasks: Overall average  <epoch_pub_real_work_figure1_heatmap.png>
+   Claude Fable 5.2   Claude Fable 5.2                   82% (100% = standard expected  | 1 of 6 | effort/harness not stated in figure
+   Claude Opus 5.5    Claude Opus 5.5                    78% (100% = standard expected  | 2 of 6 | effort/harness not stated in figure
+   Gemini 4 Argon     Gemini 4 Argon                     67% (100% = standard expected  | 3 of 6 | effort/harness not stated in figure
+   GPT-6.2 Astra      GPT-6.2 Astra                      65% (100% = standard expected  | 4 of 6 | effort/harness not stated in figure
+   GPT-6 Astra        GPT-6 Astra                        56% (100% = standard expected  | 6 of 6 | effort/harness not stated in figure
+
+## [long-task] METR time horizon v1.1 (50% horizon; official METR data file)  <metr_benchmark_results.yaml>
+   TOP:claude_mythos_ claude_mythos_preview_early_inspec 1044.8 minutes                 | 1 of 26 | 
+
+## [code] CursorBench  <epoch_benchmark_data/cursorbench_external.csv>
+   Gemini 4 Carbon    gemini-4-carbon_high               60.40%                         | 1 of 94 | effort (from id suffix): high
+   Claude Fable 5.2   claude-fable-5-2_max               60.00%                         | 3 of 94 | effort (from id suffix): max
+   Claude Opus 5.5    claude-opus-5-5_max                57.80%                         | 5 of 94 | effort (from id suffix): max
+   Gemini 4 Hydrogen  gemini-4-hydrogen_xhigh            57.80%                         | 5 of 94 | effort (from id suffix): xhigh
+   Claude Sonnet 5.5  claude-sonnet-5-5_max              55.50%                         | 11 of 94 | effort (from id suffix): max
+   Gemini 4 Argon     gemini-4-argon_high                52.90%                         | 16 of 94 | effort (from id suffix): high
+   Claude Haiku 5.5   claude-haiku-5-5_max               48.40%                         | 25 of 94 | effort (from id suffix): max
+   Gemini 3.8 Flash   gemini-3.8-flash_high              39.60%                         | 55 of 94 | effort (from id suffix): high
+
+## [code] FrontierCode (Cognition)  <epoch_benchmark_data/frontiercode_external.csv>
+   Claude Opus 5.5    claude-opus-5-5_medium             54.64%                         | 1 of 46 | effort (from id suffix): medium
+   GPT-6 Astra        gpt-6-astra_max                    53.26%                         | 4 of 46 | effort (from id suffix): max
+   Claude Sonnet 5.5  claude-sonnet-5-5_xhigh            52.09%                         | 5 of 46 | effort (from id suffix): xhigh
+   GPT-6.1 Sol        gpt-6.1-sol_medium                 50.23%                         | 7 of 46 | effort (from id suffix): medium
+   Gemini 4 Argon     gemini-4-argon_medium              47.55%                         | 12 of 46 | effort (from id suffix): medium
+   Claude Haiku 5.5   claude-haiku-5-5_max               46.36%                         | 15 of 46 | effort (from id suffix): max
+   Gemini 3.8 Flash   gemini-3.8-flash_medium            41.19%                         | 25 of 46 | effort (from id suffix): medium
+
+## [code] DeepSWE  <epoch_benchmark_data/deepswe_external.csv>
+   GPT-6 Astra        gpt-6-astra_xhigh                  74.12%                         | 1 of 69 | effort (from id suffix): xhigh
+   Gemini 3.8 Flash   gemini-3.8-flash_high              73.83%                         | 2 of 69 | effort (from id suffix): high
+
+## [code] GSO-Bench  <epoch_benchmark_data/gso_external.csv>
+   TOP:claude-fable-5 claude-fable-5-1_unknown           88.24%                         | 1 of 42 | effort (from id suffix): not stated
+   GPT-6 Astra        gpt-6-astra_unknown                79.41%                         | 2 of 42 | effort (from id suffix): not stated
+
+## [code] MirrorCode (Epoch run)  <epoch_benchmark_data/mirrorcode.csv>
+   Claude Sonnet 5.5  claude-sonnet-5-5_max              97.78%                         | 1 of 47 | effort (from id suffix): max
+   Claude Opus 5.5    claude-opus-5-5_max                95.56%                         | 2 of 47 | effort (from id suffix): max
+   Claude Haiku 5.5   claude-haiku-5-5_max               78.89%                         | 6 of 47 | effort (from id suffix): max
+   GPT-6.1 Terra      gpt-6.1-terra_max                  76.67%                         | 7 of 47 | effort (from id suffix): max
+   GPT-6.2 Astra      gpt-6.2-astra_max                  67.78%                         | 10 of 47 | effort (from id suffix): max
+   GPT-6.1 Sol        gpt-6.1-sol_max                    61.11%                         | 15 of 47 | effort (from id suffix): max
+   GPT-6 Astra        gpt-6-astra_max                    60.00%                         | 16 of 47 | effort (from id suffix): max
+   Gemini 4 Argon     gemini-4-argon_high                58.89%                         | 17 of 47 | effort (from id suffix): high
+   Gemini 3.8 Flash   gemini-3.8-flash_high              38.89%                         | 31 of 47 | effort (from id suffix): high
+
+## [code] SWE-bench Verified (Epoch run)  <epoch_benchmark_data/swe_bench_verified.csv>
+   TOP:claude-opus-4- claude-opus-4-7_max                83.47%                         | 1 of 35 | effort (from id suffix): max
+
+## [code] Aider polyglot (Epoch mirror)  <epoch_benchmark_data/aider_polyglot_external.csv>
+   TOP:gpt-5-2025-08- gpt-5-2025-08-07_high              88.00%                         | 1 of 72 | effort (from id suffix): high
+
+## [code] FrontierCode 2.0 (Artificial Analysis)  <aa_leaderboards_models.html>
+   Claude Fable 5.2   Claude Fable 5.2 (High, Default Fa 49.13%                         | 1 of 125 | effort/variant as in model name: "High, Default Fallback"
+   GPT-6.2 Astra      GPT-6.2 Astra (Xhigh)              48.95%                         | 2 of 125 | effort/variant as in model name: "Xhigh"
+   Claude Opus 5.5    Claude Opus 5.5 (Max, Default Fall 46.44%                         | 7 of 125 | effort/variant as in model name: "Max, Default Fallback"
+   Gemini 4 Neon      Gemini 4 Neon (Xhigh)              44.41%                         | 9 of 125 | effort/variant as in model name: "Xhigh"
+   GPT-6.2 Sol        GPT-6.2 Sol (Max)                  44.38%                         | 10 of 125 | effort/variant as in model name: "Max"
+   GPT-6.1 Terra      GPT-6.1 Terra (Max)                42.32%                         | 14 of 125 | effort/variant as in model name: "Max"
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (Max, Default Fa 41.70%                         | 15 of 125 | effort/variant as in model name: "Max, Default Fallback"
+   Gemini 4 Carbon    Gemini 4 Carbon (High)             40.56%                         | 18 of 125 | effort/variant as in model name: "High"
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen (Xhigh)          38.96%                         | 21 of 125 | effort/variant as in model name: "Xhigh"
+   Claude Haiku 5.5   Claude Haiku 5.5 (Max)             34.93%                         | 30 of 125 | effort/variant as in model name: "Max"
+   Gemini 4 Argon     Gemini 4 Argon (High)              25.71%                         | 50 of 125 | effort/variant as in model name: "High"
+
+## [code] SWE-Bench Pro V2 (Full tab)  <scale_swebench_pro_v2_full.html>
+   TOP:Opus 5 (Claude Opus 5 (Claude Code) xhigh         99.40%                         | 1 of 18 (r | settings as written in model name
+   Gemini 4 Argon     Gemini 4 Argon (mini-swe-agent) hi 99.22%                         | 2 of 18 (r | settings as written in model name
+   GPT-6 Astra        GPT-6-Astra (Codex) high           96.90%                         | 5 of 18 (r | settings as written in model name
+   GPT-6.1 Sol        GPT-6.1-Sol (mini-swe-agent) xhigh 96.11%                         | 6 of 18 (r | settings as written in model name
+   Claude Sonnet 5.5  Sonnet 5.5 (mini-swe-agent) xhigh  95.79%                         | 7 of 18 (r | settings as written in model name
+   Gemini 3.8 Flash   Gemini 3.8 Flash (mini-swe-agent)  94.86%                         | 9 of 18 (r | settings as written in model name
+   Claude Haiku 5.5   Haiku 5.5 (mini-swe-agent) high    87.23%                         | 13 of 18 ( | settings as written in model name
+
+## [code] SWE-Bench Pro V2 (HARD tab)  <scale_swebench_pro_v2_full.html>
+   TOP:Opus 5 (Claude Opus 5 (Claude Code) xhigh         98.00%                         | 1 of 18 (r | settings as written in model name
+   Gemini 4 Argon     Gemini 4 Argon (mini-swe-agent) hi 92.16%                         | 3 of 18 (r | settings as written in model name
+   GPT-6 Astra        GPT-6 Astra (Codex) high           90.20%                         | 4 of 18 (r | settings as written in model name
+   Claude Sonnet 5.5  Sonnet 5.5 (mini-swe-agent) xhigh  70.59%                         | 13 of 18 ( | settings as written in model name
+   Gemini 3.8 Flash   Gemini 3.8 Flash (mini-swe-agent)  58.80%                         | 14 of 18 ( | settings as written in model name
+   Claude Haiku 5.5   Haiku 5.5 (mini-swe-agent) high    52.94%                         | 16 of 18 ( | settings as written in model name
+
+## [code] SWE Atlas (overall: codebase QnA + test writing + refactoring)  <scale_swe_atlas_overall.html>
+   Claude Fable 5.2   Fable 5.2                          80.55%                         | 1 of 31 (r | settings as written in model name
+   Claude Opus 5.5    Opus 5.5                           77.45%                         | 2 of 31 (r | settings as written in model name
+   Gemini 4 Carbon    Gemini 4 Carbon                    71.45%                         | 4 of 31 (r | settings as written in model name
+   Gemini 4 Argon     Gemini 4 Argon                     70.08%                         | 5 of 31 (r | settings as written in model name
+   GPT-6 Astra        GPT-6 Astra                        69.42%                         | 6 of 31 (r | settings as written in model name
+   Claude Sonnet 5.5  Sonnet 5.5                         68.28%                         | 7 of 31 (r | settings as written in model name
+   GPT-6.1 Sol        GPT-6.1 Sol                        65.88%                         | 8 of 31 (r | settings as written in model name
+   GPT-6.2 Sol        GPT-6.2 Sol                        60.48%                         | 16 of 31 ( | settings as written in model name
+   GPT-6.2 Astra      GPT-6.2 Astra                      60.46%                         | 17 of 31 ( | settings as written in model name
+   Claude Haiku 5.5   Haiku 5.5                          59.43%                         | 18 of 31 ( | settings as written in model name
+   GPT-6.1 Terra      GPT-6.1 Terra                      57.69%                         | 20 of 31 ( | settings as written in model name
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   57.33%                         | 21 of 31 ( | settings as written in model name
+
+## [code] SWE-bench (Vals run)  <vals_swebench.html>
+   TOP:Claude Opus 5  Claude Opus 5                      97.00%                         | 1 of 88 | reasoning effort not stated in table
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   80.00%                         | 24 of 88 | reasoning effort not stated in table
+
+## [code] LiveBench 2.0 release 20261106: coding  <livebench2_20261106_table.csv>
+   GPT-6.2 Astra      gpt-6.2-astra                      91.9 (category score, 0-100)   | 1 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 4 Carbon    gemini-4-carbon                    91.0 (category score, 0-100)   | 2 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.1 Terra      gpt-6.1-terra                      89.2 (category score, 0-100)   | 4 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6 Astra        gpt-6-astra                        87.5 (category score, 0-100)   | 5 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Opus 5.5    claude-opus-5.5                    87.1 (category score, 0-100)   | 6 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 4 Argon     gemini-4-argon                     85.7 (category score, 0-100)   | 7 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.2 Sol        gpt-6.2-sol                        83.7 (category score, 0-100)   | 10 of 38 | reasoning effort/harness not stated in table.csv
+   GPT-6.1 Sol        gpt-6.1-sol                        82.1 (category score, 0-100)   | 11 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Fable 5.2   claude-fable-5.2                   79.2 (category score, 0-100)   | 14 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 4 Hydrogen  gemini-4-hydrogen                  78.5 (category score, 0-100)   | 15 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Haiku 5.5   claude-haiku-5.5                   77.6 (category score, 0-100)   | 16 of 38 | reasoning effort/harness not stated in table.csv
+   Claude Sonnet 5.5  claude-sonnet-5.5                  77.2 (category score, 0-100)   | 17 of 38 | reasoning effort/harness not stated in table.csv
+   Gemini 3.8 Flash   gemini-3.8-flash                   73.3 (category score, 0-100)   | 20 of 38 | reasoning effort/harness not stated in table.csv
+
+## [code] SWE-bench Verified (official swebench.com leaderboard)  <swebench_leaderboards.json>
+   TOP:Sonar Foundati Sonar Foundation Agent + Claude 4. 79.2% resolved                 | 1 of 180 | 
+
+## [code] Aider polyglot (official aider repo data)  <aider_polyglot_leaderboard.yml>
+   TOP:gpt-5 (high)   gpt-5 (high)                       88.0% (pass_rate_2)            | 1 of 69 | 
+
+## [review] Qodo AI Code Review Benchmark (125 PRs, 703 known real bugs)  <qodo_p22396.html>
+   Claude Opus 5.5    Claude Opus 5.5                    56.8% F1                       | 1 of 13 (c | reasoning level: high
+   Claude Sonnet 5.5  Claude Sonnet 5.5                  54.9% F1                       | 2 of 13 (c | reasoning level: high
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   47.0% F1                       | 8 of 13 (c | reasoning level: high
+   GPT-6 Astra        GPT-6 Astra                        46.6% F1                       | 9 of 13 (c | reasoning level: high
+
+## [composite] ARC-AGI-2 (Epoch mirror of ARC Prize)  <epoch_benchmark_data/arc_agi_2_external.csv>
+   GPT-6 Astra        gpt-6-astra_max                    95.00%                         | 1 of 299 | effort (from id suffix): max
+   GPT-6.1 Sol        gpt-6.1-sol_max                    94.17%                         | 2 of 299 | effort (from id suffix): max
+   Gemini 4 Carbon    gemini-4-carbon_medium             94.17%                         | 2 of 299 | effort (from id suffix): medium
+   Claude Fable 5.2   claude-fable-5-2_xhigh             93.75%                         | 4 of 299 | effort (from id suffix): xhigh
+   Claude Opus 5.5    claude-opus-5-5_high               93.33%                         | 5 of 299 | effort (from id suffix): high
+   Gemini 4 Argon     gemini-4-argon_high                91.25%                         | 16 of 299 | effort (from id suffix): high
+   Gemini 3.8 Flash   gemini-3.8-flash_high              89.17%                         | 25 of 299 | effort (from id suffix): high
+   Claude Sonnet 5.5  claude-sonnet-5-5_xhigh            83.89%                         | 47 of 299 | effort (from id suffix): xhigh
+   Claude Haiku 5.5   claude-haiku-5-5_xhigh             61.25%                         | 98 of 299 | effort (from id suffix): xhigh
+
+## [composite] Epoch Capabilities Index (ECI)  <epoch_benchmark_data/epoch_capabilities_index/eci_scores.csv>
+   GPT-6.2 Astra      GPT-6.2 Astra                      174.17 ECI                     | 1 of 257 | effort not stated
+   Claude Fable 5.2   Claude Fable 5.2                   173.50 ECI                     | 2 of 257 | effort not stated
+   Gemini 4 Carbon    Gemini 4 Carbon                    169.78 ECI                     | 3 of 257 | effort not stated
+   GPT-6 Astra        GPT-6 Astra                        169.20 ECI                     | 4 of 257 | effort not stated
+   Claude Opus 5.5    Claude Opus 5.5                    168.70 ECI                     | 5 of 257 | effort not stated
+   GPT-6.1 Sol        GPT-6.1 Sol                        168.63 ECI                     | 6 of 257 | effort not stated
+   GPT-6.1 Terra      GPT-6.1 Terra                      167.72 ECI                     | 7 of 257 | effort not stated
+   Claude Sonnet 5.5  Claude Sonnet 5.5                  166.59 ECI                     | 9 of 257 | effort not stated
+   Gemini 4 Argon     Gemini 4 Argon                     166.57 ECI                     | 10 of 257 | effort not stated
+   Claude Haiku 5.5   Claude Haiku 5.5                   160.29 ECI                     | 20 of 257 | effort not stated
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   158.83 ECI                     | 24 of 257 | effort not stated
+
+## [composite] Artificial Analysis Intelligence Index  <aa_leaderboards_models.html>
+   Claude Fable 5.2   Claude Fable 5.2 (Max, Default Fal 64.6 index points              | 1 of 125 | effort/variant as in model name: "Max, Default Fallback"
+   GPT-6.2 Astra      GPT-6.2 Astra (Max)                62.1 index points              | 3 of 125 | effort/variant as in model name: "Max"
+   Gemini 4 Neon      Gemini 4 Neon (Xhigh)              61.4 index points              | 6 of 125 | effort/variant as in model name: "Xhigh"
+   Gemini 4 Carbon    Gemini 4 Carbon (High)             60.0 index points              | 8 of 125 | effort/variant as in model name: "High"
+   Claude Opus 5.5    Claude Opus 5.5 (Max, Default Fall 59.1 index points              | 10 of 125 | effort/variant as in model name: "Max, Default Fallback"
+   GPT-6.2 Sol        GPT-6.2 Sol (Max)                  57.3 index points              | 13 of 125 | effort/variant as in model name: "Max"
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (Max, Default Fa 54.5 index points              | 19 of 125 | effort/variant as in model name: "Max, Default Fallback"
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen (Xhigh)          53.9 index points              | 22 of 125 | effort/variant as in model name: "Xhigh"
+   GPT-6.1 Terra      GPT-6.1 Terra (Max)                51.3 index points              | 25 of 125 | effort/variant as in model name: "Max"
+   Gemini 4 Argon     Gemini 4 Argon (High)              50.4 index points              | 27 of 125 | effort/variant as in model name: "High"
+   Claude Haiku 5.5   Claude Haiku 5.5 (Max)             36.5 index points              | 44 of 125 | effort/variant as in model name: "Max"
+
+## [composite] Vals Index (finance, coding, legal, tax agentic tasks)  <vals_vals_index.html>
+   Claude Fable 5.2   Claude Fable 5.2                   71.31%                         | 1 of 42 | reasoning effort not stated in table
+   Gemini 4 Neon      Gemini 4 Neon                      70.87%                         | 2 of 42 | reasoning effort not stated in table
+   Claude Sonnet 5.5  Claude Sonnet 5.5                  70.85%                         | 3 of 42 | reasoning effort not stated in table
+   Gemini 4 Carbon    Gemini 4 Carbon                    70.45%                         | 4 of 42 | reasoning effort not stated in table
+   Claude Opus 5.5    Claude Opus 5.5                    70.14%                         | 5 of 42 | reasoning effort not stated in table
+   Gemini 4 Argon     Gemini 4 Argon                     69.39%                         | 6 of 42 | reasoning effort not stated in table
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen                  68.49%                         | 7 of 42 | reasoning effort not stated in table
+   GPT-6.2 Astra      GPT-6.2 Astra                      67.66%                         | 8 of 42 | reasoning effort not stated in table
+   GPT-6.2 Sol        GPT-6.2 Sol                        66.06%                         | 10 of 42 | reasoning effort not stated in table
+   GPT-6 Astra        GPT-6 Astra                        65.02%                         | 11 of 42 | reasoning effort not stated in table
+   GPT-6.1 Sol        GPT-6.1 Sol                        63.94%                         | 13 of 42 | reasoning effort not stated in table
+   GPT-6.1 Terra      GPT-6.1 Terra                      60.54%                         | 17 of 42 | reasoning effort not stated in table
+   Claude Haiku 5.5   Claude Haiku 5.5                   58.73%                         | 22 of 42 | reasoning effort not stated in table
+   Gemini 3.8 Flash   Gemini 3.8 Flash                   55.95%                         | 27 of 42 | reasoning effort not stated in table
+
+## [composite] LMArena Text (overall category)  <lmarena_hf_text_latest_rows_off0.json>
+   Gemini 4 Carbon    Gemini 4 Carbon (High)             1538.2 (arena rating)          | 1 (rank fi | effort as in model name
+   Gemini 4 Neon      Gemini 4 Neon (High)               1529.7 (arena rating)          | 2 (rank fi | effort as in model name
+   Gemini 4 Argon     Gemini 4 Argon (High)              1528.6 (arena rating)          | 3 (rank fi | effort as in model name
+   Claude Opus 5.5    Claude Opus 5.5 (High)             1514.0 (arena rating)          | 4 (rank fi | effort as in model name
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen (High)           1501.8 (arena rating)          | 9 (rank fi | effort as in model name
+   Gemini 3.8 Flash   Gemini 3.8 Flash (High)            1499.8 (arena rating)          | 11 (rank f | effort as in model name
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (xHigh)          1469.9 (arena rating)          | 34 (rank f | effort as in model name
+   GPT-6.1 Sol        GPT-6.1 Sol (Max)                  1446.8 (arena rating)          | 62 (rank f | effort as in model name
+   GPT-6 Astra        GPT-6 Astra (Max)                  1440.6 (arena rating)          | 78 (rank f | effort as in model name
+   Claude Haiku 5.5   Claude Haiku 5.5 (High)            1398.1 (arena rating)          | 161 (rank  | effort as in model name
+
+## [composite] LMArena WebDev (overall category)  <lmarena_hf_webdev_overall_off0.json>
+   Claude Fable 5.2   Claude Fable 5.2 (xHigh)           1823.8 (arena rating)          | 1 of 160 ( | effort as in model name
+   Claude Opus 5.5    Claude Opus 5.5 (Max)              1818.4 (arena rating)          | 2 of 160 ( | effort as in model name
+   GPT-6.2 Astra      GPT-6.2 Astra (Max)                1780.6 (arena rating)          | 3 of 160 ( | effort as in model name
+   Claude Sonnet 5.5  Claude Sonnet 5.5 (xHigh)          1773.0 (arena rating)          | 4 of 160 ( | effort as in model name
+   Gemini 4 Carbon    Gemini 4 Carbon (High)             1768.5 (arena rating)          | 5 of 160 ( | effort as in model name
+   Gemini 4 Neon      Gemini 4 Neon (High)               1763.9 (arena rating)          | 6 of 160 ( | effort as in model name
+   GPT-6 Astra        GPT-6 Astra (Max)                  1762.5 (arena rating)          | 7 of 160 ( | effort as in model name
+   GPT-6.2 Sol        GPT-6.2 Sol (Max)                  1756.7 (arena rating)          | 8 of 160 ( | effort as in model name
+   GPT-6.1 Sol        GPT-6.1 Sol (Max)                  1744.1 (arena rating)          | 10 of 160  | effort as in model name
+   Gemini 4 Hydrogen  Gemini 4 Hydrogen (High)           1702.9 (arena rating)          | 14 of 160  | effort as in model name
+   GPT-6.1 Terra      GPT-6.1 Terra (Max)                1682.5 (arena rating)          | 17 of 160  | effort as in model name
+   Gemini 4 Argon     Gemini 4 Argon (High)              1680.6 (arena rating)          | 18 of 160  | effort as in model name
+   Claude Haiku 5.5   Claude Haiku 5.5 (High)            1595.6 (arena rating)          | 43 of 160  | effort as in model name
+   Gemini 3.8 Flash   Gemini 3.8 Flash (High)            1584.6 (arena rating)          | 46 of 160  | effort as in model name

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "project": "research-orchestrator",
+  "round_id": "20261130-round14-asymmetric-routing-policy",
+  "date": "2026-11-30T02:57:08.532038+00:00",
+  "question": "How should research-orchestrator and the Antigravity research-workflow plugin codify the 4 empirical laws from the 10-model N=48/N=24 P3 multi-tier ablation?",
+  "summary": "Added channels.<name>.review_model and tiers.<name>.review_models to research-orchestrator, configured asymmetric author/reviewer pairing and three calibrated tiers (standard, deep, budget) in configs/recommended.toml, synchronized Antigravity research-workflow (route_swarm.py, gate_check.py, AGENTS.md, SKILL.md), and verified 181/181 unit tests on Python 3.12 pytest and Python 3.14 unittest.",
+  "decisions": [
+    {
+      "title": "Codify asymmetric author/reviewer pairing (review_model & review_models) and standard/deep/budget 2/3-quorum tiers across research-orchestrator and research-workflow",
+      "summary": "Default authors use flagship models (Claude Fable 5.2, GPT-6.2 Astra, Gemini 4 Carbon) while reviewers decouple to high-specificity Stage-4-paired models (claude-opus-5-5 J=+0.792 at $3.18 in reported Claude spend, gemini-3.8-flash J=+0.958 at 93.9s, gpt-6.2-astra); standard uses Stage-4 + 1x asymmetric reviewer, deep uses Stage-4 + 2/3 quorum across Opus 5.5 + Flash 3.8 + Astra 6.2 (configured mix, with no separate measured panel row), and budget uses Stage-4 + 2/3 quorum across Haiku 5.5 + Terra 6.1 + Flash 3.8 (24/24 TP, 20.8% FP, J=+0.792 with $0.12 in reported Claude spend).",
+      "status": "PROPOSED",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "configs/recommended.toml",
+          "locator": "[channels] and [tiers]",
+          "sha256": "1ff0d7a650ce13f3b247945483d86533fa1565ffd00b6121cd636094025b39cf"
+        },
+        {
+          "kind": "file",
+          "path": "src/research_orchestrator/routing.py",
+          "locator": "Router._review_model and review_rule",
+          "sha256": "702300b51f9172ff3d663dd26833f604e8d66850627ea98769c11916a0ffdc11"
+        },
+        {
+          "kind": "file",
+          "path": "src/research_orchestrator/config.py",
+          "locator": "_validate_review_models",
+          "sha256": "d5fea182c7975e3fb7067351e5c6f5226cb07b5898ead5cdfe8908c07d4a3f93"
+        },
+        {
+          "kind": "file",
+          "path": "PROJECT_INDEX.md",
+          "locator": "2026-11-30 基于 P3 多梯队四条硬规律的非对称路由与三档门禁固化",
+          "sha256": "130131ae3e222f4c10b03c3b55c7676ac8ebae8b7152e0d37dfb6dfbe6afb1f4"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_multitier_results.json",
+          "locator": "table1_reviewer_ladder",
+          "sha256": "925aaff33e0370d6743d91972bfa08182898ba1708ad6b3b9bda60e520ca2659"
+        }
+      ],
+      "supersedes": [
+        "research-orchestrator:round:20261127-round12-p3-kill-rule-policy:decisions:0"
+      ],
+      "resolves": []
+    }
+  ],
+  "results": [
+    {
+      "title": "Verified 181/181 unit tests on Python 3.12 pytest and Python 3.14 unittest plus ro route and route_swarm.py smoke checks across standard, deep, and budget tiers",
+      "summary": "All config validations, asymmetric review_model fallbacks, tier review_models overrides, CLI unknown-tier checks, and swarm verifier routing verified green.",
+      "status": "PROPOSED",
+      "evidence": [
+        {
+          "kind": "file",
+          "path": "configs/recommended.toml",
+          "locator": "[channels] and [tiers]",
+          "sha256": "1ff0d7a650ce13f3b247945483d86533fa1565ffd00b6121cd636094025b39cf"
+        },
+        {
+          "kind": "file",
+          "path": "src/research_orchestrator/routing.py",
+          "locator": "Router._review_model and review_rule",
+          "sha256": "702300b51f9172ff3d663dd26833f604e8d66850627ea98769c11916a0ffdc11"
+        },
+        {
+          "kind": "file",
+          "path": "src/research_orchestrator/config.py",
+          "locator": "_validate_review_models",
+          "sha256": "d5fea182c7975e3fb7067351e5c6f5226cb07b5898ead5cdfe8908c07d4a3f93"
+        },
+        {
+          "kind": "file",
+          "path": "PROJECT_INDEX.md",
+          "locator": "2026-11-30 基于 P3 多梯队四条硬规律的非对称路由与三档门禁固化",
+          "sha256": "130131ae3e222f4c10b03c3b55c7676ac8ebae8b7152e0d37dfb6dfbe6afb1f4"
+        },
+        {
+          "kind": "file",
+          "path": "<benchmark_archive>/p3_multitier_results.json",
+          "locator": "table1_reviewer_ladder",
+          "sha256": "925aaff33e0370d6743d91972bfa08182898ba1708ad6b3b9bda60e520ca2659"
+        }
+      ],
+      "supersedes": [],
+      "resolves": []
+    }
+  ],
+  "unresolved": []
+}

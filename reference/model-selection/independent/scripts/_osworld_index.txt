@@ -1,0 +1,525 @@
+@354	OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments
+@4332	More Research
+@4491	Spider
+@4609	UnifiedSKG
+@4729	IC-DST
+@4861	Selective Annotation
+@4990	Binder
+@5106	DS-1000
+@5228	Instructor
+@5347	Text2Reward
+@5472	OpenAgents
+@5592	Lemur-70B
+@5708	ARKS
+@5822	BRIGHT
+@5932	Spider2-V
+@6285	OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments
+@6556	Tianbao Xie
+@6576	1
+@6583	,
+@6686	Danyang Zhang
+@6708	1
+@6715	,
+@6819	Jixuan Chen
+@6839	1
+@6846	,
+@6948	Xiaochuan Li
+@6969	1
+@6976	,
+@7101	Siheng Zhao
+@7121	1
+@7128	,
+@7269	Ruisheng
+                  Cao
+@7308	1
+@7315	,
+@7411	Toh Jing Hua
+@7432	1
+@7439	,
+@7546	Zhoujun Cheng
+@7568	1
+@7575	,
+@7780	Dongchan
+                  Shin
+@7820	1
+@7827	,
+@7932	Fangyu Lei
+@7951	1
+@7958	,
+@8059	Yitao Liu
+@8077	1
+@8084	,
+@8183	Yiheng Xu
+@8201	1
+@8208	,
+@8315	Shuyan Zhou
+@8335	3
+@8342	,
+@8453	Silvio Savarese
+@8477	2
+@8484	,
+@8581	Caiming Xiong
+@8603	2
+@8610	,
+@8716	Victor Zhong
+@8737	4
+@8744	,
+@8847	Tao Yu
+@8862	1
+@8999	1
+@9006	The University of Hong Kong,
+@9088	2
+@9095	Salesforce Research,
+@9169	3
+@9176	Carnegie Mellon University,
+@9257	4
+@9264	University of Waterloo
+@9405	2026-06-26: OSWorld 2.0 is now available! Please visit
+@9581	OSWorld 2.0
+@9603	for the latest version.
+@9776	2025-07-28: Major Upgrade! OSWorld has been enhanced and is now
+@9971	OSWorld-Verified
+@9998	with
+@10022	comprehensive improvements
+@10055	: fixed
+@10210	community-reported examples
+@10241	,
+@10261	AWS support
+@10279	reducing evaluation time to
+@10326	within 1 hour
+@10346	, and
+@10370	updated benchmark results
+@10402	.
+@10412	See the verified benchmark results in the
+@10524	Benchmark section
+@10545	below. Please compare your OSWorld results with the new benchmark results when running the latest version.
+@11279	Paper
+@11694	Paper
+@12289	Video
+@12765	Code
+@13189	Doc
+@13647	Data
+@14049	Data Viewer
+@14565	Slides
+@15033	Twitter
+@15476	Discord
+@16269	**OSWorld** is a first-of-its-kind scalable, real computer environment for multimodal agents,
+          supporting task setup, execution-based evaluation, and interactive learning across operating systems.
+          It can serve as a unified environment for evaluating open-ended computer tasks that involve arbitrary
+          apps (e.g., task examples in the above Fig). We also create a benchmark of 369 real-world computer
+          tasks in **OSWorld** with reliable, reproducible setup and evaluation scripts. *Note: 8 Google Drive tasks may require manual configuration or can be excluded (361 tasks) due to network dependencies.*
+@17235	Abstract
+@17322	Autonomous agents that accomplish complex computer tasks with minimal human
+              interventions have the potential to transform human-computer interaction, significantly enhancing
+              accessibility and productivity. However, existing benchmarks
+              either lack an interactive environment or are limited to environments specific to
+              certain applications or domains, failing to reflect the diverse and complex nature of real-world computer
+              use, thereby limiting the scope of tasks and agent
+              scalability. To address this issue, we introduce **OSWorld**, the first-of-its-kind
+              scalable, real computer environment for multimodal agents, supporting task setup,
+              execution-based evaluation, and interactive learning across various operating systems such as Ubuntu,
+              Windows, and macOS. **OSWorld** can serve as a unified,
+              integrated computer environment for assessing open-ended computer tasks that
+              involve arbitrary applications. Building upon **OSWorld**, we create a benchmark
+              of 369 computer tasks involving real web and desktop apps in open domains, OS
+              file I/O, and workflows spanning multiple applications (note: 8 Google Drive tasks may require manual setup or can be excluded for a 361-task evaluation). Each task example is
+              derived from real-world computer use cases and includes a detailed initial state
+              setup configuration and a custom execution-based evaluation script for reliable,
+              reproducible evaluation. Extensive evaluation of state-of-the-art LLM/VLM-based
+              agents on **OSWorld** reveals significant deficiencies in their ability to serve as
+              computer assistants. While humans can accomplish over 72.36% of the tasks, the
+              best model achieves only 12.24% success, primarily struggling with GUI grounding
+              and operational knowledge. Comprehensive analysis using **OSWorld** provides
+              valuable insights for developing multimodal generalist agents that were not possible with previous
+              benchmarks.
+@19792	OSWorld Environment Infrastructure
+@20010	The **OSWorld** environment uses a configuration file for
+          initializing tasks *(highlighted in red)*, agent interaction, post-processing upon agent
+          completion *(highlighted in orange)*, retrieving files and information *(highlighted in yellow)*, and
+          executing the evaluation function *(highlighted in green)*. The corresponding configuration items are
+          highlighted in colors that match their respective components within the environment. Environments
+          can run in parallel on a single host machine for learning or evaluation purposes. Headless operation
+          is supported.
+@20859	Data Statistics and Comparison
+@20911	Below we present an overview of the main statistics of **OSWorld**, showcasing the outline and a broad spectrum
+        of tasks. **OSWorld** contains a total of 369 tasks (and an additional 43 tasks on Windows for
+        analysis).
+@21374	Key statistics of
+@21424	OSWorld
+@21435	.
+@21460	The "Supp. tasks" refers to the Windows-based tasks, that could
+            only be used after
+            activation due to copyright restrictions.
+@21972	Distribution of task instructions in
+@22027	OSWorld
+@22044	based on the app domains and operation
+              types to showcase the content intuitively.
+@22233	We make a comparison of **OSWorld** against some other different benchmarks for digital agents as
+        presented below.
+@22360	**The columns
+        indicate:** whether they provide a controllable executable environment *(Control. Exec. Env.)*, the
+        ease of adding new tasks involving arbitrary applications in open domains *(Environment Scalability)*,
+        support for multimodal agent evaluation *(Multimodal Support)*, support for and inclusion of cross-app
+        tasks *(Cross-App)*, capability to start tasks from an intermediate initial state *(Intermediate Init. State)*,
+        and the number of execution-based evaluation functions *(# Exec.-based Eval. Func.)*.
+@23351	OSWorld
+@23475	# Instances
+@23491	(# Templates)
+@23558	369
+@23652	Control.
+@23665	Exec. Env.
+@23729	Computer
+@23828	Environment Scalability?
+@23906	✔️
+@23999	Multimodal
+@24014	Support?
+@24095	✔️
+@24188	Cross-App?
+@24252	✔️
+@24345	Intermediate
+@24361	Init. State?
+@24446	✔️
+@24575	# Exec.-based
+@24592	Eval. Func.
+@24658	134
+@25290	GAIA
+@25472	Mind2Web
+@25654	WebLINX
+@25896	PixelHelp
+@26089	MetaGUI
+@26343	AitW
+@26530	OmniAct
+@26716	ScreenAgent
+@26861	AgentBench
+@27046	InterCode
+@27192	MiniWoB++
+@27341	WebShop
+@27479	WebArena
+@27617	VisualWebArena
+@27808	WorkArena
+@27992	WikiHow
+@28173	AssistGUI
+@28326	466
+@28371	2350
+@28407	2337
+@28443	187
+@28478	1125
+@28514	30k
+@28549	9802
+@28585	70
+@28619	1091
+@28655	1350(3)
+@28695	125
+@28730	12k(1)
+@28768	812(241)
+@28808	910(314)
+@28848	23k(29)
+@28887	150(16)
+@28926	100
+@29012	❌
+@29045	❌
+@29078	❌
+@29111	❌
+@29144	❌
+@29177	❌
+@29210	❌
+@29243	❌
+@29276	Multi-isolated
+@29322	Code
+@29358	Web
+@29393	Web
+@29428	Web
+@29463	Web
+@29498	Web
+@29533	Mobile
+@29571	❌
+@29655	-
+@29688	-
+@29721	-
+@29754	-
+@29787	-
+@29820	-
+@29853	-
+@29886	-
+@29919	❌
+@29962	❌
+@29995	❌
+@30028	❌
+@30061	❌
+@30094	❌
+@30127	❌
+@30160	❌
+@30193	❌
+@30277	❌
+@30321	✔️
+@30355	✔️
+@30389	✔️
+@30423	✔️
+@30457	✔️
+@30491	✔️
+@30525	✔️
+@30559	❌
+@30592	❌
+@30625	✔️
+@30659	✔️
+@30693	✔️
+@30727	✔️
+@30761	✔️
+@30795	✔️
+@30829	✔️
+@30914	❌
+@30947	❌
+@30980	❌
+@31013	❌
+@31046	❌
+@31079	❌
+@31112	❌
+@31145	❌
+@31178	❌
+@31211	❌
+@31244	❌
+@31277	❌
+@31310	❌
+@31343	❌
+@31376	❌
+@31409	❌
+@31442	❌
+@31526	❌
+@31559	✔️
+@31593	✔️
+@31627	❌
+@31670	❌
+@31703	✔️
+@31737	✔️
+@31771	✔️
+@31805	❌
+@31838	❌
+@31871	❌
+@31904	❌
+@31937	❌
+@31970	❌
+@32003	✔️
+@32037	❌
+@32070	✔️
+@32157	0
+@32190	0
+@32223	0
+@32256	0
+@32289	0
+@32322	0
+@32355	0
+@32388	0
+@32421	7
+@32454	3
+@32488	125
+@32523	1
+@32557	5
+@32590	6
+@32623	7
+@32656	16
+@32691	2
+@33253	Benchmark
+@33286	We adopt state-of-the-art LLM and VLM from open-source representatives such as UI-TARS, Agent-S, Qwen, Mixtral and
+          CogAgent, and closed-source ones from Operator, GPT, Gemini, and Claude families on **OSWorld**, as LLM and VLM agent
+          baselines. We also explore methods such as the Set-of-Marks aided
+          approach, which has been demonstrated to improve spatial capabilities for visual
+          reasoning.
+          **We are actively updating the benchmark with new LLMs, VLMs and methods. Pull requests welcomed!**
+@34245	Important Notice: Google Drive Tasks
+@34379	(2025-07-28)
+@34489	OSWorld contains 8 Google Drive-related tasks
+@34543	that may encounter setup issues during task initialization due to IP changes or other network-related factors, even when following our configuration guidelines correctly.
+@34755	Two acceptable approaches for evaluation:
+@34920	Manual Adjustment
+@34946	: You can manually configure these 8 tasks to complete the full
+@35018	369 tasks
+@35036	evaluation
+@35102	Exclude Tasks
+@35124	: You can exclude these 8 tasks and run
+@35172	361 tasks
+@35190	instead -
+@35209	this is officially permitted and acceptable
+@35313	Both approaches are valid for benchmark comparison and leaderboard submission.
+@46059	Results
+@46155	These are official results evaluated by our team under unified settings and environment. 
+                      All models are tested with consistent evaluation protocols to ensure fair comparison.
+@46463	For self-reported results and progress trends across different modalities,
+@46691	click here
+@46705	.
+@46794	All verified trajectories are hosted on
+@46976	Hugging Face
+@46992	for community analysis.
+@47233	What are the differences among General model, Specialized model, and Agentic framework?
+@47333	A General model is a model with broad, general-purpose capabilities. "Computer use" is one capability that can be elicited via prompting; the model itself can still perform other tasks such as dialogue and code generation. A Specialized model is trained specifically to serve as a computer-use agent; other capabilities are out of scope and are not emphasized in the corresponding reports. An Agentic framework organizes one or more General and Specialized models into a structured workflow—commonly, a GPT-family model acts as the planner while a proprietary or task-specific model serves as the grounder.
+@47966	We will add new paradigms as they emerge.
+@48260	OSWorld-Verified Results
+@48559	OSWorld-Verified Results
+@48641	Screenshot
+@48708	A11y tree
+@48787	Screenshot + A11y tree
+@48868	Set-of-Mark
+@117198	Loading verified benchmark data...
+@117535	Analysis
+@117565	We conduct a qualitative analysis in the aspect of models, methods, and human to find out factors influencing
+        the
+        performance of VLMs in digital agent tasks and their underlying behavioral logic. We investigate the impact of
+        task attributes
+@117851	(such as difficulty, feasibility, visual requirement, and GUI complexity)
+@117929	, input measurements
+@117962	(such as screenshot resolution, the influence of trajectory history, and the effect of UI layout)
+@118064	, and
+        explore
+        whether there are patterns in the agent's performance across different operating systems. Here is an overview of
+        our analysis outcome.
+@118542	Higher screenshot resolution typically leads to improved performance.
+@118807	Longer text-based trajectory history context improves performance, unlike screenshot-only history,
+              but poses efficiency challenges.
+@119144	Current VLM agents are not robust to UI layout and noise.
+@119394	The performance of VLM agents across different OS is in strong correlation. This implies that
+              insights and
+              methodologies developed within the
+@119572	OSWorld
+@119588	framework can be effectively transferred to
+              Windows environments
+              with a high degree of reliability.
+@119919	A success case of LLM/VLM agent baselines.
+@120355	Videos
+@120389	Special thanks to the following YouTubers and enthusiasts for their reports. We are delighted to see the
+              community's interest. If you would like a brief video introduction and their thoughts, feel free to check
+              them out!
+@121212	@Yannic Kilcher
+@121693	@Wes Roth
+@122176	@hu-po
+@122848	@Dylan Curious
+@123336	@WorldofAI
+@123812	@Gourcer
+@124275	@AI Explained
+@124755	@Fireship
+@125230	@1littlecoder
+@125560	Acknowledgement
+@125653	We thank
+@125729	Sida Wang
+@125742	,
+@125794	Peter Shaw
+@125808	,
+@125863	Alane Suhr
+@125877	,
+@125954	Luke Zettlemoyer
+@125974	,
+@126030	Haoyuan Wu
+@126044	,
+@126096	Junli Wang
+@126110	,
+@126170	Chengyou Jia
+@126186	,
+@126240	Junlin Yang
+@126255	,
+@126309	Junlei Zhang
+@126325	,
+@126372	Chen Henry Wu
+@126389	,
+@126439	Pengcheng Yin
+@126456	,
+@126495	Shunyu Yao
+@126509	,
+@126560	Xing Han Lu
+@126575	,
+@126609	Siva Reddy
+@126623	,
+@126701	Ruoxi Sun
+@126714	,
+@126774	Zhiyuan Zeng
+@126791	, and
+@126854	Lei Li
+@126864	for their helpful feedback on this work
+@127288	Acknowledgement for OSWorld-Verified
+@127403	Special thanks to the following institutions that provided feedback and participated in the fixes (as well as institutions that provided feedback during the process): [MoonShot AI, a.k.a. Kimi](https://www.moonshot.ai/)，[Human Data](https://www.hud.so/), [OpenAI](https://openai.com/), [ByteDance Seed TARS](https://seed-tars.com/), [Anthropic](https://www.anthropic.com/), [Simular](https://www.simular.ai/), [HKU Data Intelligence Lab](https://sites.google.com/view/chaoh)
+@127956	Special thanks to the following students who participated in the specific fixes: [Mengqi Yuan](https://yuanmengqi.github.io/), [Danyang Zhang](https://zdy023.github.io/), [Xinzhuang Xiong](https://thisisxxz.com/),  [Zhennan Shen](https://scholar.google.com/citations?user=JPwg5MwAAAAJ&hl=en), [Zilong Zhou](https://github.com/adlsdztony), Yanxu Chen, [Jiaqi Deng](https://millank0817.github.io/), [Tianbao Xie](https://tianbaoxie.com/), Junda Chen, [Jixuan Chen](https://chenjix.github.io/), [Haoyuan Wu](https://www.linkedin.com/in/haoyuan-wu-240878291/).
+@128591	Special thanks to the following students who participated in running the re-evaluation: [Mengqi Yuan](https://yuanmengqi.github.io/), [Zilong Zhou](https://github.com/adlsdztony), [Xinyuan Wang](https://xinyuanwangcs.github.io/), [Bowen Wang](https://bowenbryanwang.github.io/).
+@129104	Evaluation
+@129205	Local Evaluation
+@129245	Please start by reading through the [agent interface](https://github.com/xlang-ai/OSWorld/blob/main/mm_agents/README.md) and the [environment interface](https://github.com/xlang-ai/OSWorld/blob/main/desktop_env/README.md).
+          Correctly implement the agent interface and import your customized version in the `run.py` (for single-threaded execution) or `scripts/python/run_multienv.py` / `scripts/python/run_multienv_xxx.py` (for parallel execution) file.
+          Afterward, you can execute a command similar to the one in the previous section to run the benchmark on your agent.
+@129905	Public Evaluation
+@129946	If you want your results to be verified and displayed on the verified leaderboard, you need to schedule a meeting with us (current maintainer: tianbaoxiexxx@gmail.com, yuanmengqi732@gmail.com) to run your agent code on our side and have us report the results.
+          You need to upload and allow us to disclose your agent implementation under the OSWorld framework (you may choose not to expose your model API to the public), along with a report that allows the public to understand what's happening behind the scenes.
+          Alternatively, if you are from a trusted institution, you can share your monitoring data and trajectories with us.
+          Please carefully follow the [Setup Guideline - Public Evaluation Platform](https://github.com/xlang-ai/OSWorld/blob/main/SETUP_GUIDELINE.md#3-public-evaluation-platform) to get results.
+@131000	FAQ
+@131071	What is the username and password for the virtual machines?
+@131166	The username and password for the virtual machines are as follows (for provider
+@131252	vmware
+@131265	,
+@131273	virtualbox
+@131290	and
+@131301	docker
+@131314	): we set the account credentials for Ubuntu as
+@131368	user
+@131379	/
+@131388	password
+@131403	.
+@131408	For cloud service providers like
+@131458	aws
+@131468	, to prevent attacks due to weak passwords, we default to
+@131532	osworld-public-evaluation
+@131564	.
+@131569	If you make further modifications, remember to set the client_password variable and pass it to DesktopEnv and Agent (if supported) when running experiments.
+@131740	Some features like setting up proxy require the environment to have the client VM password to obtain sudo privileges, and for some OSWorld tasks, the agent needs the password to obtain sudo privileges to complete them.
+@132059	How to setup the account and credentials for Google and Google Drive?
+@132164	See
+@132278	Setup Guideline - Google Account Setup
+@132320	.
+@132402	What should I do if Google Drive tasks fail to initialize properly?
+@132524	OSWorld contains 8 Google Drive-related tasks
+@132578	that may encounter setup issues during initialization due to various factors:
+@132694	Common Issues:
+@132749	IP address changes causing authentication problems
+@132821	Network restrictions or firewalls
+@132876	Google API rate limiting or access restrictions
+@132945	Regional availability limitations
+@133029	Solutions:
+@133071	Option 1 - Manual Configuration:
+@133112	Manually troubleshoot and configure these 8 tasks to complete the full 369-task evaluation.
+@133227	Option 2 - Task Exclusion:
+@133262	Exclude these 8 tasks and run the remaining
+@133315	361 tasks
+@133333	- this is
+@133352	officially permitted and acceptable
+@133396	for benchmark evaluation.
+@133460	Both approaches are valid for research comparison and leaderboard submission.
+@133546	Please specify which approach you used when reporting your results.
+@133704	How can I configure a proxy for the VM (if I'm behind the GFW, or I don't want some of my tasks to be identified as bot and get lower scores)?
+@133882	See
+@133995	Setup Guideline - Proxy Configuration
+@134036	.
+@134041	We also provide a pre-configured solution based on DataImpulse, please refer to
+@134247	proxy setup section
+@134270	.
+@134439	BibTeX
+@134468	@misc{OSWorld,
+      title={OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments},
+      author={Tianbao Xie and Danyang Zhang and Jixuan Chen and Xiaochuan Li and Siheng Zhao and Ruisheng Cao and Toh Jing Hua and Zhoujun Cheng and Dongchan Shin and Fangyu Lei and Yitao Liu and Yiheng Xu and Shuyan Zhou and Silvio Savarese and Caiming Xiong and Victor Zhong and Tao Yu},
+      year={2024},
+      eprint={2404.07972},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI}
+}
+@136467	Total Visitors:
+@136734	Loading...
+@136791	|
+@136907	Metric:
+@137172	Loading...
+@137437	Updated: --
+@137564	Locating visitor region...
+@138012	This website is licensed under a
+@138147	Creative
+                Commons Attribution-ShareAlike 4.0 International License
+@138232	.
+@138266	This means you are free to borrow the
+@138374	source
+                code
+@138405	of this website,
+              we just ask that you link back to this page in the footer.
+              Please remember to remove the analytics code included in the header of the website which
+              you do not want on your website.

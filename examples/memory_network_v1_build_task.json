@@ -1,0 +1,29 @@
+{
+  "goal": "Implement the project-memory improvements described in V1_PLAN_INPUT.md in an example checkout. Add a project registry, host configuration, a read-only decision brief, and retry-safe round ingestion with evidence references. Support idempotent decision-layer export and import and dry-run session hooks. Use temporary test databases and write a V1_CHANGES.md summary with test results and deployment assumptions.",
+  "acceptance": [
+    "All existing tests and the new tests pass, and V1_CHANGES.md states the command used and the counts",
+    "No hard-coded two-project restriction remains; a third project can be registered and queried in a test",
+    "The brief command is shown by a test not to modify the database file (hash unchanged) and to print the manager and the subagent forms from the same records",
+    "Ingesting the same round record twice yields no duplicates, and an interruption between commit and receipt is recovered on retry (tested)",
+    "Decision-layer export contains no chat message text (tested with a database that has messages), and importing it twice changes nothing the second time",
+    "Opening a database created by the old code with the new code does not alter existing rows (tested)",
+    "Nothing outside the working directory and temporary directories was written",
+    "V1_CHANGES.md lists what remains unverified and the install steps for both machines"
+  ],
+  "inputs": [
+    "V1_PLAN_INPUT.md",
+    "README.md",
+    "ROUND_RECORD.md",
+    "network_update.py",
+    "test_network_update.py",
+    "hooks/hook_adapter.py",
+    "hooks/HOOK_CONTRACT.md",
+    "hooks/INSTALL_REVIEW.md",
+    "hooks/projects.json",
+    "guard/task_guard.py"
+  ],
+  "task_type": "manage",
+  "access": "workspace-write",
+  "difficulty": "hard",
+  "tier": "standard"
+}

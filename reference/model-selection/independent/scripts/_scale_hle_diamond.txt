@@ -1,0 +1,261 @@
+@2307	Scale Labs Leaderboard: Humanity's Last Exam
+@6246	[PAPERS]
+@6397	[BLOG]
+@6524	[LEADERBOARDS]
+@7042	⌘K
+@7610	⌘K
+@8524	Agentic
+@9036	Safety
+@9547	Frontier
+@10291	Humanity's Sixth Sense
+@10730	Humanity's Last Exam (Diamond)
+@11177	AudioMultiChallenge
+@11608	Professional Reasoning Benchmark
+@12059	MultiChallenge
+@12320	Legacy
+@12711	2026
+@12723	Scale AI. All rights reserved.
+@14433	Humanity's Last Exam (Diamond)
+@14550	Challenging LLMs at the frontier of human knowledge
+@14932	HLE-Diamond, built with the
+@15120	Center for AI Safety (CAIS)
+@15151	, is a refined subset of
+@15180	Humanity’s Last Exam (HLE)
+@15212	resulting from a year-long process of cleaning and refinement with input from research communities.
+@15490	Introduction
+@15591	In partnership with the Center for AI Safety, we addressed the problem of benchmark saturation by creating Humanity's Last Exam (HLE): the toughest, most subject-diverse, multi-modal questions we could assemble, designed to be the last academic exam of its kind for AI. HLE tests both depth of reasoning (eg. world-class mathematical problems) and breadth of knowledge across its subject domains, providing a precise measurement of model capability. At release in January 2025, frontier models scored in the single digits and systematically exhibited uncalibrated overconfidence in their answers.
+@16280	HLE-Diamond is where that work lands now. It consists of 1,000 questions drawn from the existing HLE pool and its held-out reserve. High accuracy on HLE-Diamond would demonstrate that AI has achieved expert-level performance on closed-ended cutting-edge scientific knowledge. It would not alone suggest autonomous research capabilities or "artificial general intelligence."
+@16751	See the linked
+@16938	full paper
+@16952	and
+@17116	dataset
+@17127	.
+@17313	What changed in HLE-Diamond
+@17429	Most of these changes were made incrementally over a year of HLE-Rolling updates. HLE-Diamond is where they land as a single release.
+@17658	Size.
+@17672	1,000 questions, down from 2,500. Every question comes from the existing HLE pool and its held-out reserve.
+@17876	Two partitions.
+@17900	HLE-Diamond consists of 500 reasoning and 500 knowledge questions, measuring reasoning and expert knowledge, respectively. Final HLE-Diamond results are aggregated between the two partitions.
+@18188	A frozen question set.
+@18219	HLE-Diamond is fixed, with stable question IDs, so a score from today is comparable to a score from next quarter.
+@18429	Headroom.
+@18447	The strongest model we tested lands at 60.6%, well below the noise ceiling. We expect HLE-Diamond to carry signal for the next 6 to 12 months.
+@18760	Main Results
+@19093	Model
+@19235	Overall
+@19379	Reasoning
+@19525	Knowledge
+@19682	GPT-6 Astra
+@19781	60.6%
+@19874	75.6%
+@19967	45.6%
+@20105	Claude Opus 5.5
+@20208	55.0%
+@20301	63.2%
+@20394	46.8%
+@20532	Claude Fable 5.1
+@20636	51.3%
+@20729	62.0%
+@20822	40.6%
+@20960	GPT-6 Sol
+@21057	33.8%
+@21150	44.2%
+@21243	23.4%
+@21381	Gemini 3.8 Flash
+@21485	34.3%
+@21578	38.6%
+@21671	30.0%
+@21809	Muse Spark 1.3
+@21911	25.4%
+@22004	31.6%
+@22097	19.2%
+@22235	Grok 4.7
+@22331	23.4%
+@22424	32.4%
+@22517	14.4%
+@22647	Overall, we observed a strong correlation between reasoning and knowledge partitions; models that perform better on reasoning consistently score higher on knowledge.
+@22977	Metrics
+@23073	We report accuracy on the reasoning and knowledge partitions, plus an overall accuracy across all 1,000 questions. Models are ranked on the leaderboard using overall accuracy.
+@23336	We also use the model's own stated confidence to derive an
+@23624	RMS calibration error
+@23649	, using the implementation from
+@23853	Hendrycks et al., 2022
+@23879	with the default hyperparameters provided. We want to emphasize calibration error as an important metric alongside accuracy.
+@24184	Evaluation methodology
+@24295	Evaluation is automatic. Models are prompted to give a final answer and an estimation of confidence using the system prompts (or user prompt when not configurable), following the setup from
+@24657	Wei et al., 2024
+@24677	.
+@24766	Because HLE-Diamond uses closed-form solutions, we use an LLM judge as an automatic extractor and judge to compare the model response against the ground truth answer.
+@25080	Evaluation with tools
+@25190	HLE-Diamond questions are designed to be answerable in a closed-book setting, testing both reasoning and expert knowledge. Since HLE is also used to evaluate the capabilities of agentic systems, we outline our recommended settings for evaluating HLE-Diamond with tools
+@25679	here
+@25687	.
+@25862	Acknowledgements
+@25967	Humanity's Last Exam was a global collaborative effort developed in partnership with the
+@26221	Center for AI Safety
+@26245	. We extend our deepest gratitude to all participating question contributors and expert reviewers involved in creating and refining the dataset, and to the researchers whose feedback across HLE-Rolling shaped HLE-Diamond.
+@26671	Performance Comparison
+@26946	1
+@27260	claude-fable-5-2
+@27586	NEW
+@27716	72.40
+@27759	±
+@27768	2.80
+@28689	2
+@29175	gpt-6-astra
+@29716	60.60
+@29759	±
+@29768	3.00
+@29806	Calib Err:
+@29833	28.10
+@30755	3
+@31245	claude-opus-5-5
+@31790	55.00
+@31833	±
+@31842	3.10
+@31880	Calib Err:
+@31907	7.10
+@32759	4
+@33073	gemini-4-argon
+@33397	NEW
+@33527	53.20
+@33570	±
+@33579	3.07
+@33617	Calib Err:
+@33644	53.30
+@34497	5
+@34988	claude-fable-5-1
+@35534	51.30
+@35577	±
+@35586	3.10
+@35624	Calib Err:
+@35651	13.80
+@36504	6
+@36992	claude-opus-5
+@37535	38.60
+@37578	±
+@37587	3.00
+@37625	Calib Err:
+@37652	21.50
+@38505	7
+@38819	claude-sonnet-5-5
+@39146	NEW
+@39276	37.50
+@39319	±
+@39328	3.00
+@39366	Calib Err:
+@39393	36.80
+@40246	8
+@40560	muse-wonder-1.0
+@40885	NEW
+@41015	37.30
+@41058	±
+@41067	3.04
+@41105	Calib Err:
+@41132	31.10
+@41985	9
+@42299	gpt-6.1-terra
+@42622	NEW
+@42752	35.70
+@42795	±
+@42804	3.00
+@42842	Calib Err:
+@42869	32.90
+@43722	10
+@44214	gemini-3.8-flash
+@44760	34.30
+@44803	±
+@44812	2.90
+@44850	Calib Err:
+@44877	57.20
+@45730	11
+@46215	gpt-6-sol
+@46754	33.80
+@46797	±
+@46806	2.90
+@46844	Calib Err:
+@46871	38.80
+@47724	12
+@48211	gpt-5.6-sol
+@48752	31.20
+@48795	±
+@48804	2.90
+@48842	Calib Err:
+@48869	53.80
+@49722	13
+@50037	muse-spark-open
+@50362	NEW
+@50492	28.00
+@50535	±
+@50544	2.86
+@50582	Calib Err:
+@50609	32.50
+@51462	14
+@51952	muse-spark-1.3
+@52496	25.40
+@52539	±
+@52548	2.70
+@52586	Calib Err:
+@52613	48.20
+@53466	15
+@53950	grok-4.7
+@54488	23.40
+@54531	±
+@54540	2.60
+@54578	Calib Err:
+@54605	28.90
+@55458	16
+@55941	kimi-k3
+@56478	22.20
+@56521	±
+@56530	2.60
+@56568	Calib Err:
+@56595	54.40
+@57448	17
+@57763	muse-ember-1.0
+@58087	NEW
+@58217	22.00
+@58260	±
+@58269	2.60
+@58307	Calib Err:
+@58334	31.50
+@59187	18
+@59502	deepseek-v4p1-flash-1017
+@59836	NEW
+@59966	20.50
+@60009	±
+@60018	2.50
+@60870	19
+@61185	minimax-m3p1-flash
+@61513	NEW
+@61643	20.40
+@61686	±
+@61695	2.61
+@62547	20
+@63030	glm-5.3
+@63567	16.40
+@63610	±
+@63619	2.30
+@63657	Calib Err:
+@63684	53.10
+@64537	21
+@65028	deepseek-v4-pro
+@65573	13.40
+@65616	±
+@65625	2.10
+@65663	Calib Err:
+@65690	76.30
+@66543	22
+@66858	inkling
+@67175	NEW
+@67305	11.20
+@67348	±
+@67357	2.11
+@67395	Calib Err:
+@67422	64.60
+@68942	Legend
+@69196	Rank (UB):
+@69215	1 + the number of models whose lower CI bound exceeds this model’s upper CI bound.
+@69403	CE:
+@69416	Calibration Error
+@70355	All leaderboards
